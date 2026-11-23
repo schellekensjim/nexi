@@ -25,18 +25,15 @@ body{
   color:var(--text);
   height:100dvh;
   overflow:hidden;
-  /* Gelaagde gradient in de stijl van de foto: blauw → lila → cyaan → warm oranje/roze */
   background:
     radial-gradient(120% 90% at 15% 10%, #4f7cf7 0%, rgba(79,124,247,0) 55%),
     radial-gradient(120% 90% at 85% 0%, #b06bf0 0%, rgba(176,107,240,0) 55%),
     radial-gradient(120% 90% at 5% 55%, #3fd0e8 0%, rgba(63,208,232,0) 60%),
     radial-gradient(130% 100% at 50% 105%, #ffb26b 0%, #ff8fb1 35%, rgba(255,143,177,0) 70%),
     linear-gradient(180deg, #eef1f7 0%, #f6f4f7 100%);
-  background-blend-mode:normal;
   -webkit-tap-highlight-color:transparent;
   user-select:none;
 }
-/* Zachte korrel/waas laag voor diepte */
 body::before{
   content:"";
   position:fixed;inset:0;
@@ -58,7 +55,6 @@ body::before{
   text-align:center;
 }
 
-/* Merk */
 .brand{
   display:flex;
   align-items:center;
@@ -78,7 +74,6 @@ body::before{
   box-shadow:0 6px 18px rgba(17,24,39,.18);
 }
 
-/* Status */
 .status{
   min-height:1.4em;
   font-size:clamp(13px,1.7vw,16px);
@@ -96,7 +91,6 @@ body::before{
 .status .dots i:nth-child(2){animation-delay:.15s}
 .status .dots i:nth-child(3){animation-delay:.3s}
 
-/* Microfoon-knop */
 .mic-wrap{
   position:relative;
   display:grid;
@@ -140,7 +134,6 @@ body::before{
   filter:drop-shadow(0 2px 4px rgba(17,24,39,.12));
 }
 
-/* Actief-luisteren */
 .listening .halo{opacity:1;transform:scale(1);animation:breathe 2s ease-in-out infinite}
 .listening .mic{
   background:linear-gradient(180deg, rgba(36,87,245,.95), rgba(36,87,245,.8));
@@ -148,7 +141,6 @@ body::before{
   border-color:rgba(36,87,245,.9);
   box-shadow:0 20px 60px rgba(36,87,245,.45), inset 0 1px 0 rgba(255,255,255,.4);
 }
-/* Spreken */
 .speaking .halo{
   opacity:1;transform:scale(1.05);
   background:radial-gradient(closest-side, rgba(255,143,177,.45), rgba(255,143,177,0) 70%);
@@ -161,7 +153,6 @@ body::before{
   box-shadow:0 20px 60px rgba(255,143,177,.4), inset 0 1px 0 rgba(255,255,255,.4);
 }
 
-/* Hint onder de knop */
 .hint{
   font-size:clamp(12px,1.5vw,14px);
   color:#4b5563;
@@ -170,7 +161,6 @@ body::before{
   line-height:1.5;
 }
 
-/* Kleine thema/instellingen knoppen rechtsboven */
 .corner{
   position:fixed;
   top:max(14px, env(safe-area-inset-top));
@@ -194,7 +184,6 @@ body::before{
 }
 .corner button:hover{background:rgba(255,255,255,.8)}
 
-/* Toast */
 .toast{
   position:fixed;
   bottom:max(24px, env(safe-area-inset-bottom));
@@ -211,7 +200,6 @@ body::before{
   text-align:center;
 }
 
-/* Fallback-invoer (alleen als spraak niet ondersteund wordt) */
 .fallback{
   position:fixed;
   inset:auto 0 0 0;
@@ -245,7 +233,6 @@ body::before{
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 @keyframes fade{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
 
-/* Respecteer reduced motion */
 @media (prefers-reduced-motion: reduce){
   .halo,.listening .halo,.speaking .halo{animation:none}
   .dots i{animation:none}
@@ -265,7 +252,7 @@ body::before{
     <span>Nexi</span>
   </div>
 
-  <div class="status" id="status">Tik op de microfoon en begin te praten</div>
+  <div class="status" id="status">Tik op de microfoon om te beginnen</div>
 
   <div class="mic-wrap">
     <div class="halo"></div>
@@ -276,7 +263,7 @@ body::before{
     </button>
   </div>
 
-  <div class="hint" id="hint">Ik luister, denk en antwoord met stem.<br>Tekst blijft verborgen.</div>
+  <div class="hint" id="hint">Ik luister, denk en antwoord met stem.<br>Daarna luister ik meteen weer.</div>
 </div>
 
 <div class="fallback" id="fallback">
@@ -286,16 +273,14 @@ body::before{
 
 <script>
 /* ======================================================
-   NEXI SPRAAK — spraak in, spraak uit
+   NEXI SPRAAK — hands-free gesprek
+   - Na elk antwoord start Nexi automatisch opnieuw met luisteren
    - Spraakherkenning via Web Speech API (nl-NL)
-   - Antwoord via dezelfde leerlogica als de tekstversie
-   - Antwoord wordt uitgesproken met de systeemstem
-   - Geen zichtbare chattekst
+   - Antwoord via dezelfde leerlogica, uitgesproken met systeemstem
 ====================================================== */
 
 const STORAGE = "nexi_data_v3";
 const THEME_KEY = "nexi_theme";
-const BACKUP_MARKER = "NEXI BACKUP FILE";
 const UNKNOWN_BELOW = 0.35;
 
 let data = { version:1, chats:[], learned:[] };
@@ -305,6 +290,9 @@ let pendingLearn = null;
 let thinking = false;
 let speaking = false;
 let listening = false;
+let autoLoop = false;          // hands-free modus aan/uit
+let recognitionActive = false; // voorkomt dubbele start
+let restartTimer = null;
 
 const $ = id => document.getElementById(id);
 const stage = $("stage");
@@ -419,7 +407,6 @@ function bestMatch(db, text){
   return { match:best, score:highest };
 }
 
-/* ---------- META-ANTWOORDEN (kort, spraakvriendelijk) ---------- */
 const metaAnswers = [
   {
     patterns: [/\b(hoe|wat)\b.*\b(leer|leren|train)/i, /leer.*(je|jij|ik|nex)/i],
@@ -431,7 +418,6 @@ const metaAnswers = [
   }
 ];
 
-/* ---------- FORMATTERING ---------- */
 function formatAnswer(text){
   let t = String(text ?? "").trim();
   if(!t) return "";
@@ -451,7 +437,6 @@ const SKIP_LEARN = new Set([
   "haha","lol","hm","hmm","mhm","uh","uhu","ah","oh","oké dan","prima hoor"
 ]);
 
-/* ---------- CHAT MANAGEMENT ---------- */
 function createChat(name){
   const chat = {
     id: uid(),
@@ -476,7 +461,6 @@ function addMessage(role, text){
   return msg;
 }
 
-/* ---------- LEREN ---------- */
 function learnFromPair(vraag, antwoord){
   vraag = String(vraag || "").trim();
   antwoord = String(antwoord || "").trim();
@@ -490,16 +474,7 @@ function learnFromPair(vraag, antwoord){
   save();
   return true;
 }
-function forget(vraag){
-  const nq = normalize(vraag);
-  const before = data.learned.length;
-  data.learned = data.learned.filter(x => normalize(x.vraag) !== nq);
-  const changed = data.learned.length !== before;
-  if(changed) save();
-  return changed;
-}
 
-/* ---------- REACTIES.TXT ---------- */
 async function loadResponses(){
   try{
     const res = await fetch("https://raw.githubusercontent.com/jimisdebest/nexi/main/reacties.txt");
@@ -519,7 +494,6 @@ async function loadResponses(){
   }
 }
 
-/* ---------- ANSWER ENGINE ---------- */
 function getAnswer(text){
   for(const meta of metaAnswers){
     if(meta.patterns.some(p => p.test(text))){
@@ -553,7 +527,6 @@ function pickVoice(){
   if(!synthesis) return;
   const voices = synthesis.getVoices();
   if(!voices.length) return;
-  // Voorkeur: Nederlandse stem
   preferredVoice =
     voices.find(v => /nl-NL/i.test(v.lang) && /female|vrouw|google/i.test(v.name)) ||
     voices.find(v => /nl-NL/i.test(v.lang)) ||
@@ -580,22 +553,51 @@ function setSpeaking(on){
   stage.classList.toggle("speaking", on);
 }
 
+/* Start hands-free modus: blijft na elk antwoord opnieuw luisteren */
+function startAutoLoop(){
+  autoLoop = true;
+  startListening();
+}
+
+function stopAutoLoop(){
+  autoLoop = false;
+  clearTimeout(restartTimer);
+  if(recognitionActive) stopListening();
+  if(synthesis) synthesis.cancel();
+  setSpeaking(false);
+  setListening(false);
+  setStatus("Tik op de microfoon om te beginnen");
+}
+
+/* Na antwoord: automatisch opnieuw luisteren (met korte vertraging) */
+function scheduleListen(){
+  if(!autoLoop) return;
+  clearTimeout(restartTimer);
+  restartTimer = setTimeout(() => {
+    if(!autoLoop || thinking || speaking) return;
+    startListening();
+  }, 350);
+}
+
 function startListening(){
   if(!recognition){
     toast("Spraakherkenning niet ondersteund — typ je vraag.");
     showFallback();
     return;
   }
-  if(thinking || speaking) return;
+  if(thinking || speaking || recognitionActive) return;
   try{
     recognition.start();
   }catch(e){
-    // al gestart
+    // al gestart of niet toegestaan; opnieuw proberen na korte vertraging
+    if(autoLoop) scheduleListen();
   }
 }
 
 function stopListening(){
-  if(recognition) recognition.stop();
+  if(recognition && recognitionActive){
+    try{ recognition.stop(); }catch(e){}
+  }
 }
 
 function setupRecognition(){
@@ -612,29 +614,39 @@ function setupRecognition(){
   recognition.continuous = false;
 
   recognition.onstart = () => {
+    recognitionActive = true;
     setListening(true);
     setStatus("Ik luister…", true);
   };
   recognition.onerror = (e) => {
+    recognitionActive = false;
     setListening(false);
     if(e.error === "not-allowed" || e.error === "service-not-allowed"){
+      autoLoop = false;
       setStatus("Microfoon niet toegestaan.");
       toast("Geef microfoontoegang in je browser.");
       showFallback();
     } else if(e.error === "no-speech"){
-      setStatus("Ik hoorde niets. Tik en probeer opnieuw.");
+      // Geen spraak gehoord: blijf in hands-free modus en luister opnieuw
+      setStatus("Ik hoorde niets. Ik luister opnieuw…", true);
+      if(autoLoop) scheduleListen();
+      else setStatus("Tik op de microfoon en begin te praten");
     } else if(e.error === "aborted"){
-      setStatus("Tik op de microfoon en begin te praten");
+      // Handmatig gestopt
     } else {
       setStatus("Spraakfout: " + e.error);
+      if(autoLoop) scheduleListen();
     }
   };
   recognition.onend = () => {
+    recognitionActive = false;
     setListening(false);
-    if(!thinking && !speaking){
-      if(statusEl.textContent.startsWith("Ik luister")){
-        setStatus("Tik op de microfoon en begin te praten");
-      }
+    if(thinking || speaking) return; // antwoord wordt nog verwerkt/uitgesproken
+    if(autoLoop){
+      // Klaar voor volgende beurt
+      scheduleListen();
+    } else {
+      setStatus("Tik op de microfoon en begin te praten");
     }
   };
   recognition.onresult = (event) => {
@@ -649,7 +661,6 @@ async function handleUserSpeech(text){
   await respond(text);
 }
 
-/* Spreek een tekst uit met de systeemstem */
 function speak(text){
   return new Promise(resolve => {
     if(!synthesis){
@@ -674,20 +685,17 @@ function speak(text){
     utter.onstart = () => setSpeaking(true);
     utter.onend = finish;
     utter.onerror = finish;
-    // Veiligheids-timeout
     setTimeout(finish, Math.min(30000, 4000 + text.length * 90));
     synthesis.speak(utter);
   });
 }
 
-/* ---------- KERNRESPOND ---------- */
 async function respond(userText){
   if(thinking) return;
   thinking = true;
   micBtn.disabled = true;
 
   try{
-    // Auto-leren: vorige onbeantwoorde vraag + dit antwoord
     if(pendingLearn && !looksLikeQuestion(userText)){
       const lower = userText.toLowerCase().trim();
       const tooShort = userText.length < 3;
@@ -699,10 +707,10 @@ async function respond(userText){
           pendingLearn = null;
           toast("📌 Geleerd");
           setStatus("Onthouden.", false);
-          await sleep(300);
-          setStatus("Tik op de microfoon en begin te praten");
+          await sleep(400);
           thinking = false;
           micBtn.disabled = false;
+          scheduleListen();
           return;
         }
       }
@@ -710,7 +718,7 @@ async function respond(userText){
     if(pendingLearn) pendingLearn = null;
 
     addMessage("user", userText);
-    await sleep(220);
+    await sleep(200);
 
     const response = getAnswer(userText);
     addMessage("bot", response.answer);
@@ -726,7 +734,7 @@ async function respond(userText){
     if(!response.matched){
       setStatus("Ik weet het niet zeker. Zeg het antwoord maar.");
     } else {
-      setStatus("Tik op de microfoon en begin te praten");
+      setStatus(autoLoop ? "Ik luister weer…" : "Tik op de microfoon en begin te praten");
     }
   }catch(e){
     console.error(e);
@@ -735,12 +743,13 @@ async function respond(userText){
   }finally{
     thinking = false;
     micBtn.disabled = false;
+    // Belangrijk: meteen weer luisteren na het antwoord
+    scheduleListen();
   }
 }
 
 function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
 
-/* ---------- FALLBACK INVOER ---------- */
 function showFallback(){
   $("fallback").classList.add("show");
   hintEl.style.display = "none";
@@ -760,9 +769,20 @@ function loadTheme(){
 
 /* ---------- EVENTS ---------- */
 micBtn.onclick = () => {
-  if(speaking){ synthesis && synthesis.cancel(); setSpeaking(false); return; }
-  if(listening){ stopListening(); return; }
-  startListening();
+  // Als hij spreekt: onderbreek en ga meteen luisteren
+  if(speaking){
+    if(synthesis) synthesis.cancel();
+    setSpeaking(false);
+    startAutoLoop();
+    return;
+  }
+  // Als hij luistert: stop hands-free modus
+  if(listening || autoLoop){
+    stopAutoLoop();
+    return;
+  }
+  // Start hands-free gesprek
+  startAutoLoop();
 };
 
 $("themeBtn").onclick = toggleTheme;
@@ -771,7 +791,6 @@ $("clearBtn").onclick = () => {
     const chat = currentChat();
     if(chat){ chat.messages = []; save(); }
     setStatus("Gesprek gewist.");
-    setTimeout(() => setStatus("Tik op de microfoon en begin te praten"), 1200);
   }
 };
 
@@ -802,7 +821,7 @@ function init(){
       currentChatId = data.chats[0].id;
     }
     setupRecognition();
-    setStatus("Tik op de microfoon en begin te praten");
+    setStatus("Tik op de microfoon om te beginnen");
   });
 }
 
