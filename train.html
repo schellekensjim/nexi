@@ -8,7 +8,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
 :root {
   --bg:#f3f4f7;--panel:#ffffff;--soft:#f3f4f7;--text:#111827;
@@ -26,36 +25,20 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{
-  font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  color:var(--text);background:var(--bg);height:100dvh;overflow:hidden
-}
+body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:var(--bg);height:100dvh;overflow:hidden}
 button,input,textarea{font:inherit}
 button{cursor:pointer}
 .app{display:flex;width:100%;height:100dvh;overflow:hidden}
-
-/* SIDEBAR (vaste chatlijst op desktop, uitschuifpaneel op mobiel) */
-.sidebar{
-  width:280px;flex-shrink:0;background:var(--panel);
-  border-right:1px solid var(--border);display:flex;flex-direction:column;
-  padding:17px 13px;z-index:15
-}
+.sidebar{width:280px;flex-shrink:0;background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:17px 13px;z-index:15}
 .brand{display:flex;align-items:center;gap:11px;padding:4px 8px 20px}
 .brand img{width:40px;height:40px;object-fit:cover;border-radius:50%}
 .brand-name{font-family:"Inter Tight","Inter",sans-serif;font-size:22px;font-weight:800;letter-spacing:-.04em}
 .brand-sub{font-size:11px;color:var(--muted);margin-top:2px}
-.new-chat{
-  border:1px solid var(--border);background:var(--panel);color:var(--text);
-  padding:12px 14px;border-radius:999px;display:flex;gap:10px;align-items:center;font-weight:600;font-size:14px
-}
+.new-chat{border:1px solid var(--border);background:var(--panel);color:var(--text);padding:12px 14px;border-radius:999px;display:flex;gap:10px;align-items:center;font-weight:600;font-size:14px}
 .new-chat:hover{background:var(--accentSoft);border-color:var(--accent)}
 .new-chat span{font-size:20px;color:var(--accent);line-height:1}
 .search{position:relative;margin:14px 0}
-.search input{
-  width:100%;border:1px solid transparent;border-radius:999px;
-  background:var(--soft);padding:10px 14px 10px 36px;
-  outline:none;color:var(--text);font-size:13px
-}
+.search input{width:100%;border:1px solid transparent;border-radius:999px;background:var(--soft);padding:10px 14px 10px 36px;outline:none;color:var(--text);font-size:13px}
 .search input:focus{border-color:var(--accent);background:var(--panel)}
 .search span{position:absolute;left:14px;top:9px;color:var(--muted)}
 .label{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.7px;padding:0 8px 9px}
@@ -79,47 +62,32 @@ button{cursor:pointer}
 .profile-sub{font-size:11px;color:var(--muted);margin-top:2px}
 .icon-btn{border:0;background:transparent;color:var(--muted);border-radius:50%;width:36px;height:36px;font-size:15px}
 .icon-btn:hover{background:var(--soft);color:var(--text)}
-
-/* MAIN */
 .main{flex:1;display:flex;flex-direction:column;min-width:0;position:relative;overflow:hidden}
 .main::before{content:"";position:absolute;inset:0 0 auto 0;height:420px;background:var(--glow);pointer-events:none;z-index:0}
 .main > *{position:relative;z-index:1}
-.topbar{
-  height:62px;min-height:62px;display:flex;align-items:center;
-  padding:0 20px;gap:6px
-}
+.topbar{height:62px;min-height:62px;display:flex;align-items:center;padding:0 20px;gap:6px}
 .mobile-menu{display:none}
 .header-title{font-size:14px;font-weight:600;max-width:40vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .header-sub{display:none}
 .spacer{flex:1}
 .status{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px;padding:6px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--border);margin-right:4px}
 .dot{width:8px;height:8px;border-radius:50%;background:#48c58b}
-
-/* CHAT */
+#picoModeBtn{width:auto;padding:0 14px;border:1px solid var(--border);border-radius:999px;font-size:12px;font-weight:600;background:var(--panel);white-space:nowrap}
+#picoModeBtn.on{background:#7c3aed;color:#fff;border-color:#7c3aed}
 .messages{flex:1;overflow-y:auto;padding:10px 20px 26px;scroll-behavior:smooth;min-height:0}
 .message-container{max-width:820px;margin:auto;display:flex;flex-direction:column;gap:20px}
 .message{display:flex;align-items:flex-start;gap:11px;animation:fade .15s ease}
 .message.user{flex-direction:row-reverse}
-.avatar{
-  width:34px;height:34px;flex-shrink:0;border-radius:50%;
-  background:var(--panel);border:1px solid var(--border);
-  display:grid;place-items:center;overflow:hidden;font-size:13px;font-weight:600
-}
+.avatar{width:34px;height:34px;flex-shrink:0;border-radius:50%;background:var(--panel);border:1px solid var(--border);display:grid;place-items:center;overflow:hidden;font-size:13px;font-weight:600}
 .avatar img{width:100%;height:100%;object-fit:cover}
 .body{max-width:min(78%,650px)}
 .message.user .body{display:flex;flex-direction:column;align-items:flex-end}
 .name{font-size:11px;font-weight:600;color:var(--muted);margin:0 4px 6px}
-.bubble{
-  border-radius:20px;padding:12px 16px;line-height:1.6;font-size:14px;
-  white-space:pre-wrap;overflow-wrap:anywhere
-}
+.bubble{border-radius:20px;padding:12px 16px;line-height:1.6;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
 .bot .bubble{background:var(--bot);border:1px solid var(--border);border-top-left-radius:6px;box-shadow:0 2px 10px rgba(17,24,39,.04)}
 .user .bubble{background:var(--accent);color:#fff;border-top-right-radius:6px}
 .bubble img{max-width:100%;max-height:350px;border-radius:12px;margin-top:8px;display:block}
-.analysis{
-  margin-top:8px;background:var(--panel);border:1px solid var(--border);
-  border-radius:14px;padding:11px 13px;font-size:12px;color:var(--muted)
-}
+.analysis{margin-top:8px;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:11px 13px;font-size:12px;color:var(--muted)}
 .analysis strong{display:block;color:var(--text);margin-bottom:7px}
 .analysis div{margin-top:5px}
 .thinking .bubble{color:var(--muted)}
@@ -127,112 +95,47 @@ button{cursor:pointer}
 .dots i{width:5px;height:5px;border-radius:50%;background:var(--muted);animation:pulse 1s infinite}
 .dots i:nth-child(2){animation-delay:.15s}
 .dots i:nth-child(3){animation-delay:.3s}
-
-/* MESSAGE ACTIONS */
 .msg-actions{display:flex;gap:2px;margin-top:6px;opacity:0;transition:opacity .15s}
 .message:hover .msg-actions,.message:focus-within .msg-actions{opacity:1}
-.msg-actions button{
-  border:0;background:transparent;color:var(--muted);
-  padding:5px 9px;border-radius:999px;font-size:14px;line-height:1;
-}
+.msg-actions button{border:0;background:transparent;color:var(--muted);padding:5px 9px;border-radius:999px;font-size:14px;line-height:1}
 .msg-actions button:hover{background:var(--panel);color:var(--text)}
-
-/* SYSTEM MESSAGE */
-.system-msg{
-  align-self:center;text-align:center;font-size:12px;color:var(--muted);
-  padding:8px 16px;white-space:pre-wrap;line-height:1.6;max-width:600px;
-  font-style:italic;background:var(--panel);border:1px solid var(--border);border-radius:16px
-}
-
-/* JUMP TO BOTTOM */
-.jump-bottom{
-  position:absolute;right:22px;bottom:130px;width:38px;height:38px;
-  border-radius:50%;border:1px solid var(--border);background:var(--panel);
-  color:var(--muted);display:grid;place-items:center;
-  box-shadow:var(--shadow);z-index:10;
-  opacity:0;pointer-events:none;transition:opacity .2s
-}
+.system-msg{align-self:center;text-align:center;font-size:12px;color:var(--muted);padding:8px 16px;white-space:pre-wrap;line-height:1.6;max-width:600px;font-style:italic;background:var(--panel);border:1px solid var(--border);border-radius:16px}
+.jump-bottom{position:absolute;right:22px;bottom:130px;width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--panel);color:var(--muted);display:grid;place-items:center;box-shadow:var(--shadow);z-index:10;opacity:0;pointer-events:none;transition:opacity .2s}
 .jump-bottom.visible{opacity:1;pointer-events:auto}
 .jump-bottom:hover{color:var(--text);background:var(--soft)}
-
-/* INPUT */
 .composer-wrap{padding:8px 20px 16px;width:100%}
-.composer{
-  display:flex;align-items:flex-end;gap:6px;
-  max-width:820px;margin:auto;background:var(--panel);border:1px solid var(--border);
-  border-radius:28px;padding:4px 6px 4px 20px;box-shadow:var(--shadow)
-}
+.composer{display:flex;align-items:flex-end;gap:6px;max-width:820px;margin:auto;background:var(--panel);border:1px solid var(--border);border-radius:28px;padding:4px 6px 4px 20px;box-shadow:var(--shadow)}
 .composer:focus-within{border-color:var(--accent)}
-textarea{
-  flex:1;display:block;min-width:0;resize:none;max-height:150px;min-height:44px;
-  padding:12px 4px 10px;border:0;outline:0;background:transparent;
-  color:var(--text);font-size:15px;line-height:1.45
-}
+textarea{flex:1;display:block;min-width:0;resize:none;max-height:150px;min-height:44px;padding:12px 4px 10px;border:0;outline:0;background:transparent;color:var(--text);font-size:15px;line-height:1.45}
 textarea::placeholder{color:var(--muted)}
-.send{
-  width:40px;height:40px;margin:2px 0;flex-shrink:0;border:0;border-radius:50%;
-  background:var(--accent);color:white;font-size:18px
-}
+.send{width:40px;height:40px;margin:2px 0;flex-shrink:0;border:0;border-radius:50%;background:var(--accent);color:white;font-size:18px}
 .send:hover{filter:brightness(1.1)}
 .send:disabled{opacity:.4}
 .tools{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;max-width:820px;margin:10px auto 0}
-.tool{
-  border:1px solid var(--border);background:var(--panel);color:var(--muted);padding:6px 13px;
-  border-radius:999px;font-size:12px;font-weight:500
-}
+.tool{border:1px solid var(--border);background:var(--panel);color:var(--muted);padding:6px 13px;border-radius:999px;font-size:12px;font-weight:500}
 .tool:hover{color:var(--text);border-color:var(--accent)}
 .disclaimer{max-width:820px;margin:10px auto 0;text-align:center;color:var(--muted);font-size:11px}
-
-/* LEGE STAAT = begroeting */
 .main.empty-state .messages{display:flex}
 .main.empty-state .message-container{max-width:none;width:100%;margin:0;flex:1}
 .main.empty-state .jump-bottom{display:none}
-.empty{
-  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
-  text-align:center;padding:9vh 20px 30px;min-height:0
-}
-.empty h1{
-  font-family:"Inter Tight","Inter",sans-serif;
-  font-size:clamp(38px,7.2vw,92px);font-weight:800;letter-spacing:-.05em;line-height:1.02;color:var(--text)
-}
+.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:9vh 20px 30px;min-height:0}
+.empty h1{font-family:"Inter Tight","Inter",sans-serif;font-size:clamp(38px,7.2vw,92px);font-weight:800;letter-spacing:-.05em;line-height:1.02;color:var(--text)}
 .when{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px;flex-wrap:wrap}
 .when .date{font-size:clamp(15px,1.6vw,20px);color:var(--muted);font-weight:500}
-.when .clock{
-  background:var(--panel);border:1px solid var(--border);border-radius:999px;
-  padding:9px 22px;font-size:clamp(15px,1.5vw,19px);font-weight:800;letter-spacing:.1em;
-  font-variant-numeric:tabular-nums;color:var(--text)
-}
+.when .clock{background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:9px 22px;font-size:clamp(15px,1.5vw,19px);font-weight:800;letter-spacing:.1em;font-variant-numeric:tabular-nums;color:var(--text)}
 .empty .composer-wrap{padding:0;margin-top:44px;max-width:700px}
 .empty .composer{max-width:700px;min-height:56px}
 .empty .tools,.empty .disclaimer{max-width:700px}
 .suggestions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px;max-width:720px}
-.suggestion{
-  background:var(--panel);border:1px solid var(--border);color:var(--text);
-  padding:10px 16px;border-radius:999px;font-size:13px;font-weight:500
-}
+.suggestion{background:var(--panel);border:1px solid var(--border);color:var(--text);padding:10px 16px;border-radius:999px;font-size:13px;font-weight:500}
 .suggestion:hover{background:var(--accentSoft);border-color:var(--accent)}
-
-/* MENU / TOAST */
-.menu{
-  position:fixed;z-index:20;width:170px;background:var(--panel);
-  border:1px solid var(--border);border-radius:14px;padding:5px;
-  box-shadow:0 8px 30px rgba(0,0,0,.14)
-}
-.menu button{
-  display:block;width:100%;text-align:left;padding:10px;border:0;
-  background:transparent;color:var(--text);border-radius:9px;font-size:12px
-}
+.menu{position:fixed;z-index:20;width:170px;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:5px;box-shadow:0 8px 30px rgba(0,0,0,.14)}
+.menu button{display:block;width:100%;text-align:left;padding:10px;border:0;background:transparent;color:var(--text);border-radius:9px;font-size:12px}
 .menu button:hover{background:var(--soft)}
 .menu .delete{color:var(--danger)}
-.toast{
-  position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
-  background:var(--text);color:var(--panel);padding:11px 18px;
-  border-radius:999px;font-size:12px;z-index:40;animation:fade .15s
-}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--panel);padding:11px 18px;border-radius:999px;font-size:12px;z-index:40;animation:fade .15s}
 .hidden{display:none!important}
 .overlay{position:fixed;inset:0;background:#0005;z-index:14}
-
-/* MODAL */
 .backdrop{position:fixed;inset:0;z-index:30;background:#0005;display:grid;place-items:center;padding:20px}
 .modal{width:100%;max-width:400px;background:var(--panel);border:1px solid var(--border);border-radius:24px;padding:22px}
 .modal h3{font-size:18px;margin-bottom:8px;font-family:"Inter Tight","Inter",sans-serif;letter-spacing:-.02em}
@@ -247,14 +150,10 @@ textarea::placeholder{color:var(--muted)}
 .kb-item{border:1px solid var(--border);border-radius:14px;padding:10px}
 .kb-q{font-size:12px;font-weight:600;color:var(--accent);margin-bottom:4px}
 .kb-a{font-size:12px;color:var(--text);line-height:1.5;white-space:pre-wrap}
-
-/* SCROLLBARS */
 ::-webkit-scrollbar{width:6px}
 ::-webkit-scrollbar-thumb{background:var(--border);border-radius:10px}
-
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @keyframes pulse{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
-
 @media(min-width:861px){ .overlay{display:none!important} }
 @media(max-width:860px){
   .sidebar{position:fixed;inset:0 auto 0 0;width:290px;transform:translateX(-100%);transition:transform .22s ease}
@@ -271,96 +170,54 @@ textarea::placeholder{color:var(--muted)}
 }
 </style>
 </head>
-
 <body>
 <div class="app">
-
   <aside class="sidebar" id="sidebar">
     <div class="brand">
       <img src="logo.png" alt="Nexi" onerror="this.style.display='none'">
-      <div>
-        <div class="brand-name">Nexi</div>
-        <div class="brand-sub">Jouw chatomgeving</div>
-      </div>
+      <div><div class="brand-name">Nexi</div><div class="brand-sub">Jouw chatomgeving</div></div>
     </div>
-
     <button class="new-chat" id="newChat"><span>＋</span> Nieuwe chat</button>
-
-    <div class="search">
-      <span>⌕</span>
-      <input id="search" placeholder="Zoek chats..." type="search">
-    </div>
-
+    <div class="search"><span>⌕</span><input id="search" placeholder="Zoek chats..." type="search"></div>
     <div class="label">GESPREKKEN</div>
     <div class="chat-list" id="chatList"></div>
-
-    <div class="sidebar-bottom">
-      <div class="bottom-row">
-        <div class="profile">
-          <div class="profile-avatar" id="profileAvatar">N</div>
-          <div>
-            <div class="profile-sub">Lokale opslag</div>
-          </div>
-        </div>
-        <button class="icon-btn" id="theme" title="Thema">◐</button>
-        <button class="icon-btn" id="settings" title="Instellingen">⚙</button>
-      </div>
-    </div>
+    <div class="sidebar-bottom"><div class="bottom-row">
+      <div class="profile"><div class="profile-avatar" id="profileAvatar">N</div><div><div class="profile-sub">Lokale opslag</div></div></div>
+      <button class="icon-btn" id="theme" title="Thema">◐</button>
+      <button class="icon-btn" id="settings" title="Instellingen">⚙</button>
+    </div></div>
   </aside>
-
   <main class="main" id="mainEl">
     <header class="topbar">
       <button class="icon-btn mobile-menu" id="mobileMenu" title="Gesprekken">☰</button>
-      <div>
-        <div class="header-title" id="headerTitle">Nexi</div>
-        <div class="header-sub">Gesprek met Nexi</div>
-      </div>
+      <div><div class="header-title" id="headerTitle">Nexi</div><div class="header-sub">Gesprek met Nexi</div></div>
       <div class="spacer"></div>
       <div class="status"><span class="dot"></span> Beschikbaar</div>
+      <button class="icon-btn" id="picoModeBtn" title="Pico Mode (BLE) - alleen in Chrome">📡 Pico Mode: Uit</button>
       <button class="icon-btn" id="tabNew" title="Nieuwe chat">＋</button>
       <button class="icon-btn" id="tabKnowledge" title="Geleerde kennis">📚</button>
       <button class="icon-btn" id="renameCurrent" title="Chat hernoemen">✎</button>
     </header>
-
-    <section class="messages" id="messages">
-      <div class="message-container" id="messageContainer"></div>
-    </section>
-
+    <section class="messages" id="messages"><div class="message-container" id="messageContainer"></div></section>
     <button class="jump-bottom" id="jumpBottom" title="Naar beneden">↓</button>
-
     <div class="composer-wrap" id="composerWrap">
-      <div class="composer">
-        <textarea id="input" rows="1" placeholder="Typ een bericht aan Nexi..."></textarea>
-        <button class="send" id="send" title="Versturen">↑</button>
-      </div>
-      <div class="tools">
-        <button class="tool" id="analysisToggle">⌘ Analyse</button>
-        <button class="tool" id="exportChat">↓ Chat exporteren</button>
-      </div>
+      <div class="composer"><textarea id="input" rows="1" placeholder="Typ een bericht aan Nexi..."></textarea><button class="send" id="send" title="Versturen">↑</button></div>
+      <div class="tools"><button class="tool" id="analysisToggle">⌘ Analyse</button><button class="tool" id="exportChat">↓ Chat exporteren</button></div>
       <div class="disclaimer">Nexi leert van elk antwoord dat jij geeft. Typ <b>/help</b> voor commando's.</div>
     </div>
   </main>
 </div>
-
 <div id="overlay" class="overlay hidden"></div>
 <div id="modalRoot"></div>
 <div id="menu" class="menu hidden"></div>
 <div id="toastRoot"></div>
 <input type="file" id="backupInput" accept=".txt,text/plain" hidden>
-
 <script>
-/* ======================================================
-   NEXI — vloeiende lerende versie
-====================================================== */
-
 const STORAGE = "nexi_data_v3";
 const THEME_KEY = "nexi_theme";
 const NAME_KEY = "nexi_username";
 const BACKUP_MARKER = "NEXI BACKUP FILE";
-
-/* Alles onder deze drempel = "weet ik niet" */
 const UNKNOWN_BELOW = 0.35;
-
 let data = { version:1, chats:[], learned:[] };
 let currentChatId = null;
 let qaDatabase = [];
@@ -368,10 +225,7 @@ let analysisMode = false;
 let thinking = false;
 let menuChatId = null;
 let userName = "Gebruiker";
-
-/* Onthoudt de laatste onbeantwoorde vraag → volgende bericht wordt geleerd */
 let pendingLearn = null;
-
 const $ = id => document.getElementById(id);
 const chatList = $("chatList");
 const messageContainer = $("messageContainer");
@@ -381,1104 +235,75 @@ const send = $("send");
 const jumpBottom = $("jumpBottom");
 const mainEl = $("mainEl");
 const composerWrap = $("composerWrap");
-
-/* ---------- HELPERS ---------- */
-
 function id(){ return "c_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2,7); }
 function currentChat(){ return data.chats.find(c => c.id === currentChatId) || null; }
-function escapeHTML(s){
-  return String(s ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;")
-    .replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");
-}
-function save(){
-  try{ localStorage.setItem(STORAGE, JSON.stringify(data)); }
-  catch(e){ toast("Opslaan mislukt — opslag mogelijk vol."); }
-}
-function toast(message){
-  $("toastRoot").innerHTML = "";
-  const t = document.createElement("div");
-  t.className = "toast"; t.textContent = message;
-  $("toastRoot").appendChild(t);
-  setTimeout(()=>t.remove(), 2400);
-}
+function escapeHTML(s){ return String(s ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;"); }
+function save(){ try{ localStorage.setItem(STORAGE, JSON.stringify(data)); }catch(e){ toast("Opslaan mislukt — opslag mogelijk vol."); } }
+function toast(message){ $("toastRoot").innerHTML = ""; const t = document.createElement("div"); t.className = "toast"; t.textContent = message; $("toastRoot").appendChild(t); setTimeout(()=>t.remove(), 2400); }
 function time(t){ return new Date(t).toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"}); }
 function safeFilename(s){ return String(s).replace(/[\\/:*?"<>|]/g,"_").slice(0,80) || "chat"; }
-function truncate(s, n){
-  s = String(s);
-  return s.length > n ? s.slice(0, n - 1) + "…" : s;
-}
-
-/* ======================================================
-   BEGROETING + KLOK
-====================================================== */
-
-function greeting(){
-  const h = new Date().getHours();
-  if(h < 6)  return "Goedenacht";
-  if(h < 12) return "Goedemorgen";
-  if(h < 18) return "Goedemiddag";
-  return "Goedenavond";
-}
-
-function updateClock(){
-  const now = new Date();
-  const dateEl = document.querySelector(".when .date");
-  const clockEl = document.querySelector(".when .clock");
-  const greetEl = document.querySelector(".empty h1 .greet");
-  if(dateEl){
-    const d = now.toLocaleDateString("nl-NL",{ weekday:"long", day:"numeric", month:"long" });
-    dateEl.textContent = d.charAt(0).toUpperCase() + d.slice(1);
-  }
-  if(clockEl) clockEl.textContent = now.toLocaleTimeString("nl-NL",{ hour:"2-digit", minute:"2-digit" });
-  if(greetEl) greetEl.textContent = greeting();
-}
-
-function applyUserName(){
-  // Geen persoonlijke naam meer in de interface
-  if($("profileAvatar")) $("profileAvatar").textContent = "N";
-}
-
-function changeName(){
-  const n = prompt("Hoe moet ik je noemen?", userName);
-  if(n === null) return;
-  userName = n.trim().slice(0, 30) || "Gebruiker";
-  try{ localStorage.setItem(NAME_KEY, userName); }catch{}
-  applyUserName();
-  toast("Naam opgeslagen");
-}
-
-/* ======================================================
-   TEKST-FORMATTERING (hoofdletter + eindpunt)
-====================================================== */
-
-function formatAnswer(text){
-  let t = String(text ?? "").trim();
-  if(!t) return "";
-  t = t.charAt(0).toUpperCase() + t.slice(1);
-  if(!/[.!?…]$/.test(t)) t += ".";
-  return t;
-}
-
-/* ======================================================
-   NORMALISATIE + MATCHING
-====================================================== */
-
-function normalize(s){
-  return String(s ?? "")
-    .toLowerCase()
-    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
-    .replace(/[^\p{L}\p{N}\s]/gu," ")
-    .replace(/\s+/g," ")
-    .trim();
-}
-
-const STOPWORDS = new Set([
-  "de","het","een","ik","je","jij","we","wij","ze","zij","mij","me",
-  "is","was","zijn","ben","heb","heeft","had","do","does","did","en","of",
-  "maar","dat","dit","wat","hoe","waar","wie","aan","in","op","voor","van",
-  "met","naar","the","a","an","and","or","are","you","i","it","to","please",
-  "can","could","would","should","will","shall","my","your","our","their"
-]);
-
-function tokenize(s){
-  return normalize(s).split(" ").filter(w => w.length>1 && !STOPWORDS.has(w));
-}
-
-function levenshtein(a,b){
-  if(a===b) return 0;
-  const m=a.length, n=b.length;
-  if(!m) return n; if(!n) return m;
-  const dp=new Array(n+1);
-  for(let j=0;j<=n;j++) dp[j]=j;
-  for(let i=1;i<=m;i++){
-    let prev=dp[0];
-    dp[0]=i;
-    for(let j=1;j<=n;j++){
-      const tmp=dp[j];
-      dp[j]=Math.min(dp[j]+1, dp[j-1]+1, prev+(a[i-1]===b[j-1]?0:1));
-      prev=tmp;
-    }
-  }
-  return dp[n];
-}
-function similarity(a,b){
-  if(!a||!b) return 0;
-  if(a===b) return 1;
-  return 1 - levenshtein(a,b)/Math.max(a.length,b.length);
-}
-function diceBigrams(a,b){
-  if(a.length<2||b.length<2) return a===b?1:0;
-  const A=new Set(), B=new Set();
-  for(let i=0;i<a.length-1;i++) A.add(a.slice(i,i+2));
-  for(let i=0;i<b.length-1;i++) B.add(b.slice(i,i+2));
-  let inter=0;
-  for(const g of A) if(B.has(g)) inter++;
-  return 2*inter/(A.size+B.size);
-}
-
-function score(query, target){
-  const q = normalize(query);
-  const t = normalize(target);
-  if(!q||!t) return 0;
-  if(q===t) return 1;
-
-  const qw = tokenize(q);
-  const tw = tokenize(t);
-  if(!qw.length || !tw.length) return 0;
-
-  const tSet = new Set(tw);
-  let exact = 0, fuzzy = 0;
-  for(const w of qw){
-    if(tSet.has(w)){ exact++; continue; }
-    let best = 0;
-    for(const tw2 of tw){
-      const s = similarity(w, tw2);
-      if(s>best) best = s;
-    }
-    if(best >= 0.82) fuzzy += best;
-  }
-
-  const tokenScore = (exact + fuzzy * 0.85) / Math.max(qw.length, tw.length);
-  const bg = diceBigrams(q, t);
-
-  let s = 0.60 * tokenScore + 0.35 * bg;
-  if(exact === qw.length && qw.length >= 2) s += 0.10;
-  if(t.includes(q) || q.includes(t)) s += 0.12;
-
-  return Math.min(1, s);
-}
-
-function bestMatch(db, text){
-  let best=null, highest=0;
-  for(const item of db){
-    const s = score(text, item.vraag);
-    if(s > highest){ highest = s; best = item; }
-  }
-  return { match:best, score:highest };
-}
-
-/* ======================================================
-   META-ANTWOORDEN
-====================================================== */
-
+function truncate(s, n){ s = String(s); return s.length > n ? s.slice(0, n - 1) + "…" : s; }
+function greeting(){ const h = new Date().getHours(); if(h < 6) return "Goedenacht"; if(h < 12) return "Goedemorgen"; if(h < 18) return "Goedemiddag"; return "Goedenavond"; }
+function updateClock(){ const now = new Date(); const dateEl = document.querySelector(".when .date"); const clockEl = document.querySelector(".when .clock"); const greetEl = document.querySelector(".empty h1 .greet"); if(dateEl){ const d = now.toLocaleDateString("nl-NL",{ weekday:"long", day:"numeric", month:"long" }); dateEl.textContent = d.charAt(0).toUpperCase() + d.slice(1); } if(clockEl) clockEl.textContent = now.toLocaleTimeString("nl-NL",{ hour:"2-digit", minute:"2-digit" }); if(greetEl) greetEl.textContent = greeting(); }
+function applyUserName(){ if($("profileAvatar")) $("profileAvatar").textContent = "N"; }
+function changeName(){ const n = prompt("Hoe moet ik je noemen?", userName); if(n === null) return; userName = n.trim().slice(0, 30) || "Gebruiker"; try{ localStorage.setItem(NAME_KEY, userName); }catch{} applyUserName(); toast("Naam opgeslagen"); }
+function formatAnswer(text){ let t = String(text ?? "").trim(); if(!t) return ""; t = t.charAt(0).toUpperCase() + t.slice(1); if(!/[.!?…]$/.test(t)) t += "."; return t; }
+function normalize(s){ return String(s ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim(); }
+const STOPWORDS = new Set(["de","het","een","ik","je","jij","we","wij","ze","zij","mij","me","is","was","zijn","ben","heb","heeft","had","do","does","did","en","of","maar","dat","dit","wat","hoe","waar","wie","aan","in","op","voor","van","met","naar","the","a","an","and","or","are","you","i","it","to","please","can","could","would","should","will","shall","my","your","our","their"]);
+function tokenize(s){ return normalize(s).split(" ").filter(w => w.length>1 && !STOPWORDS.has(w)); }
+function levenshtein(a,b){ if(a===b) return 0; const m=a.length, n=b.length; if(!m) return n; if(!n) return m; const dp=new Array(n+1); for(let j=0;j<=n;j++) dp[j]=j; for(let i=1;i<=m;i++){ let prev=dp[0]; dp[0]=i; for(let j=1;j<=n;j++){ const tmp=dp[j]; dp[j]=Math.min(dp[j]+1, dp[j-1]+1, prev+(a[i-1]===b[j-1]?0:1)); prev=tmp; } } return dp[n]; }
+function similarity(a,b){ if(!a||!b) return 0; if(a===b) return 1; return 1 - levenshtein(a,b)/Math.max(a.length,b.length); }
+function diceBigrams(a,b){ if(a.length<2||b.length<2) return a===b?1:0; const A=new Set(), B=new Set(); for(let i=0;i<a.length-1;i++) A.add(a.slice(i,i+2)); for(let i=0;i<b.length-1;i++) B.add(b.slice(i,i+2)); let inter=0; for(const g of A) if(B.has(g)) inter++; return 2*inter/(A.size+B.size); }
+function score(query, target){ const q = normalize(query); const t = normalize(target); if(!q||!t) return 0; if(q===t) return 1; const qw = tokenize(q); const tw = tokenize(t); if(!qw.length || !tw.length) return 0; const tSet = new Set(tw); let exact = 0, fuzzy = 0; for(const w of qw){ if(tSet.has(w)){ exact++; continue; } let best = 0; for(const tw2 of tw){ const s = similarity(w, tw2); if(s>best) best = s; } if(best >= 0.82) fuzzy += best; } const tokenScore = (exact + fuzzy * 0.85) / Math.max(qw.length, tw.length); const bg = diceBigrams(q, t); let s = 0.60 * tokenScore + 0.35 * bg; if(exact === qw.length && qw.length >= 2) s += 0.10; if(t.includes(q) || q.includes(t)) s += 0.12; return Math.min(1, s); }
+function bestMatch(db, text){ let best=null, highest=0; for(const item of db){ const s = score(text, item.vraag); if(s > highest){ highest = s; best = item; } } return { match:best, score:highest }; }
 const metaAnswers = [
-  {
-    patterns: [/\b(hoe|wat)\b.*\b(leer|leren|train)/i, /leer.*(je|jij|ik|nex)/i],
-    answer:
-      "Ik leer terwijl we praten. Als ik iets niet weet, typ je gewoon het antwoord in je volgende bericht — dan onthoud ik het meteen.\n\n" +
-      "Handmatig kan ook:\n" +
-      "• /leer vraag = antwoord\n" +
-      "• 📌 onder een antwoord van mij\n\n" +
-      "Zien wat ik weet: /lijst. Vergeten: /verwijder vraag."
-  },
-  {
-    patterns: [/wat kun je( allemaal)?/i, /wat kan je( allemaal)?/i, /^help$/i],
-    answer:
-      "Ik ben Nexi — een lokale chatassistent die constant bijleert.\n\n" +
-      "Zo werk ik:\n" +
-      "• Weet ik iets niet, dan onthoud ik jouw volgende bericht als antwoord\n" +
-      "• Ik leer ook via /leer of de 📌-knop\n" +
-      "• Alles staat lokaal opgeslagen\n\n" +
-      "Commando's:\n" +
-      "/leer vraag = antwoord  — iets nieuws leren\n" +
-      "/verwijder vraag         — iets vergeten\n" +
-      "/lijst                   — geleerde kennis tonen\n" +
-      "/help                    — deze uitleg"
-  }
+  { patterns: [/\b(hoe|wat)\b.*\b(leer|leren|train)/i, /leer.*(je|jij|ik|nex)/i], answer: "Ik leer terwijl we praten. Als ik iets niet weet, typ je gewoon het antwoord in je volgende bericht — dan onthoud ik het meteen.\n\nHandmatig kan ook:\n• /leer vraag = antwoord\n• 📌 onder een antwoord van mij\n\nZien wat ik weet: /lijst. Vergeten: /verwijder vraag." },
+  { patterns: [/wat kun je( allemaal)?/i, /wat kan je( allemaal)?/i, /^help$/i], answer: "Ik ben Nexi — een lokale chatassistent die constant bijleert.\n\nZo werk ik:\n• Weet ik iets niet, dan onthoud ik jouw volgende bericht als antwoord\n• Ik leer ook via /leer of de 📌-knop\n• Alles staat lokaal opgeslagen\n\nCommando's:\n/leer vraag = antwoord  — iets nieuws leren\n/verwijder vraag         — iets vergeten\n/lijst                   — geleerde kennis tonen\n/help                    — deze uitleg" }
 ];
-
-/* ======================================================
-   HULP: lijkt dit op een nieuwe vraag?
-====================================================== */
-
-function looksLikeQuestion(text){
-  const t = String(text).trim().toLowerCase();
-  if(!t) return false;
-  if(t.endsWith("?")) return true;
-  return /^(wat|hoe|waar|wanneer|waarom|wie|welke|wiens|is|kan|kun|kun\s+je|kan\s+je|heb|heeft|heb\s+je|doet|denk|vind|wil|mag|moet)\b/i.test(t);
-}
-
-const SKIP_LEARN = new Set([
-  "ja","nee","ok","oke","oké","okee","dank","thanks","thank you","bedankt",
-  "yes","no","tuurlijk","zeker","goed","prima","top","nice","cool","leuk",
-  "haha","lol","hm","hmm","mhm","uh","uhu","ah","oh","oké dan","prima hoor"
-]);
-
-/* ======================================================
-   CHAT MANAGEMENT
-====================================================== */
-
-function createChat(name){
-  const chat = {
-    id: id(),
-    title: name || "Nieuwe chat",
-    created: Date.now(),
-    updated: Date.now(),
-    messages: []
-  };
-  data.chats.unshift(chat);
-  currentChatId = chat.id;
-  pendingLearn = null;
-  save(); renderChats(); renderMessages(); updateHeader(); closeSidebar();
-  input.focus();
-  return chat;
-}
-
-function switchChat(chatId){
-  currentChatId = chatId;
-  pendingLearn = null;
-  renderChats(); renderMessages(); updateHeader(); closeSidebar();
-  input.focus();
-}
-
-function renameChat(chatId){
-  const chat = data.chats.find(c => c.id === chatId);
-  if(!chat) return;
-  const name = prompt("Naam van de chat:", chat.title);
-  if(name === null) return;
-  chat.title = name.trim() || "Nieuwe chat";
-  chat.updated = Date.now();
-  save(); renderChats(); updateHeader();
-}
-
-function deleteChat(chatId){
-  const chat = data.chats.find(c => c.id === chatId);
-  if(!chat) return;
-  if(!confirm(`Chat "${chat.title}" verwijderen?`)) return;
-
-  data.chats = data.chats.filter(c => c.id !== chatId);
-  if(currentChatId === chatId) currentChatId = data.chats[0]?.id || null;
-  save();
-
-  if(!currentChatId) createChat("Nieuwe chat");
-  else { renderChats(); renderMessages(); updateHeader(); }
-}
-
-function renderChats(){
-  const query = $("search").value.toLowerCase().trim();
-  chatList.innerHTML = "";
-
-  data.chats.filter(c => {
-    const last = c.messages?.at(-1)?.text || "";
-    return c.title.toLowerCase().includes(query) || last.toLowerCase().includes(query);
-  }).forEach(chat => {
-    const item = document.createElement("div");
-    item.className = "chat-item" + (chat.id === currentChatId ? " active" : "");
-
-    const icon = document.createElement("div");
-    icon.className = "chat-icon"; icon.textContent = "▤";
-
-    const info = document.createElement("div");
-    info.className = "chat-info";
-
-    const title = document.createElement("div");
-    title.className = "chat-title"; title.textContent = chat.title;
-
-    const preview = document.createElement("div");
-    preview.className = "chat-preview";
-    preview.textContent = chat.messages?.at(-1)?.text || "Nog geen berichten";
-
-    info.append(title, preview);
-
-    const more = document.createElement("button");
-    more.className = "more"; more.textContent = "⋯";
-    more.onclick = e => { e.stopPropagation(); showMenu(chat.id, more); };
-
-    item.append(icon, info, more);
-    item.onclick = () => switchChat(chat.id);
-    chatList.appendChild(item);
-  });
-}
-
-function updateHeader(){
-  const chat = currentChat();
-  $("headerTitle").textContent = chat && chat.messages.length ? chat.title : "Nexi";
-}
-
-/* ---------- CHAT MENU ---------- */
-
-function showMenu(chatId, button){
-  menuChatId = chatId;
-  const r = button.getBoundingClientRect();
-  $("menu").innerHTML = `
-    <button data-action="rename">✎ &nbsp; Hernoemen</button>
-    <button data-action="export">↓ &nbsp; Exporteren</button>
-    <button class="delete" data-action="delete">⌫ &nbsp; Verwijderen</button>
-  `;
-  $("menu").classList.remove("hidden");
-  $("menu").style.left = Math.min(r.left, innerWidth - 180) + "px";
-  $("menu").style.top = Math.min(r.bottom + 4, innerHeight - 150) + "px";
-
-  $("menu").querySelectorAll("[data-action]").forEach(b => {
-    b.onclick = () => {
-      $("menu").classList.add("hidden");
-      const a = b.dataset.action;
-      if(a === "rename") renameChat(chatId);
-      if(a === "delete") deleteChat(chatId);
-      if(a === "export") exportChat(chatId);
-    };
-  });
-}
-document.addEventListener("click", e => {
-  if(!$("menu").contains(e.target)) $("menu").classList.add("hidden");
-});
-
-/* ======================================================
-   MESSAGES
-====================================================== */
-
-function addMessage(role, text, analysis = null){
-  const chat = currentChat();
-  if(!chat) return null;
-  const msg = { id:id(), role, text:String(text), time:Date.now(), analysis };
-  chat.messages.push(msg);
-  chat.updated = Date.now();
-  save(); renderMessages(); renderChats(); updateHeader();
-  return msg;
-}
-
-function addSystem(text){
-  const chat = currentChat();
-  if(!chat) return;
-  chat.messages.push({ id:id(), role:"system", text:String(text), time:Date.now() });
-  chat.updated = Date.now();
-  save(); renderMessages(); renderChats(); updateHeader();
-}
-
-function renderMessages(){
-  const hadFocus = document.activeElement === input;
-
-  /* typebalk altijd eerst terug naar onderaan voordat de lijst wordt geleegd */
-  if(composerWrap.parentElement !== mainEl) mainEl.appendChild(composerWrap);
-  messageContainer.innerHTML = "";
-
-  const chat = currentChat();
-  const isEmpty = !chat || !chat.messages.length;
-  mainEl.classList.toggle("empty-state", isEmpty);
-  input.placeholder = isEmpty ? "Waar zullen we het over hebben?" : "Typ een bericht aan Nexi...";
-
-  if(isEmpty){ showEmpty(); }
-  else { chat.messages.forEach(renderMessage); scrollBottom(); }
-
-  updateHeader();
-  if(hadFocus) input.focus();
-}
-
-function showEmpty(){
-  const empty = document.createElement("div");
-  empty.className = "empty";
-
-  const heading = document.createElement("h1");
-  const greet = document.createElement("span");
-  greet.className = "greet";
-  const dot = document.createTextNode(".");
-  heading.append(greet, dot);
-
-  const when = document.createElement("div");
-  when.className = "when";
-  const date = document.createElement("span");
-  date.className = "date";
-  const clock = document.createElement("span");
-  clock.className = "clock";
-  when.append(date, clock);
-
-  const suggestions = document.createElement("div");
-  suggestions.className = "suggestions";
-
-  [
-    "Vertel me een leuk weetje",
-    "Wat kun je allemaal?",
-    "Hoe leer jij eigenlijk?",
-    "Leg iets simpel uit"
-  ].forEach(s => {
-    const b = document.createElement("button");
-    b.className = "suggestion"; b.textContent = s;
-    b.onclick = () => { input.value = s; sendMessage(); };
-    suggestions.appendChild(b);
-  });
-
-  /* de typebalk komt onder de begroeting te staan */
-  empty.append(heading, when, composerWrap, suggestions);
-  messageContainer.appendChild(empty);
-  updateClock();
-}
-
-function renderMessage(msg){
-  if(msg.role === "system"){
-    const el = document.createElement("div");
-    el.className = "system-msg";
-    el.textContent = msg.text;
-    messageContainer.appendChild(el);
-    return;
-  }
-
-  const wrapper = document.createElement("div");
-  wrapper.className = "message " + (msg.role === "user" ? "user" : "bot");
-
-  const avatar = document.createElement("div");
-  avatar.className = "avatar";
-  if(msg.role === "bot"){
-    const img = document.createElement("img");
-    img.src = "logo.png"; img.alt = "Nexi";
-    img.onerror = () => { avatar.textContent = "N"; };
-    avatar.appendChild(img);
-  } else {
-    avatar.textContent = "J";
-  }
-
-  const body = document.createElement("div");
-  body.className = "body";
-
-  const name = document.createElement("div");
-  name.className = "name";
-  name.textContent = (msg.role === "user" ? "Jij" : "Nexi") + " · " + time(msg.time);
-
-  const bubble = document.createElement("div");
-  bubble.className = "bubble";
-  renderTextSafely(bubble, msg.text);
-
-  body.append(name, bubble);
-
-  if(analysisMode && msg.analysis?.length){
-    const panel = document.createElement("div");
-    panel.className = "analysis";
-    const strong = document.createElement("strong");
-    strong.textContent = "Analyse";
-    panel.appendChild(strong);
-    msg.analysis.forEach(step => {
-      const row = document.createElement("div");
-      row.textContent = (step.ok ? "✓ " : "– ") + step.text;
-      panel.appendChild(row);
-    });
-    body.appendChild(panel);
-  }
-
-  /* Actieknoppen (alleen symbolen) */
-  const actions = document.createElement("div");
-  actions.className = "msg-actions";
-
-  const copyBtn = document.createElement("button");
-  copyBtn.textContent = "📋";
-  copyBtn.title = "Kopiëren";
-  copyBtn.setAttribute("aria-label","Kopiëren");
-  copyBtn.onclick = () => copyText(msg.text);
-  actions.appendChild(copyBtn);
-
-  if(msg.role === "bot"){
-    const learnBtn = document.createElement("button");
-    learnBtn.textContent = "📌";
-    learnBtn.title = "Leer dit als antwoord op de vorige vraag";
-    learnBtn.setAttribute("aria-label","Leer dit");
-    learnBtn.onclick = () => learnFromBotMessage(msg);
-    actions.appendChild(learnBtn);
-
-    const chat = currentChat();
-    const lastBot = chat && [...chat.messages].reverse().find(m => m.role === "bot");
-    if(lastBot && lastBot.id === msg.id){
-      const regenBtn = document.createElement("button");
-      regenBtn.textContent = "↻";
-      regenBtn.title = "Opnieuw antwoorden";
-      regenBtn.setAttribute("aria-label","Opnieuw");
-      regenBtn.onclick = () => regenerateLast();
-      actions.appendChild(regenBtn);
-    }
-  }
-
-  body.appendChild(actions);
-
-  wrapper.append(avatar, body);
-  messageContainer.appendChild(wrapper);
-}
-
-function renderTextSafely(container, text){
-  const regex = /(https?:\/\/[^\s<]+?\.(?:png|jpe?g|gif|webp|svg)(?:\?[^\s<]*)?)/gi;
-  const parts = String(text).split(regex);
-  parts.forEach(part => {
-    if(!part) return;
-    if(/^https?:\/\/.+\.(png|jpe?g|gif|webp|svg)(\?.*)?$/i.test(part)){
-      const img = document.createElement("img");
-      img.src = part; img.alt = "Afbeelding"; img.loading = "lazy";
-      img.onerror = () => img.remove();
-      container.appendChild(img);
-    } else {
-      container.appendChild(document.createTextNode(part));
-    }
-  });
-}
-
-function scrollBottom(smooth){
-  if(smooth) messages.scrollTo({ top: messages.scrollHeight, behavior:"smooth" });
-  else requestAnimationFrame(() => messages.scrollTop = messages.scrollHeight);
-}
-
-function showThinking(){
-  const el = document.createElement("div");
-  el.className = "message bot thinking";
-  el.id = "thinking";
-  el.innerHTML = `
-    <div class="avatar"><img src="logo.png" onerror="this.parentElement.textContent='N'"></div>
-    <div class="body">
-      <div class="name">Nexi</div>
-      <div class="bubble">Nexi zoekt... <span class="dots"><i></i><i></i><i></i></span></div>
-    </div>`;
-  messageContainer.appendChild(el);
-  scrollBottom();
-  return el;
-}
-
-/* ---------- KOPIËREN ---------- */
-
-async function copyText(text){
-  try{
-    await navigator.clipboard.writeText(text);
-    toast("Gekopieerd");
-  }catch{
-    const ta = document.createElement("textarea");
-    ta.value = text; document.body.appendChild(ta);
-    ta.select(); document.execCommand("copy"); ta.remove();
-    toast("Gekopieerd");
-  }
-}
-
-/* ======================================================
-   REACTIES.TXT
-====================================================== */
-
-async function loadResponses(){
-  try{
-    const res = await fetch("https://raw.githubusercontent.com/jimisdebest/nexi/main/reacties.txt");
-    if(!res.ok) throw new Error("Geen reacties");
-    const text = await res.text();
-
-    qaDatabase = text.split(/\r?\n/).map(line => {
-      const i = line.indexOf("=");
-      if(i < 0) return null;
-      const vraag = line.slice(0, i).trim();
-      const antwoord = line.slice(i + 1).trim();
-      if(!vraag || !antwoord) return null;
-      return { vraag, antwoord };
-    }).filter(Boolean);
-  }catch(e){
-    console.warn("reacties.txt niet geladen:", e);
-    qaDatabase = [];
-  }
-}
-
-/* ======================================================
-   ANSWER ENGINE
-====================================================== */
-
-async function getAnswer(text){
-  /* Meta-antwoorden */
-  for(const meta of metaAnswers){
-    if(meta.patterns.some(p => p.test(text))){
-      return {
-        answer: meta.answer,
-        analysis: [{ text:"Meta-vraag herkend", ok:true }],
-        matched: true
-      };
-    }
-  }
-
-  const analysis = [
-    { text:`Geleerde kennis (${data.learned.length} items)`, ok:true },
-    { text:`reacties.txt (${qaDatabase.length} items)`, ok:qaDatabase.length > 0 }
-  ];
-
-  const learned = bestMatch(data.learned, text);
-  const base    = bestMatch(qaDatabase, text);
-
-  let match = null, best = 0, source = "";
-
-  if(learned.match && learned.score > best){
-    match = learned.match; best = learned.score; source = "geleerde kennis";
-  }
-  if(base.match && base.score > best){
-    match = base.match; best = base.score; source = "reacties.txt";
-  }
-
-  if(match && best >= UNKNOWN_BELOW){
-    analysis.push({
-      text:`Match (${Math.round(best * 100)}%) uit ${source}`,
-      ok:true
-    });
-    return { answer: match.antwoord, analysis, matched: true };
-  }
-
-  analysis.push({ text:"Geen passende match gevonden", ok:false });
-  return {
-    answer: "Dat weet ik nog niet — typ het antwoord maar, dan onthoud ik het.",
-    analysis,
-    matched: false
-  };
-}
-
-/* ======================================================
-   LEREN / VERGETEN
-====================================================== */
-
-function learnFromPair(vraag, antwoord){
-  vraag = String(vraag || "").trim();
-  antwoord = String(antwoord || "").trim();
-  if(!vraag || !antwoord) return false;
-
-  const nq = normalize(vraag);
-  if(nq.length < 3) return false;
-
-  const formattedQ = formatAnswer(vraag);
-  const formattedA = formatAnswer(antwoord);
-
-  data.learned = data.learned.filter(x => normalize(x.vraag) !== nq);
-  data.learned.push({ vraag: formattedQ, antwoord: formattedA, time: Date.now() });
-  save();
-  return true;
-}
-
-function forget(vraag){
-  const nq = normalize(vraag);
-  const before = data.learned.length;
-  data.learned = data.learned.filter(x => normalize(x.vraag) !== nq);
-  const changed = data.learned.length !== before;
-  if(changed) save();
-  return changed;
-}
-
-function learnFromBotMessage(botMsg){
-  const chat = currentChat();
-  if(!chat) return;
-  const idx = chat.messages.findIndex(m => m.id === botMsg.id);
-  if(idx < 0) return;
-
-  let prevUser = null;
-  for(let i = idx - 1; i >= 0; i--){
-    if(chat.messages[i].role === "user"){ prevUser = chat.messages[i]; break; }
-  }
-  if(!prevUser){ toast("Geen voorafgaande vraag gevonden"); return; }
-
-  if(learnFromPair(prevUser.text, botMsg.text)){
-    toast("📌 Geleerd");
-  } else {
-    toast("Kon niet leren");
-  }
-}
-
-/* ======================================================
-   COMMANDO'S
-====================================================== */
-
-function parseCommand(text){
-  const t = text.trim();
-  if(!t.startsWith("/")) return null;
-
-  if(t.startsWith("/leer ")){
-    const rest = t.slice(6);
-    const m = rest.match(/^(.*?)\s*(?:=>|=|:|\|)\s*([\s\S]+)$/);
-    if(!m) return { type:"unknown", hint:"Gebruik: /leer vraag = antwoord" };
-    return { type:"learn", vraag:m[1].trim(), antwoord:m[2].trim() };
-  }
-  if(t.startsWith("/verwijder ")){
-    return { type:"forget", vraag:t.slice(11).trim() };
-  }
-  if(t === "/lijst" || t === "/kennis"){
-    return { type:"list" };
-  }
-  if(t === "/help" || t === "/?"){
-    return { type:"help" };
-  }
-  return { type:"unknown", hint:"Onbekend commando. Typ /help." };
-}
-
-function handleCommand(cmd){
-  pendingLearn = null;
-
-  if(cmd.type === "learn"){
-    if(learnFromPair(cmd.vraag, cmd.antwoord)){
-      addSystem(`📌 Geleerd: "${truncate(cmd.vraag, 60)}"`);
-      toast("Kennis opgeslagen");
-    } else {
-      toast("Kon niet leren — vraag en antwoord mogen niet leeg zijn");
-    }
-    return;
-  }
-  if(cmd.type === "forget"){
-    if(forget(cmd.vraag)){
-      addSystem(`🗑️ Vergeten: "${truncate(cmd.vraag, 60)}"`);
-      toast("Kennis verwijderd");
-    } else {
-      toast("Niets gevonden om te vergeten");
-    }
-    return;
-  }
-  if(cmd.type === "list"){
-    if(!data.learned.length){
-      addSystem("📚 Geen geleerde kennis opgeslagen.");
-    } else {
-      const recent = data.learned.slice(-10).reverse();
-      const lines = recent.map((x, i) =>
-        `${i + 1}. ${truncate(x.vraag, 60)} → ${truncate(x.antwoord, 80)}`
-      );
-      addSystem(`📚 Laatste ${recent.length} geleerde items:\n${lines.join("\n")}`);
-    }
-    return;
-  }
-  if(cmd.type === "help"){
-    addSystem(
-      "Nexi commando's:\n" +
-      "/leer vraag = antwoord  — iets nieuws leren\n" +
-      "/verwijder vraag         — iets vergeten\n" +
-      "/lijst                   — geleerde kennis tonen\n" +
-      "/help                    — deze uitleg\n\n" +
-      "Automatisch leren: als ik iets niet weet, typ je gewoon het antwoord in je volgende bericht."
-    );
-    return;
-  }
-  if(cmd.type === "unknown"){
-    toast(cmd.hint || "Onbekend commando");
-  }
-}
-
-/* ======================================================
-   SEND / AUTO-LEARN / REGENERATE
-====================================================== */
-
-async function sendMessage(){
-  if(thinking) return;
-  const text = input.value.trim();
-  if(!text) return;
-
-  if(!currentChatId) createChat("Nieuwe chat");
-
-  const cmd = parseCommand(text);
-  if(cmd){
-    input.value = ""; resizeInput();
-    handleCommand(cmd);
-    return;
-  }
-
-  /* ---- AUTO-LEREN: vorige onbeantwoorde vraag + dit bericht = kennis ---- */
-  if(pendingLearn && !looksLikeQuestion(text)){
-    const lower = text.toLowerCase().trim();
-    const tooShort = text.length < 3;
-    const trivial = SKIP_LEARN.has(lower);
-
-    if(!tooShort && !trivial){
-      const question = pendingLearn.question;
-      if(learnFromPair(question, text)){
-        addMessage("user", text);
-        toast("📌 Geleerd");
-        input.value = "";
-        resizeInput();
-        pendingLearn = null;
-        return;
-      }
-    }
-  }
-
-  if(pendingLearn) pendingLearn = null;
-
-  addMessage("user", text);
-  autoTitle(text);
-  input.value = "";
-  resizeInput();
-  await runAnswer(text);
-}
-
-/* Geef een nieuwe chat automatisch een naam op basis van de eerste vraag */
-function autoTitle(text){
-  const chat = currentChat();
-  if(!chat || chat.title !== "Nieuwe chat") return;
-  const userMsgs = chat.messages.filter(m => m.role === "user");
-  if(userMsgs.length !== 1) return;
-  chat.title = truncate(text.replace(/\s+/g," ").trim(), 40);
-  save(); renderChats(); updateHeader();
-}
-
-async function runAnswer(userText){
-  thinking = true;
-  send.disabled = true;
-  const typing = showThinking();
-  await new Promise(r => setTimeout(r, 250));
-
-  try{
-    const response = await getAnswer(userText);
-    typing.remove();
-    addMessage("bot", response.answer, response.analysis);
-
-    /* Onthoud de vraag als het antwoord onzeker is */
-    if(!response.matched){
-      pendingLearn = { question: userText, time: Date.now() };
-    } else {
-      pendingLearn = null;
-    }
-  }catch(e){
-    typing.remove();
-    addMessage("bot", "Er ging iets mis. Probeer het opnieuw.");
-    console.error(e);
-  }finally{
-    thinking = false;
-    send.disabled = false;
-    input.focus();
-  }
-}
-
-async function regenerateLast(){
-  if(thinking) return;
-  const chat = currentChat();
-  if(!chat) return;
-
-  let lastBotIdx = -1;
-  for(let i = chat.messages.length - 1; i >= 0; i--){
-    if(chat.messages[i].role === "bot"){ lastBotIdx = i; break; }
-  }
-  if(lastBotIdx < 0) return;
-
-  let lastUserIdx = -1;
-  for(let i = lastBotIdx - 1; i >= 0; i--){
-    if(chat.messages[i].role === "user"){ lastUserIdx = i; break; }
-  }
-  if(lastUserIdx < 0) return;
-
-  const userText = chat.messages[lastUserIdx].text;
-  chat.messages.splice(lastBotIdx, 1);
-  save(); renderMessages();
-
-  await runAnswer(userText);
-}
-
-/* ======================================================
-   EXPORT / IMPORT
-====================================================== */
-
-function exportAll(){
-  const backup = {
-    marker: BACKUP_MARKER,
-    version: 1,
-    exportedAt: new Date().toISOString(),
-    chats: data.chats,
-    learned: data.learned
-  };
-  const contents =
-    "NEXI BACKUP FILE\n" +
-    "Dit bestand bevat chats en geleerde kennis van Nexi.\n" +
-    "Verander de gegevens hieronder bij voorkeur niet handmatig.\n\n" +
-    JSON.stringify(backup, null, 2);
-  download("nexi.txt", contents);
-  toast("nexi.txt geëxporteerd");
-}
-
-function exportChat(chatId){
-  const chat = data.chats.find(c => c.id === chatId);
-  if(!chat) return;
-  const backup = { marker:"NEXI SINGLE CHAT", version:1, chat };
-  download(
-    safeFilename(chat.title) + ".txt",
-    "NEXI SINGLE CHAT\n\n" + JSON.stringify(backup, null, 2)
-  );
-  toast("Chat geëxporteerd");
-}
-
-function exportKnowledge(){
-  const text = "NEXI KNOWLEDGE ONLY\n\n" + JSON.stringify(data.learned, null, 2);
-  download("nexi-kennis.txt", text);
-  toast("Kennis geëxporteerd");
-}
-
-function download(filename, text){
-  const blob = new Blob([text], { type:"text/plain;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url; a.download = filename;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-function sanitizeChat(chat){
-  if(!chat || typeof chat !== "object") return null;
-  return {
-    id: String(chat.id || id()),
-    title: String(chat.title || "Naamloos").slice(0, 100),
-    created: Number(chat.created) || Date.now(),
-    updated: Number(chat.updated) || Date.now(),
-    messages: (Array.isArray(chat.messages) ? chat.messages : [])
-      .map(sanitizeMessage).filter(Boolean)
-  };
-}
-
-function sanitizeMessage(m){
-  if(!m || typeof m !== "object") return null;
-  const role = ["user","bot","system"].includes(m.role) ? m.role : "bot";
-  return {
-    id: String(m.id || id()),
-    role,
-    text: String(m.text ?? ""),
-    time: Number(m.time) || Date.now(),
-    analysis: Array.isArray(m.analysis)
-      ? m.analysis.map(s => ({ text:String(s?.text ?? ""), ok:!!s?.ok }))
-      : null
-  };
-}
-
-function importBackupFile(file){
-  if(!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    try{
-      const raw = String(reader.result);
-      const start = raw.indexOf("{");
-      if(start < 0) throw new Error("Geen JSON gevonden");
-      const parsed = JSON.parse(raw.slice(start));
-
-      if(parsed.marker === BACKUP_MARKER){
-        const chats = (Array.isArray(parsed.chats) ? parsed.chats : [])
-          .map(sanitizeChat).filter(Boolean);
-        const learned = (Array.isArray(parsed.learned) ? parsed.learned : [])
-          .filter(x => x && x.vraag && x.antwoord)
-          .map(x => ({
-            vraag: String(x.vraag),
-            antwoord: String(x.antwoord),
-            time: Number(x.time) || Date.now()
-          }));
-
-        if(!confirm(
-          "Deze import vervangt je huidige chats en geleerde kennis.\n\n" +
-          `Het bestand bevat ${chats.length} chats en ${learned.length} kennis-items.\n\nDoorgaan?`
-        )) return;
-
-        data = { version:1, chats, learned };
-        save();
-        currentChatId = data.chats[0]?.id || null;
-        if(!currentChatId) createChat("Nieuwe chat");
-        else { renderChats(); renderMessages(); updateHeader(); }
-        toast("Backup volledig geladen");
-        return;
-      }
-
-      if(parsed.marker === "NEXI SINGLE CHAT" && parsed.chat){
-        const chat = sanitizeChat(parsed.chat);
-        if(!chat) throw new Error("Chat is ongeldig");
-        chat.id = id();
-        data.chats.unshift(chat);
-        currentChatId = chat.id;
-        save(); renderChats(); renderMessages(); updateHeader();
-        toast("Chat geïmporteerd");
-        return;
-      }
-
-      throw new Error("Dit is geen geldig Nexi-backupbestand");
-    }catch(e){
-      alert("Importeren mislukt:\n" + e.message);
-    }
-  };
-  reader.readAsText(file);
-}
-
-/* ======================================================
-   SETTINGS
-====================================================== */
-
-function settings(){
-  closeSidebar();
-  $("modalRoot").innerHTML = `
-    <div class="backdrop">
-      <div class="modal">
-        <h3>Nexi instellingen</h3>
-        <p>Beheer je chats, kennis en backups.</p>
-        <div class="settings-buttons">
-          <button class="btn" id="backupExport">↓ &nbsp; Alles exporteren (nexi.txt)</button>
-          <button class="btn" id="backupImport">↑ &nbsp; Backup importeren</button>
-          <button class="btn" id="learnExport">↓ &nbsp; Alleen kennis exporteren</button>
-          <button class="btn" id="learnView">👁 &nbsp; Geleerde kennis bekijken</button>
-          <button class="btn danger" id="clearLearned">⌫ &nbsp; Geleerde kennis wissen</button>
-          <button class="btn danger" id="clearChats">⌫ &nbsp; Alle chats verwijderen</button>
-        </div>
-        <div class="actions"><button class="btn primary" id="closeSettings">Sluiten</button></div>
-      </div>
-    </div>`;
-
-  $("closeSettings").onclick = () => $("modalRoot").innerHTML = "";
-  $("backupExport").onclick = () => { exportAll(); $("modalRoot").innerHTML = ""; };
-  $("backupImport").onclick = () => { $("modalRoot").innerHTML = ""; $("backupInput").click(); };
-  $("learnExport").onclick = () => { exportKnowledge(); $("modalRoot").innerHTML = ""; };
-  $("learnView").onclick = showKnowledge;
-  $("clearLearned").onclick = () => {
-    if(confirm("Alle geleerde kennis verwijderen?")){
-      data.learned = []; save(); toast("Kennis verwijderd");
-      $("modalRoot").innerHTML = "";
-    }
-  };
-  $("clearChats").onclick = () => {
-    if(confirm("Alle chats verwijderen?")){
-      data.chats = []; currentChatId = null; pendingLearn = null;
-      createChat("Nieuwe chat");
-      $("modalRoot").innerHTML = "";
-      toast("Chats verwijderd");
-    }
-  };
-}
-
-function showKnowledge(){
-  closeSidebar();
-  const items = data.learned.slice().reverse();
-  const body = items.length
-    ? items.map((x, i) => `
-        <div class="kb-item">
-          <div class="kb-q">${escapeHTML(x.vraag)}</div>
-          <div class="kb-a">${escapeHTML(x.antwoord)}</div>
-          <button class="btn" data-kb-del="${i}" style="margin-top:8px">⌫ Verwijder</button>
-        </div>`).join("")
-    : "<p>Geen geleerde kennis opgeslagen.</p>";
-
-  $("modalRoot").innerHTML = `
-    <div class="backdrop">
-      <div class="modal" style="max-width:560px">
-        <h3>Geleerde kennis (${items.length})</h3>
-        <div class="kb-list">${body}</div>
-        <div class="actions"><button class="btn primary" id="closeKb">Sluiten</button></div>
-      </div>
-    </div>`;
-
-  $("closeKb").onclick = () => $("modalRoot").innerHTML = "";
-  $("modalRoot").querySelectorAll("[data-kb-del]").forEach(b => {
-    b.onclick = () => {
-      const idx = Number(b.dataset.kbDel);
-      const item = items[idx];
-      if(item) forget(item.vraag);
-      showKnowledge();
-    };
-  });
-}
-
-/* ======================================================
-   THEME / SIDEBAR / TEXTAREA
-====================================================== */
-
-function toggleTheme(){
-  const cur = document.documentElement.getAttribute("data-theme") || "light";
-  const next = cur === "dark" ? "light" : "dark";
-  document.documentElement.setAttribute("data-theme", next);
-  localStorage.setItem(THEME_KEY, next);
-}
-function loadTheme(){
-  const saved = localStorage.getItem(THEME_KEY);
-  if(saved) document.documentElement.setAttribute("data-theme", saved);
-}
-function openSidebar(){
-  $("sidebar").classList.add("open");
-  $("overlay").classList.remove("hidden");
-}
-function closeSidebar(){
-  $("sidebar").classList.remove("open");
-  $("overlay").classList.add("hidden");
-}
-function resizeInput(){
-  input.style.height = "auto";
-  input.style.height = Math.min(input.scrollHeight, 150) + "px";
-}
-
-/* ======================================================
-   EVENTS
-====================================================== */
-
+function looksLikeQuestion(text){ const t = String(text).trim().toLowerCase(); if(!t) return false; if(t.endsWith("?")) return true; return /^(wat|hoe|waar|wanneer|waarom|wie|welke|wiens|is|kan|kun|kun\s+je|kan\s+je|heb|heeft|heb\s+je|doet|denk|vind|wil|mag|moet)\b/i.test(t); }
+const SKIP_LEARN = new Set(["ja","nee","ok","oke","oké","okee","dank","thanks","thank you","bedankt","yes","no","tuurlijk","zeker","goed","prima","top","nice","cool","leuk","haha","lol","hm","hmm","mhm","uh","uhu","ah","oh","oké dan","prima hoor"]);
+function createChat(name){ const chat = { id: id(), title: name || "Nieuwe chat", created: Date.now(), updated: Date.now(), messages: [] }; data.chats.unshift(chat); currentChatId = chat.id; pendingLearn = null; save(); renderChats(); renderMessages(); updateHeader(); closeSidebar(); input.focus(); return chat; }
+function switchChat(chatId){ currentChatId = chatId; pendingLearn = null; renderChats(); renderMessages(); updateHeader(); closeSidebar(); input.focus(); }
+function renameChat(chatId){ const chat = data.chats.find(c => c.id === chatId); if(!chat) return; const name = prompt("Naam van de chat:", chat.title); if(name === null) return; chat.title = name.trim() || "Nieuwe chat"; chat.updated = Date.now(); save(); renderChats(); updateHeader(); }
+function deleteChat(chatId){ const chat = data.chats.find(c => c.id === chatId); if(!chat) return; if(!confirm(`Chat "${chat.title}" verwijderen?`)) return; data.chats = data.chats.filter(c => c.id !== chatId); if(currentChatId === chatId) currentChatId = data.chats[0]?.id || null; save(); if(!currentChatId) createChat("Nieuwe chat"); else { renderChats(); renderMessages(); updateHeader(); } }
+function renderChats(){ const query = $("search").value.toLowerCase().trim(); chatList.innerHTML = ""; data.chats.filter(c => { const last = c.messages?.at(-1)?.text || ""; return c.title.toLowerCase().includes(query) || last.toLowerCase().includes(query); }).forEach(chat => { const item = document.createElement("div"); item.className = "chat-item" + (chat.id === currentChatId ? " active" : ""); const icon = document.createElement("div"); icon.className = "chat-icon"; icon.textContent = "▤"; const info = document.createElement("div"); info.className = "chat-info"; const title = document.createElement("div"); title.className = "chat-title"; title.textContent = chat.title; const preview = document.createElement("div"); preview.className = "chat-preview"; preview.textContent = chat.messages?.at(-1)?.text || "Nog geen berichten"; info.append(title, preview); const more = document.createElement("button"); more.className = "more"; more.textContent = "⋯"; more.onclick = e => { e.stopPropagation(); showMenu(chat.id, more); }; item.append(icon, info, more); item.onclick = () => switchChat(chat.id); chatList.appendChild(item); }); }
+function updateHeader(){ const chat = currentChat(); $("headerTitle").textContent = chat && chat.messages.length ? chat.title : "Nexi"; }
+function showMenu(chatId, button){ menuChatId = chatId; const r = button.getBoundingClientRect(); $("menu").innerHTML = `<button data-action="rename">✎ &nbsp; Hernoemen</button><button data-action="export">↓ &nbsp; Exporteren</button><button class="delete" data-action="delete">⌫ &nbsp; Verwijderen</button>`; $("menu").classList.remove("hidden"); $("menu").style.left = Math.min(r.left, innerWidth - 180) + "px"; $("menu").style.top = Math.min(r.bottom + 4, innerHeight - 150) + "px"; $("menu").querySelectorAll("[data-action]").forEach(b => { b.onclick = () => { $("menu").classList.add("hidden"); const a = b.dataset.action; if(a === "rename") renameChat(chatId); if(a === "delete") deleteChat(chatId); if(a === "export") exportChat(chatId); }; }); }
+document.addEventListener("click", e => { if(!$("menu").contains(e.target)) $("menu").classList.add("hidden"); });
+function addMessage(role, text, analysis = null){ const chat = currentChat(); if(!chat) return null; const msg = { id:id(), role, text:String(text), time:Date.now(), analysis }; chat.messages.push(msg); chat.updated = Date.now(); save(); renderMessages(); renderChats(); updateHeader(); return msg; }
+function addSystem(text){ const chat = currentChat(); if(!chat) return; chat.messages.push({ id:id(), role:"system", text:String(text), time:Date.now() }); chat.updated = Date.now(); save(); renderMessages(); renderChats(); updateHeader(); }
+function renderMessages(){ const hadFocus = document.activeElement === input; if(composerWrap.parentElement !== mainEl) mainEl.appendChild(composerWrap); messageContainer.innerHTML = ""; const chat = currentChat(); const isEmpty = !chat || !chat.messages.length; mainEl.classList.toggle("empty-state", isEmpty); input.placeholder = isEmpty ? "Waar zullen we het over hebben?" : "Typ een bericht aan Nexi..."; if(isEmpty){ showEmpty(); } else { chat.messages.forEach(renderMessage); scrollBottom(); } updateHeader(); if(hadFocus) input.focus(); }
+function showEmpty(){ const empty = document.createElement("div"); empty.className = "empty"; const heading = document.createElement("h1"); const greet = document.createElement("span"); greet.className = "greet"; const dot = document.createTextNode("."); heading.append(greet, dot); const when = document.createElement("div"); when.className = "when"; const date = document.createElement("span"); date.className = "date"; const clock = document.createElement("span"); clock.className = "clock"; when.append(date, clock); const suggestions = document.createElement("div"); suggestions.className = "suggestions"; ["Vertel me een leuk weetje","Wat kun je allemaal?","Hoe leer jij eigenlijk?","Leg iets simpel uit"].forEach(s => { const b = document.createElement("button"); b.className = "suggestion"; b.textContent = s; b.onclick = () => { input.value = s; sendMessage(); }; suggestions.appendChild(b); }); empty.append(heading, when, composerWrap, suggestions); messageContainer.appendChild(empty); updateClock(); }
+function renderMessage(msg){ if(msg.role === "system"){ const el = document.createElement("div"); el.className = "system-msg"; el.textContent = msg.text; messageContainer.appendChild(el); return; } const wrapper = document.createElement("div"); wrapper.className = "message " + (msg.role === "user" ? "user" : "bot"); const avatar = document.createElement("div"); avatar.className = "avatar"; if(msg.role === "bot"){ const img = document.createElement("img"); img.src = "logo.png"; img.alt = "Nexi"; img.onerror = () => { avatar.textContent = "N"; }; avatar.appendChild(img); } else { avatar.textContent = "J"; } const body = document.createElement("div"); body.className = "body"; const name = document.createElement("div"); name.className = "name"; name.textContent = (msg.role === "user" ? "Jij" : "Nexi") + " · " + time(msg.time); const bubble = document.createElement("div"); bubble.className = "bubble"; renderTextSafely(bubble, msg.text); body.append(name, bubble); if(analysisMode && msg.analysis?.length){ const panel = document.createElement("div"); panel.className = "analysis"; const strong = document.createElement("strong"); strong.textContent = "Analyse"; panel.appendChild(strong); msg.analysis.forEach(step => { const row = document.createElement("div"); row.textContent = (step.ok ? "✓ " : "– ") + step.text; panel.appendChild(row); }); body.appendChild(panel); } const actions = document.createElement("div"); actions.className = "msg-actions"; const copyBtn = document.createElement("button"); copyBtn.textContent = "📋"; copyBtn.title = "Kopiëren"; copyBtn.setAttribute("aria-label","Kopiëren"); copyBtn.onclick = () => copyText(msg.text); actions.appendChild(copyBtn); if(msg.role === "bot"){ const learnBtn = document.createElement("button"); learnBtn.textContent = "📌"; learnBtn.title = "Leer dit als antwoord op de vorige vraag"; learnBtn.setAttribute("aria-label","Leer dit"); learnBtn.onclick = () => learnFromBotMessage(msg); actions.appendChild(learnBtn); const chat = currentChat(); const lastBot = chat && [...chat.messages].reverse().find(m => m.role === "bot"); if(lastBot && lastBot.id === msg.id){ const regenBtn = document.createElement("button"); regenBtn.textContent = "↻"; regenBtn.title = "Opnieuw antwoorden"; regenBtn.setAttribute("aria-label","Opnieuw"); regenBtn.onclick = () => regenerateLast(); actions.appendChild(regenBtn); } } body.appendChild(actions); wrapper.append(avatar, body); messageContainer.appendChild(wrapper); }
+function renderTextSafely(container, text){ const regex = /(https?:\/\/[^\s<]+?\.(?:png|jpe?g|gif|webp|svg)(?:\?[^\s<]*)?)/gi; const parts = String(text).split(regex); parts.forEach(part => { if(!part) return; if(/^https?:\/\/.+\.(png|jpe?g|gif|webp|svg)(\?.*)?$/i.test(part)){ const img = document.createElement("img"); img.src = part; img.alt = "Afbeelding"; img.loading = "lazy"; img.onerror = () => img.remove(); container.appendChild(img); } else { container.appendChild(document.createTextNode(part)); } }); }
+function scrollBottom(smooth){ if(smooth) messages.scrollTo({ top: messages.scrollHeight, behavior:"smooth" }); else requestAnimationFrame(() => messages.scrollTop = messages.scrollHeight); }
+function showThinking(){ const el = document.createElement("div"); el.className = "message bot thinking"; el.id = "thinking"; el.innerHTML = `<div class="avatar"><img src="logo.png" onerror="this.parentElement.textContent='N'"></div><div class="body"><div class="name">Nexi</div><div class="bubble">Nexi zoekt... <span class="dots"><i></i><i></i><i></i></span></div></div>`; messageContainer.appendChild(el); scrollBottom(); return el; }
+async function copyText(text){ try{ await navigator.clipboard.writeText(text); toast("Gekopieerd"); }catch{ const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); toast("Gekopieerd"); } }
+async function loadResponses(){ try{ const res = await fetch("https://raw.githubusercontent.com/jimisdebest/nexi/main/reacties.txt"); if(!res.ok) throw new Error("Geen reacties"); const text = await res.text(); qaDatabase = text.split(/\r?\n/).map(line => { const i = line.indexOf("="); if(i < 0) return null; const vraag = line.slice(0, i).trim(); const antwoord = line.slice(i + 1).trim(); if(!vraag || !antwoord) return null; return { vraag, antwoord }; }).filter(Boolean); }catch(e){ console.warn("reacties.txt niet geladen:", e); qaDatabase = []; } }
+async function getAnswer(text){ for(const meta of metaAnswers){ if(meta.patterns.some(p => p.test(text))){ return { answer: meta.answer, analysis: [{ text:"Meta-vraag herkend", ok:true }], matched: true }; } } const analysis = [ { text:`Geleerde kennis (${data.learned.length} items)`, ok:true }, { text:`reacties.txt (${qaDatabase.length} items)`, ok:qaDatabase.length > 0 } ]; const learned = bestMatch(data.learned, text); const base = bestMatch(qaDatabase, text); let match = null, best = 0, source = ""; if(learned.match && learned.score > best){ match = learned.match; best = learned.score; source = "geleerde kennis"; } if(base.match && base.score > best){ match = base.match; best = base.score; source = "reacties.txt"; } if(match && best >= UNKNOWN_BELOW){ analysis.push({ text:`Match (${Math.round(best * 100)}%) uit ${source}`, ok:true }); return { answer: match.antwoord, analysis, matched: true }; } analysis.push({ text:"Geen passende match gevonden", ok:false }); return { answer: "Dat weet ik nog niet — typ het antwoord maar, dan onthoud ik het.", analysis, matched: false }; }
+function learnFromPair(vraag, antwoord){ vraag = String(vraag || "").trim(); antwoord = String(antwoord || "").trim(); if(!vraag || !antwoord) return false; const nq = normalize(vraag); if(nq.length < 3) return false; const formattedQ = formatAnswer(vraag); const formattedA = formatAnswer(antwoord); data.learned = data.learned.filter(x => normalize(x.vraag) !== nq); data.learned.push({ vraag: formattedQ, antwoord: formattedA, time: Date.now() }); save(); return true; }
+function forget(vraag){ const nq = normalize(vraag); const before = data.learned.length; data.learned = data.learned.filter(x => normalize(x.vraag) !== nq); const changed = data.learned.length !== before; if(changed) save(); return changed; }
+function learnFromBotMessage(botMsg){ const chat = currentChat(); if(!chat) return; const idx = chat.messages.findIndex(m => m.id === botMsg.id); if(idx < 0) return; let prevUser = null; for(let i = idx - 1; i >= 0; i--){ if(chat.messages[i].role === "user"){ prevUser = chat.messages[i]; break; } } if(!prevUser){ toast("Geen voorafgaande vraag gevonden"); return; } if(learnFromPair(prevUser.text, botMsg.text)){ toast("📌 Geleerd"); } else { toast("Kon niet leren"); } }
+function parseCommand(text){ const t = text.trim(); if(!t.startsWith("/")) return null; if(t.startsWith("/leer ")){ const rest = t.slice(6); const m = rest.match(/^(.*?)\s*(?:=>|=|:|\|)\s*([\s\S]+)$/); if(!m) return { type:"unknown", hint:"Gebruik: /leer vraag = antwoord" }; return { type:"learn", vraag:m[1].trim(), antwoord:m[2].trim() }; } if(t.startsWith("/verwijder ")){ return { type:"forget", vraag:t.slice(11).trim() }; } if(t === "/lijst" || t === "/kennis"){ return { type:"list" }; } if(t === "/help" || t === "/?"){ return { type:"help" }; } return { type:"unknown", hint:"Onbekend commando. Typ /help." }; }
+function handleCommand(cmd){ pendingLearn = null; if(cmd.type === "learn"){ if(learnFromPair(cmd.vraag, cmd.antwoord)){ addSystem(`📌 Geleerd: "${truncate(cmd.vraag, 60)}"`); toast("Kennis opgeslagen"); } else { toast("Kon niet leren — vraag en antwoord mogen niet leeg zijn"); } return; } if(cmd.type === "forget"){ if(forget(cmd.vraag)){ addSystem(`🗑️ Vergeten: "${truncate(cmd.vraag, 60)}"`); toast("Kennis verwijderd"); } else { toast("Niets gevonden om te vergeten"); } return; } if(cmd.type === "list"){ if(!data.learned.length){ addSystem("📚 Geen geleerde kennis opgeslagen."); } else { const recent = data.learned.slice(-10).reverse(); const lines = recent.map((x, i) => `${i + 1}. ${truncate(x.vraag, 60)} → ${truncate(x.antwoord, 80)}`); addSystem(`📚 Laatste ${recent.length} geleerde items:\n${lines.join("\n")}`); } return; } if(cmd.type === "help"){ addSystem("Nexi commando's:\n/leer vraag = antwoord  — iets nieuws leren\n/verwijder vraag         — iets vergeten\n/lijst                   — geleerde kennis tonen\n/help                    — deze uitleg\n\nAutomatisch leren: als ik iets niet weet, typ je gewoon het antwoord in je volgende bericht."); return; } if(cmd.type === "unknown"){ toast(cmd.hint || "Onbekend commando"); } }
+async function sendMessage(){ if(thinking) return; const text = input.value.trim(); if(!text) return; if(!currentChatId) createChat("Nieuwe chat"); const cmd = parseCommand(text); if(cmd){ input.value = ""; resizeInput(); handleCommand(cmd); return; } if(pendingLearn && !looksLikeQuestion(text)){ const lower = text.toLowerCase().trim(); const tooShort = text.length < 3; const trivial = SKIP_LEARN.has(lower); if(!tooShort && !trivial){ const question = pendingLearn.question; if(learnFromPair(question, text)){ addMessage("user", text); toast("📌 Geleerd"); input.value = ""; resizeInput(); pendingLearn = null; return; } } } if(pendingLearn) pendingLearn = null; addMessage("user", text); autoTitle(text); input.value = ""; resizeInput(); await runAnswer(text); }
+function autoTitle(text){ const chat = currentChat(); if(!chat || chat.title !== "Nieuwe chat") return; const userMsgs = chat.messages.filter(m => m.role === "user"); if(userMsgs.length !== 1) return; chat.title = truncate(text.replace(/\s+/g," ").trim(), 40); save(); renderChats(); updateHeader(); }
+async function runAnswer(userText){ thinking = true; send.disabled = true; const typing = showThinking(); await new Promise(r => setTimeout(r, 250)); try{ const response = await getAnswer(userText); typing.remove(); addMessage("bot", response.answer, response.analysis); if(!response.matched){ pendingLearn = { question: userText, time: Date.now() }; } else { pendingLearn = null; } }catch(e){ typing.remove(); addMessage("bot", "Er ging iets mis. Probeer het opnieuw."); console.error(e); }finally{ thinking = false; send.disabled = false; input.focus(); } }
+async function regenerateLast(){ if(thinking) return; const chat = currentChat(); if(!chat) return; let lastBotIdx = -1; for(let i = chat.messages.length - 1; i >= 0; i--){ if(chat.messages[i].role === "bot"){ lastBotIdx = i; break; } } if(lastBotIdx < 0) return; let lastUserIdx = -1; for(let i = lastBotIdx - 1; i >= 0; i--){ if(chat.messages[i].role === "user"){ lastUserIdx = i; break; } } if(lastUserIdx < 0) return; const userText = chat.messages[lastUserIdx].text; chat.messages.splice(lastBotIdx, 1); save(); renderMessages(); await runAnswer(userText); }
+function exportAll(){ const backup = { marker: BACKUP_MARKER, version: 1, exportedAt: new Date().toISOString(), chats: data.chats, learned: data.learned }; const contents = "NEXI BACKUP FILE\nDit bestand bevat chats en geleerde kennis van Nexi.\nVerander de gegevens hieronder bij voorkeur niet handmatig.\n\n" + JSON.stringify(backup, null, 2); download("nexi.txt", contents); toast("nexi.txt geëxporteerd"); }
+function exportChat(chatId){ const chat = data.chats.find(c => c.id === chatId); if(!chat) return; const backup = { marker:"NEXI SINGLE CHAT", version:1, chat }; download(safeFilename(chat.title) + ".txt", "NEXI SINGLE CHAT\n\n" + JSON.stringify(backup, null, 2)); toast("Chat geëxporteerd"); }
+function exportKnowledge(){ const text = "NEXI KNOWLEDGE ONLY\n\n" + JSON.stringify(data.learned, null, 2); download("nexi-kennis.txt", text); toast("Kennis geëxporteerd"); }
+function download(filename, text){ const blob = new Blob([text], { type:"text/plain;charset=utf-8" }); const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
+function sanitizeChat(chat){ if(!chat || typeof chat !== "object") return null; return { id: String(chat.id || id()), title: String(chat.title || "Naamloos").slice(0, 100), created: Number(chat.created) || Date.now(), updated: Number(chat.updated) || Date.now(), messages: (Array.isArray(chat.messages) ? chat.messages : []).map(sanitizeMessage).filter(Boolean) }; }
+function sanitizeMessage(m){ if(!m || typeof m !== "object") return null; const role = ["user","bot","system"].includes(m.role) ? m.role : "bot"; return { id: String(m.id || id()), role, text: String(m.text ?? ""), time: Number(m.time) || Date.now(), analysis: Array.isArray(m.analysis) ? m.analysis.map(s => ({ text:String(s?.text ?? ""), ok:!!s?.ok })) : null }; }
+function importBackupFile(file){ if(!file) return; const reader = new FileReader(); reader.onload = () => { try{ const raw = String(reader.result); const start = raw.indexOf("{"); if(start < 0) throw new Error("Geen JSON gevonden"); const parsed = JSON.parse(raw.slice(start)); if(parsed.marker === BACKUP_MARKER){ const chats = (Array.isArray(parsed.chats) ? parsed.chats : []).map(sanitizeChat).filter(Boolean); const learned = (Array.isArray(parsed.learned) ? parsed.learned : []).filter(x => x && x.vraag && x.antwoord).map(x => ({ vraag: String(x.vraag), antwoord: String(x.antwoord), time: Number(x.time) || Date.now() })); if(!confirm("Deze import vervangt je huidige chats en geleerde kennis.\n\nHet bestand bevat " + chats.length + " chats en " + learned.length + " kennis-items.\n\nDoorgaan?")) return; data = { version:1, chats, learned }; save(); currentChatId = data.chats[0]?.id || null; if(!currentChatId) createChat("Nieuwe chat"); else { renderChats(); renderMessages(); updateHeader(); } toast("Backup volledig geladen"); return; } if(parsed.marker === "NEXI SINGLE CHAT" && parsed.chat){ const chat = sanitizeChat(parsed.chat); if(!chat) throw new Error("Chat is ongeldig"); chat.id = id(); data.chats.unshift(chat); currentChatId = chat.id; save(); renderChats(); renderMessages(); updateHeader(); toast("Chat geïmporteerd"); return; } throw new Error("Dit is geen geldig Nexi-backupbestand"); }catch(e){ alert("Importeren mislukt:\n" + e.message); } }; reader.readAsText(file); }
+function settings(){ closeSidebar(); $("modalRoot").innerHTML = `<div class="backdrop"><div class="modal"><h3>Nexi instellingen</h3><p>Beheer je chats, kennis en backups.</p><div class="settings-buttons"><button class="btn" id="backupExport">↓ &nbsp; Alles exporteren (nexi.txt)</button><button class="btn" id="backupImport">↑ &nbsp; Backup importeren</button><button class="btn" id="learnExport">↓ &nbsp; Alleen kennis exporteren</button><button class="btn" id="learnView">👁 &nbsp; Geleerde kennis bekijken</button><button class="btn danger" id="clearLearned">⌫ &nbsp; Geleerde kennis wissen</button><button class="btn danger" id="clearChats">⌫ &nbsp; Alle chats verwijderen</button></div><div class="actions"><button class="btn primary" id="closeSettings">Sluiten</button></div></div></div>`; $("closeSettings").onclick = () => $("modalRoot").innerHTML = ""; $("backupExport").onclick = () => { exportAll(); $("modalRoot").innerHTML = ""; }; $("backupImport").onclick = () => { $("modalRoot").innerHTML = ""; $("backupInput").click(); }; $("learnExport").onclick = () => { exportKnowledge(); $("modalRoot").innerHTML = ""; }; $("learnView").onclick = showKnowledge; $("clearLearned").onclick = () => { if(confirm("Alle geleerde kennis verwijderen?")){ data.learned = []; save(); toast("Kennis verwijderd"); $("modalRoot").innerHTML = ""; } }; $("clearChats").onclick = () => { if(confirm("Alle chats verwijderen?")){ data.chats = []; currentChatId = null; pendingLearn = null; createChat("Nieuwe chat"); $("modalRoot").innerHTML = ""; toast("Chats verwijderd"); } }; }
+function showKnowledge(){ closeSidebar(); const items = data.learned.slice().reverse(); const body = items.length ? items.map((x, i) => `<div class="kb-item"><div class="kb-q">${escapeHTML(x.vraag)}</div><div class="kb-a">${escapeHTML(x.antwoord)}</div><button class="btn" data-kb-del="${i}" style="margin-top:8px">⌫ Verwijder</button></div>`).join("") : "<p>Geen geleerde kennis opgeslagen.</p>"; $("modalRoot").innerHTML = `<div class="backdrop"><div class="modal" style="max-width:560px"><h3>Geleerde kennis (${items.length})</h3><div class="kb-list">${body}</div><div class="actions"><button class="btn primary" id="closeKb">Sluiten</button></div></div></div>`; $("closeKb").onclick = () => $("modalRoot").innerHTML = ""; $("modalRoot").querySelectorAll("[data-kb-del]").forEach(b => { b.onclick = () => { const idx = Number(b.dataset.kbDel); const item = items[idx]; if(item) forget(item.vraag); showKnowledge(); }; }); }
+function toggleTheme(){ const cur = document.documentElement.getAttribute("data-theme") || "light"; const next = cur === "dark" ? "light" : "dark"; document.documentElement.setAttribute("data-theme", next); localStorage.setItem(THEME_KEY, next); }
+function loadTheme(){ const saved = localStorage.getItem(THEME_KEY); if(saved) document.documentElement.setAttribute("data-theme", saved); }
+function openSidebar(){ $("sidebar").classList.add("open"); $("overlay").classList.remove("hidden"); }
+function closeSidebar(){ $("sidebar").classList.remove("open"); $("overlay").classList.add("hidden"); }
+function resizeInput(){ input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 150) + "px"; }
 $("newChat").onclick = () => createChat();
 $("tabNew").onclick = () => createChat();
 $("renameCurrent").onclick = () => currentChatId && renameChat(currentChatId);
@@ -1488,67 +313,98 @@ $("tabKnowledge").onclick = showKnowledge;
 $("mobileMenu").onclick = openSidebar;
 $("overlay").onclick = closeSidebar;
 $("exportChat").onclick = () => currentChatId && exportChat(currentChatId);
-$("analysisToggle").onclick = () => {
-  analysisMode = !analysisMode;
-  $("analysisToggle").textContent = analysisMode ? "✓ Analyse" : "⌘ Analyse";
-  renderMessages();
-  toast(analysisMode ? "Analyse aan" : "Analyse uit");
-};
-
+$("analysisToggle").onclick = () => { analysisMode = !analysisMode; $("analysisToggle").textContent = analysisMode ? "✓ Analyse" : "⌘ Analyse"; renderMessages(); toast(analysisMode ? "Analyse aan" : "Analyse uit"); };
 $("search").oninput = renderChats;
 send.onclick = sendMessage;
 input.oninput = resizeInput;
-input.onkeydown = e => {
-  if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); sendMessage(); }
-};
-
-$("backupInput").onchange = e => {
-  importBackupFile(e.target.files[0]);
-  e.target.value = "";
-};
-
-messages.addEventListener("scroll", () => {
-  const nearBottom =
-    messages.scrollTop + messages.clientHeight >
-    messages.scrollHeight - 200;
-  jumpBottom.classList.toggle("visible", !nearBottom);
-});
+input.onkeydown = e => { if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); sendMessage(); } };
+$("backupInput").onchange = e => { importBackupFile(e.target.files[0]); e.target.value = ""; };
+messages.addEventListener("scroll", () => { const nearBottom = messages.scrollTop + messages.clientHeight > messages.scrollHeight - 200; jumpBottom.classList.toggle("visible", !nearBottom); });
 jumpBottom.onclick = () => scrollBottom(true);
-
-/* ---------- INIT ---------- */
-
+/* ===== PICO MODE - FIX VOOR HELE ZINNEN ===== */
+let picoMode = false;
+let picoDevice = null, picoCharRX = null, picoCharTX = null;
+let picoBuffer = "";
+let picoPendingLearn = null;
+const _origSendMessage = sendMessage;
+async function stuurPico(msg){
+  const data = new TextEncoder().encode(msg);
+  for(let i = 0; i < data.length; i += 20){
+    await picoCharRX.writeValue(data.slice(i, i + 20));
+    await new Promise(r => setTimeout(r, 20));
+  }
+  await picoCharRX.writeValue(new Uint8Array([0]));
+}
+async function verbindPico(){
+  try{
+    if(!navigator.bluetooth){ toast("Pico Mode werkt alleen in Chrome, niet in Safari!"); addSystem("Pico Mode werkt alleen in Chrome (Web Bluetooth). Open deze pagina in Chrome en probeer het opnieuw."); return; }
+    toast("Zoeken naar Pico Nexi...");
+    picoDevice = await navigator.bluetooth.requestDevice({ filters: [{ name: "Nexi" }], optionalServices: [0x1234] });
+    const server = await picoDevice.gatt.connect();
+    const service = await server.getPrimaryService(0x1234);
+    picoCharRX = await service.getCharacteristic(0x1235);
+    picoCharTX = await service.getCharacteristic(0x1236);
+    await picoCharTX.startNotifications();
+    picoCharTX.addEventListener("characteristicvaluechanged", (e) => {
+      const chunk = new TextDecoder().decode(e.target.value);
+      if(chunk === "\x00"){ const msg = picoBuffer; picoBuffer = ""; verwerkPicoBericht(msg); } else { picoBuffer += chunk; }
+    });
+    picoDevice.addEventListener("gattserverdisconnected", () => { picoMode = false; picoCharRX = null; picoCharTX = null; const b = $("picoModeBtn"); if(b){ b.textContent = "📡 Pico Mode: Uit"; b.classList.remove("on"); } toast("Pico losgekoppeld — Pico Mode staat weer uit."); });
+    picoMode = true;
+    const b = $("picoModeBtn"); if(b){ b.textContent = "📡 Pico Mode: Aan"; b.classList.add("on"); }
+    toast("Verbonden met Pico Nexi! Pico Mode staat aan.");
+    addSystem("📡 Pico Mode staat aan — je berichten gaan nu via BLE naar je Pico Nexi (met geluidjes op GP3). Klik nog een keer op Pico Mode om terug te gaan naar normale Nexi.");
+  }catch(err){ toast("Niet verbonden met Pico: " + err); }
+}
+function verwerkPicoBericht(msg){
+  if(msg.startsWith("ANTWOORD|")){ addMessage("bot", msg.replace("ANTWOORD|","")); picoPendingLearn = null; }
+  else if(msg.startsWith("LEER|")){ const vraag = msg.replace("LEER|",""); picoPendingLearn = vraag; addMessage("bot", '"' + vraag + '"? Dat weet ik nog niet! Wat moet ik zeggen als je dat zegt?'); }
+  else if(msg){ addMessage("bot", msg); }
+}
+async function sendMessagePicoWrapper(){
+  if(!picoMode){ return _origSendMessage(); }
+  if(thinking) return;
+  const text = input.value.trim();
+  if(!text) return;
+  if(!currentChatId) createChat("Nieuwe chat");
+  if(!picoCharRX){ toast("Klik eerst op Pico Mode om te verbinden met je Pico!"); return; }
+  if(picoPendingLearn && !looksLikeQuestion(text)){
+    const vraag = picoPendingLearn;
+    addMessage("user", text);
+    autoTitle(text);
+    input.value = ""; resizeInput();
+    await stuurPico("LEER|" + vraag + "|" + text);
+    picoPendingLearn = null;
+    return;
+  }
+  picoPendingLearn = null;
+  addMessage("user", text);
+  autoTitle(text);
+  input.value = ""; resizeInput();
+  await stuurPico("VRAAG|" + text);
+}
+sendMessage = sendMessagePicoWrapper;
+send.onclick = sendMessage;
+$("picoModeBtn").onclick = async () => {
+  if(picoMode){
+    try{ if(picoDevice && picoDevice.gatt.connected) picoDevice.gatt.disconnect(); }catch{}
+    picoMode = false; picoCharRX = null; picoCharTX = null;
+    $("picoModeBtn").textContent = "📡 Pico Mode: Uit";
+    $("picoModeBtn").classList.remove("on");
+    toast("Pico Mode staat uit — je chat weer met normale Nexi.");
+    addSystem("Pico Mode staat uit — je chat weer met normale Nexi.");
+  } else { await verbindPico(); }
+};
 async function init(){
   loadTheme();
   try{ userName = localStorage.getItem(NAME_KEY) || "Gebruiker"; }catch{}
   applyUserName();
-
-  try{
-    const stored = JSON.parse(localStorage.getItem(STORAGE) || "null");
-    if(stored && Array.isArray(stored.chats) && Array.isArray(stored.learned)){
-      data = {
-        version: 1,
-        chats: stored.chats.map(sanitizeChat).filter(Boolean),
-        learned: stored.learned
-      };
-    }
-  }catch(e){
-    console.warn("Lokale data kon niet gelezen worden", e);
-  }
-
+  try{ const stored = JSON.parse(localStorage.getItem(STORAGE) || "null"); if(stored && Array.isArray(stored.chats) && Array.isArray(stored.learned)){ data = { version: 1, chats: stored.chats.map(sanitizeChat).filter(Boolean), learned: stored.learned }; } }catch(e){ console.warn("Lokale data kon niet gelezen worden", e); }
   await loadResponses();
-
-  if(!data.chats.length){
-    createChat("Nieuwe chat");
-  } else {
-    currentChatId = data.chats[0].id;
-    renderChats(); renderMessages(); updateHeader();
-  }
+  if(!data.chats.length){ createChat("Nieuwe chat"); } else { currentChatId = data.chats[0].id; renderChats(); renderMessages(); updateHeader(); }
   resizeInput();
-
-  /* klok elke seconde bijwerken */
   setInterval(updateClock, 1000);
 }
-
 init();
 </script>
 </body>
