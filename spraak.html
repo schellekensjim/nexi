@@ -2,829 +2,395 @@
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nexi Spraak</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexi - Spraak</title>
 <link rel="icon" href="logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --text:#111827;
-  --muted:#6b7280;
-  --panel:rgba(255,255,255,.55);
-  --panel-border:rgba(255,255,255,.7);
-  --accent:#2457f5;
-  --danger:#e05b5b;
-  --shadow:0 20px 60px rgba(17,24,39,.18);
-}
+:root{--bg:#f3f4f7;--panel:#fff;--soft:#f3f4f7;--text:#111827;--muted:#6b7280;--border:#e5e7eb;--accent:#2457f5;--accentSoft:#e8eeff;--bot:#fff;--danger:#e05b5b;--glow:radial-gradient(ellipse 62% 340px at 50% 0, rgba(250,214,170,.85) 0, rgba(250,214,170,.35) 45%, rgba(250,214,170,0) 100%);--shadow:0 10px 30px rgba(17,24,39,.08)}
+[data-theme="dark"]{--bg:#12141a;--panel:#1b1e26;--soft:#252932;--text:#f3f4f6;--muted:#9aa1ae;--border:#313541;--accent:#6b8bff;--accentSoft:#252d4d;--bot:#1b1e26;--danger:#ff7777;--glow:radial-gradient(ellipse 62% 340px at 50% 0, rgba(255,160,90,.26) 0, rgba(255,160,90,.1) 45%, rgba(255,160,90,0) 100%);--shadow:0 10px 30px rgba(0,0,0,.35)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{
-  font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  color:var(--text);
-  height:100dvh;
-  overflow:hidden;
-  background:
-    radial-gradient(120% 90% at 15% 10%, #4f7cf7 0%, rgba(79,124,247,0) 55%),
-    radial-gradient(120% 90% at 85% 0%, #b06bf0 0%, rgba(176,107,240,0) 55%),
-    radial-gradient(120% 90% at 5% 55%, #3fd0e8 0%, rgba(63,208,232,0) 60%),
-    radial-gradient(130% 100% at 50% 105%, #ffb26b 0%, #ff8fb1 35%, rgba(255,143,177,0) 70%),
-    linear-gradient(180deg, #eef1f7 0%, #f6f4f7 100%);
-  -webkit-tap-highlight-color:transparent;
-  user-select:none;
-}
-body::before{
-  content:"";
-  position:fixed;inset:0;
-  background:radial-gradient(closest-side, rgba(255,255,255,.35), rgba(255,255,255,0) 70%);
-  pointer-events:none;
-  z-index:0;
-}
-
-.stage{
-  position:relative;
-  z-index:1;
-  height:100dvh;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:clamp(18px,4vh,40px);
-  padding:max(24px, env(safe-area-inset-top)) 24px max(28px, env(safe-area-inset-bottom));
-  text-align:center;
-}
-
-.brand{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  font-family:"Inter Tight","Inter",sans-serif;
-  font-weight:800;
-  letter-spacing:-.04em;
-  font-size:clamp(22px,3vw,30px);
-  color:#1b1e26;
-  opacity:.9;
-}
-.brand img{
-  width:clamp(36px,5vw,46px);
-  height:clamp(36px,5vw,46px);
-  border-radius:50%;
-  object-fit:cover;
-  box-shadow:0 6px 18px rgba(17,24,39,.18);
-}
-
-.status{
-  min-height:1.4em;
-  font-size:clamp(13px,1.7vw,16px);
-  font-weight:500;
-  color:#374151;
-  opacity:.85;
-  letter-spacing:.01em;
-  transition:opacity .2s;
-}
-.status .dots i{
-  display:inline-block;width:6px;height:6px;border-radius:50%;
-  background:#374151;margin-left:4px;
-  animation:pulse 1s infinite;
-}
-.status .dots i:nth-child(2){animation-delay:.15s}
-.status .dots i:nth-child(3){animation-delay:.3s}
-
-.mic-wrap{
-  position:relative;
-  display:grid;
-  place-items:center;
-}
-.halo{
-  position:absolute;
-  width:clamp(180px,30vw,280px);
-  height:clamp(180px,30vw,280px);
-  border-radius:50%;
-  background:radial-gradient(closest-side, rgba(36,87,245,.35), rgba(36,87,245,0) 70%);
-  opacity:0;
-  transform:scale(.7);
-  transition:opacity .3s, transform .3s;
-  pointer-events:none;
-}
-.mic{
-  position:relative;
-  width:clamp(120px,20vw,168px);
-  height:clamp(120px,20vw,168px);
-  border-radius:50%;
-  border:1px solid var(--panel-border);
-  background:
-    linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,.45));
-  backdrop-filter:blur(18px) saturate(140%);
-  -webkit-backdrop-filter:blur(18px) saturate(140%);
-  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.9);
-  display:grid;
-  place-items:center;
-  cursor:pointer;
-  color:#1b1e26;
-  transition:transform .15s, box-shadow .2s, background .2s;
-}
-.mic:hover{transform:translateY(-1px)}
-.mic:active{transform:scale(.97)}
-.mic:disabled{opacity:.5;cursor:not-allowed}
-.mic svg{
-  width:44%;
-  height:44%;
-  fill:currentColor;
-  filter:drop-shadow(0 2px 4px rgba(17,24,39,.12));
-}
-
-.listening .halo{opacity:1;transform:scale(1);animation:breathe 2s ease-in-out infinite}
-.listening .mic{
-  background:linear-gradient(180deg, rgba(36,87,245,.95), rgba(36,87,245,.8));
-  color:#fff;
-  border-color:rgba(36,87,245,.9);
-  box-shadow:0 20px 60px rgba(36,87,245,.45), inset 0 1px 0 rgba(255,255,255,.4);
-}
-.speaking .halo{
-  opacity:1;transform:scale(1.05);
-  background:radial-gradient(closest-side, rgba(255,143,177,.45), rgba(255,143,177,0) 70%);
-  animation:breathe 1.4s ease-in-out infinite;
-}
-.speaking .mic{
-  background:linear-gradient(180deg, rgba(255,143,177,.95), rgba(255,178,107,.85));
-  color:#fff;
-  border-color:rgba(255,143,177,.9);
-  box-shadow:0 20px 60px rgba(255,143,177,.4), inset 0 1px 0 rgba(255,255,255,.4);
-}
-
-.hint{
-  font-size:clamp(12px,1.5vw,14px);
-  color:#4b5563;
-  opacity:.75;
-  max-width:28ch;
-  line-height:1.5;
-}
-
-.corner{
-  position:fixed;
-  top:max(14px, env(safe-area-inset-top));
-  right:14px;
-  display:flex;
-  gap:6px;
-  z-index:5;
-}
-.corner button{
-  width:42px;height:42px;
-  border-radius:50%;
-  border:1px solid var(--panel-border);
-  background:var(--panel);
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
-  color:#1b1e26;
-  font-size:16px;
-  display:grid;place-items:center;
-  cursor:pointer;
-  box-shadow:0 8px 24px rgba(17,24,39,.12);
-}
-.corner button:hover{background:rgba(255,255,255,.8)}
-
-.toast{
-  position:fixed;
-  bottom:max(24px, env(safe-area-inset-bottom));
-  left:50%;
-  transform:translateX(-50%);
-  background:rgba(17,24,39,.92);
-  color:#fff;
-  padding:11px 18px;
-  border-radius:999px;
-  font-size:13px;
-  z-index:40;
-  animation:fade .18s ease;
-  max-width:80vw;
-  text-align:center;
-}
-
-.fallback{
-  position:fixed;
-  inset:auto 0 0 0;
-  padding:16px max(16px, env(safe-area-inset-bottom)) 20px;
-  display:none;
-  gap:8px;
-  z-index:6;
-}
-.fallback.show{display:flex}
-.fallback input{
-  flex:1;
-  border:1px solid var(--panel-border);
-  background:var(--panel);
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
-  border-radius:999px;
-  padding:14px 18px;
-  font-size:15px;
-  color:var(--text);
-  outline:none;
-  box-shadow:var(--shadow);
-}
-.fallback input:focus{border-color:var(--accent)}
-.fallback button{
-  width:52px;height:52px;border-radius:50%;border:0;
-  background:var(--accent);color:#fff;font-size:20px;cursor:pointer;
-  box-shadow:0 10px 30px rgba(36,87,245,.35);
-}
-
-@keyframes pulse{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
-@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes fade{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
-
-@media (prefers-reduced-motion: reduce){
-  .halo,.listening .halo,.speaking .halo{animation:none}
-  .dots i{animation:none}
-}
+body{font-family:"Inter",sans-serif;color:var(--text);background:var(--bg);height:100dvh;overflow:hidden}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.app{display:flex;width:100%;height:100dvh;overflow:hidden}
+.sidebar{width:280px;flex-shrink:0;background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:17px 13px;z-index:15}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 20px}
+.brand img{width:40px;height:40px;object-fit:cover;border-radius:50%}
+.brand-name{font-family:"Inter Tight",sans-serif;font-size:22px;font-weight:800;letter-spacing:-.04em}
+.brand-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.new-chat{border:1px solid var(--border);background:var(--panel);color:var(--text);padding:12px 14px;border-radius:999px;display:flex;gap:10px;align-items:center;font-weight:600;font-size:14px}
+.new-chat:hover{background:var(--accentSoft);border-color:var(--accent)}
+.new-chat span{font-size:20px;color:var(--accent);line-height:1}
+.search{position:relative;margin:14px 0}
+.search input{width:100%;border:1px solid transparent;border-radius:999px;background:var(--soft);padding:10px 14px 10px 36px;outline:none;color:var(--text);font-size:13px}
+.search input:focus{border-color:var(--accent);background:var(--panel)}
+.search span{position:absolute;left:14px;top:9px;color:var(--muted)}
+.label{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.7px;padding:0 8px 9px}
+.chat-list{flex:1;overflow-y:auto;min-height:0}
+.chat-item{display:flex;align-items:center;gap:9px;padding:10px;border-radius:14px;cursor:pointer;margin-bottom:3px;border:1px solid transparent}
+.chat-item:hover{background:var(--soft)}
+.chat-item.active{background:var(--accentSoft);border-color:rgba(36,87,245,.18)}
+.chat-icon{width:33px;height:33px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex-shrink:0;color:var(--muted)}
+.chat-info{flex:1;min-width:0}
+.chat-title{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-preview{font-size:11px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.more{border:0;background:transparent;color:var(--muted);padding:5px;border-radius:7px;opacity:0}
+.chat-item:hover .more,.chat-item.active .more{opacity:1}
+.sidebar-bottom{border-top:1px solid var(--border);margin-top:10px;padding-top:10px}
+.bottom-row{display:flex;align-items:center;gap:6px;padding:5px}
+.profile{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
+.profile-avatar{width:34px;height:34px;border-radius:50%;background:var(--accentSoft);color:var(--accent);display:grid;place-items:center;font-weight:700}
+.icon-btn{border:0;background:transparent;color:var(--muted);border-radius:50%;width:36px;height:36px;font-size:15px}
+.icon-btn:hover{background:var(--soft);color:var(--text)}
+.main{flex:1;display:flex;flex-direction:column;min-width:0;position:relative;overflow:hidden}
+.main::before{content:"";position:absolute;inset:0 0 auto 0;height:420px;background:var(--glow);pointer-events:none;z-index:0}
+.main>*{position:relative;z-index:1}
+.topbar{height:62px;min-height:62px;display:flex;align-items:center;padding:0 20px;gap:6px}
+.mobile-menu{display:none}
+.header-title{font-size:14px;font-weight:600;max-width:40vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spacer{flex:1}
+.status{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px;padding:6px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--border);margin-right:4px}
+.dot{width:8px;height:8px;border-radius:50%;background:#48c58b}
+#picoModeBtn{width:auto;padding:0 14px;border:1px solid var(--border);border-radius:999px;font-size:12px;font-weight:600;background:var(--panel);white-space:nowrap}
+#picoModeBtn.on{background:#7c3aed;color:#fff;border-color:#7c3aed}
+#voiceToggle{width:auto;padding:0 14px;border:1px solid var(--border);border-radius:999px;font-size:12px;font-weight:600;background:var(--panel);white-space:nowrap}
+#voiceToggle.on{background:#16a34a;color:#fff;border-color:#16a34a}
+.messages{flex:1;overflow-y:auto;padding:10px 20px 26px;scroll-behavior:smooth;min-height:0}
+.message-container{max-width:820px;margin:auto;display:flex;flex-direction:column;gap:20px}
+.message{display:flex;align-items:flex-start;gap:11px;animation:fade .15s ease}
+.message.user{flex-direction:row-reverse}
+.avatar{width:34px;height:34px;flex-shrink:0;border-radius:50%;background:var(--panel);border:1px solid var(--border);display:grid;place-items:center;overflow:hidden;font-size:13px;font-weight:600}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.body{max-width:min(78%,650px)}
+.message.user .body{display:flex;flex-direction:column;align-items:flex-end}
+.name{font-size:11px;font-weight:600;color:var(--muted);margin:0 4px 6px}
+.bubble{border-radius:20px;padding:12px 16px;line-height:1.6;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bot .bubble{background:var(--bot);border:1px solid var(--border);border-top-left-radius:6px;box-shadow:0 2px 10px rgba(17,24,39,.04)}
+.user .bubble{background:var(--accent);color:#fff;border-top-right-radius:6px}
+.analysis{margin-top:8px;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:11px 13px;font-size:12px;color:var(--muted)}
+.msg-actions{display:flex;gap:2px;margin-top:6px;opacity:0;transition:opacity .15s}
+.message:hover .msg-actions{opacity:1}
+.msg-actions button{border:0;background:transparent;color:var(--muted);padding:5px 9px;border-radius:999px;font-size:14px;line-height:1}
+.msg-actions button:hover{background:var(--panel);color:var(--text)}
+.system-msg{align-self:center;text-align:center;font-size:12px;color:var(--muted);padding:8px 16px;white-space:pre-wrap;line-height:1.6;max-width:600px;font-style:italic;background:var(--panel);border:1px solid var(--border);border-radius:16px}
+.jump-bottom{position:absolute;right:22px;bottom:130px;width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--panel);color:var(--muted);display:grid;place-items:center;box-shadow:var(--shadow);z-index:10;opacity:0;pointer-events:none;transition:opacity .2s}
+.jump-bottom.visible{opacity:1;pointer-events:auto}
+.composer-wrap{padding:8px 20px 16px;width:100%}
+.composer{display:flex;align-items:flex-end;gap:6px;max-width:820px;margin:auto;background:var(--panel);border:1px solid var(--border);border-radius:28px;padding:4px 6px 4px 20px;box-shadow:var(--shadow)}
+.composer:focus-within{border-color:var(--accent)}
+textarea{flex:1;display:block;min-width:0;resize:none;max-height:150px;min-height:44px;padding:12px 4px 10px;border:0;outline:0;background:transparent;color:var(--text);font-size:15px;line-height:1.45}
+textarea::placeholder{color:var(--muted)}
+.send{width:40px;height:40px;margin:2px 0;flex-shrink:0;border:0;border-radius:50%;background:var(--accent);color:white;font-size:18px}
+.mic{width:40px;height:40px;margin:2px 0;flex-shrink:0;border:0;border-radius:50%;background:#f3f4f7;color:#111827;font-size:18px;border:1px solid var(--border)}
+.mic.listening{background:#ef4444;color:#fff;animation:pulseMic 1s infinite}
+@keyframes pulseMic{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
+.tools{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;max-width:820px;margin:10px auto 0}
+.tool{border:1px solid var(--border);background:var(--panel);color:var(--muted);padding:6px 13px;border-radius:999px;font-size:12px;font-weight:500}
+.tool:hover{color:var(--text);border-color:var(--accent)}
+.disclaimer{max-width:820px;margin:10px auto 0;text-align:center;color:var(--muted);font-size:11px}
+.main.empty-state .messages{display:flex}
+.main.empty-state .message-container{max-width:none;width:100%;margin:0;flex:1}
+.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:9vh 20px 30px;min-height:0}
+.empty h1{font-family:"Inter Tight",sans-serif;font-size:clamp(38px,7.2vw,92px);font-weight:800;letter-spacing:-.05em;line-height:1.02}
+.when{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+.when .date{font-size:clamp(15px,1.6vw,20px);color:var(--muted);font-weight:500}
+.when .clock{background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:9px 22px;font-size:clamp(15px,1.5vw,19px);font-weight:800;letter-spacing:.1em}
+.empty .composer-wrap{padding:0;margin-top:44px;max-width:700px}
+.suggestions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px;max-width:720px}
+.suggestion{background:var(--panel);border:1px solid var(--border);color:var(--text);padding:10px 16px;border-radius:999px;font-size:13px;font-weight:500}
+.suggestion:hover{background:var(--accentSoft);border-color:var(--accent)}
+.menu{position:fixed;z-index:20;width:170px;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:5px;box-shadow:0 8px 30px rgba(0,0,0,.14)}
+.menu button{display:block;width:100%;text-align:left;padding:10px;border:0;background:transparent;color:var(--text);border-radius:9px;font-size:12px}
+.menu button:hover{background:var(--soft)}
+.menu .delete{color:var(--danger)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--panel);padding:11px 18px;border-radius:999px;font-size:12px;z-index:40}
+.hidden{display:none!important}
+.overlay{position:fixed;inset:0;background:#0005;z-index:14}
+.backdrop{position:fixed;inset:0;z-index:30;background:#0005;display:grid;place-items:center;padding:20px}
+.modal{width:100%;max-width:400px;background:var(--panel);border:1px solid var(--border);border-radius:24px;padding:22px}
+.modal h3{font-size:18px;margin-bottom:8px}
+.modal p{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:15px}
+.actions{display:flex;justify-content:flex-end;gap:8px}
+.btn{padding:10px 15px;border-radius:999px;border:1px solid var(--border);background:var(--soft);color:var(--text);font-size:13px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:white}
+.btn.danger{color:var(--danger)}
+.settings-buttons{display:flex;flex-direction:column;gap:9px;margin-bottom:17px}
+.kb-list{max-height:50vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.kb-item{border:1px solid var(--border);border-radius:14px;padding:10px}
+.kb-q{font-size:12px;font-weight:600;color:var(--accent);margin-bottom:4px}
+.kb-a{font-size:12px;color:var(--text);line-height:1.5;white-space:pre-wrap}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:10px}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(max-width:860px){.sidebar{position:fixed;inset:0 auto 0 0;width:290px;transform:translateX(-100%);transition:transform .22s ease}.sidebar.open{transform:translateX(0)}.mobile-menu{display:block}.topbar{height:56px;min-height:56px;padding:0 10px}.messages{padding:8px 12px 19px}.body{max-width:88%}.composer-wrap{padding:6px 10px 12px}.status{font-size:0;padding:7px}}
 </style>
 </head>
 <body>
-
-<div class="corner">
-  <button id="themeBtn" title="Thema">◐</button>
-  <button id="clearBtn" title="Gesprek wissen">⌫</button>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+<div class="brand"><img src="logo.png" alt="Nexi" onerror="this.style.display='none'"><div><div class="brand-name">Nexi</div><div class="brand-sub">Spraak + Leren</div></div></div>
+<button class="new-chat" id="newChat"><span>+</span> Nieuwe chat</button>
+<div class="search"><span>⌕</span><input id="search" placeholder="Zoek chats..." type="search"></div>
+<div class="label">GESPREKKEN</div>
+<div class="chat-list" id="chatList"></div>
+<div class="sidebar-bottom"><div class="bottom-row"><div class="profile"><div class="profile-avatar">N</div><div><div class="profile-sub">Lokale opslag</div></div></div><button class="icon-btn" id="theme">◐</button><button class="icon-btn" id="settings">⚙</button></div></div>
+</aside>
+<main class="main" id="mainEl">
+<header class="topbar"><button class="icon-btn mobile-menu" id="mobileMenu">☰</button><div><div class="header-title" id="headerTitle">Nexi</div></div><div class="spacer"></div><div class="status"><span class="dot"></span> Beschikbaar</div><button class="icon-btn" id="voiceToggle">🔊 Stem: Aan</button><button class="icon-btn" id="picoModeBtn">📡 Pico Mode: Uit</button><button class="icon-btn" id="tabNew">＋</button><button class="icon-btn" id="tabKnowledge">📚</button><button class="icon-btn" id="renameCurrent">✎</button></header>
+<section class="messages" id="messages"><div class="message-container" id="messageContainer"></div></section>
+<button class="jump-bottom" id="jumpBottom">↓</button>
+<div class="composer-wrap" id="composerWrap">
+<div id="kleineStatus" style="max-width:820px;margin:0 auto 6px;display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);min-height:18px"><span id="voiceDot" style="width:8px;height:8px;border-radius:50%;background:#9ca3af;display:inline-block"></span><span id="voiceStatus">Klik op 🎤 om te praten</span><span id="voiceCount" style="margin-left:auto"></span></div>
+<div class="composer"><textarea id="input" rows="1" placeholder="Typ of praat tegen Nexi..."></textarea><button class="mic" id="micBtn" title="Praat tegen Nexi">🎤</button><button class="send" id="send">↑</button></div>
+<div class="tools"><button class="tool" id="analysisToggle">⌘ Analyse</button><button class="tool" id="exportChat">↓ Chat exporteren</button><button class="tool" id="testVoice">🔊 Test stem</button><button class="tool" id="proactiefBtn">✨ Vertel iets dat je zelf leerde</button></div>
+<div class="disclaimer">Nexi leert van elk antwoord. Typ <b>/help</b> voor commando's. Praat met 🎤. Spraak werkt het best in Chrome.</div>
 </div>
-
-<div class="stage" id="stage">
-  <div class="brand">
-    <img src="logo.png" alt="Nexi" onerror="this.style.display='none'">
-    <span>Nexi</span>
-  </div>
-
-  <div class="status" id="status">Tik op de microfoon om te beginnen</div>
-
-  <div class="mic-wrap">
-    <div class="halo"></div>
-    <button class="mic" id="micBtn" aria-label="Start spraakopname" title="Spreek">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 1 0-7 0v5A3.5 3.5 0 0 0 12 15Zm6-3.5a1 1 0 1 0-2 0 4 4 0 1 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.91V20H8.5a1 1 0 1 0 0 2h7a1 1 0 1 0 0-2H13v-2.59a6 6 0 0 0 5-5.91Z"/>
-      </svg>
-    </button>
-  </div>
-
-  <div class="hint" id="hint">Ik luister, denk en antwoord met stem.<br>Daarna luister ik meteen weer.</div>
+</main>
 </div>
-
-<div class="fallback" id="fallback">
-  <input id="fallbackInput" type="text" placeholder="Typ je vraag..." autocomplete="off">
-  <button id="fallbackSend" aria-label="Verstuur">↑</button>
-</div>
-
+<div id="overlay" class="overlay hidden"></div>
+<div id="modalRoot"></div>
+<div id="menu" class="menu hidden"></div>
+<div id="toastRoot"></div>
+<input type="file" id="backupInput" accept=".txt,text/plain" hidden>
 <script>
-/* ======================================================
-   NEXI SPRAAK — hands-free gesprek
-   - Na elk antwoord start Nexi automatisch opnieuw met luisteren
-   - Spraakherkenning via Web Speech API (nl-NL)
-   - Antwoord via dezelfde leerlogica, uitgesproken met systeemstem
-====================================================== */
-
-const STORAGE = "nexi_data_v3";
-const THEME_KEY = "nexi_theme";
-const UNKNOWN_BELOW = 0.35;
-
-let data = { version:1, chats:[], learned:[] };
-let currentChatId = null;
-let qaDatabase = [];
-let pendingLearn = null;
-let thinking = false;
-let speaking = false;
-let listening = false;
-let autoLoop = false;          // hands-free modus aan/uit
-let recognitionActive = false; // voorkomt dubbele start
-let restartTimer = null;
-
-const $ = id => document.getElementById(id);
-const stage = $("stage");
-const statusEl = $("status");
-const micBtn = $("micBtn");
-const hintEl = $("hint");
-
-/* ---------- HELPERS ---------- */
-function uid(){ return "c_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2,7); }
-function currentChat(){ return data.chats.find(c => c.id === currentChatId) || null; }
-function save(){
-  try{ localStorage.setItem(STORAGE, JSON.stringify(data)); }
-  catch(e){ toast("Opslaan mislukt — opslag mogelijk vol."); }
-}
-function toast(msg){
-  document.querySelectorAll(".toast").forEach(t => t.remove());
-  const t = document.createElement("div");
-  t.className = "toast"; t.textContent = msg;
-  document.body.appendChild(t);
-  setTimeout(() => t.remove(), 2600);
-}
-function truncate(s, n){ s = String(s); return s.length > n ? s.slice(0, n - 1) + "…" : s; }
-
-function setStatus(text, withDots){
-  statusEl.innerHTML = "";
-  statusEl.appendChild(document.createTextNode(text));
-  if(withDots){
-    const dots = document.createElement("span");
-    dots.className = "dots";
-    dots.innerHTML = "<i></i><i></i><i></i>";
-    statusEl.appendChild(dots);
-  }
-}
-
-function normalize(s){
-  return String(s ?? "")
-    .toLowerCase()
-    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
-    .replace(/[^\p{L}\p{N}\s]/gu," ")
-    .replace(/\s+/g," ")
-    .trim();
-}
-const STOPWORDS = new Set([
-  "de","het","een","ik","je","jij","we","wij","ze","zij","mij","me",
-  "is","was","zijn","ben","heb","heeft","had","do","does","did","en","of",
-  "maar","dat","dit","wat","hoe","waar","wie","aan","in","op","voor","van",
-  "met","naar","the","a","an","and","or","are","you","i","it","to","please",
-  "can","could","would","should","will","shall","my","your","our","their"
-]);
-function tokenize(s){
-  return normalize(s).split(" ").filter(w => w.length>1 && !STOPWORDS.has(w));
-}
-function levenshtein(a,b){
-  if(a===b) return 0;
-  const m=a.length, n=b.length;
-  if(!m) return n; if(!n) return m;
-  const dp=new Array(n+1);
-  for(let j=0;j<=n;j++) dp[j]=j;
-  for(let i=1;i<=m;i++){
-    let prev=dp[0]; dp[0]=i;
-    for(let j=1;j<=n;j++){
-      const tmp=dp[j];
-      dp[j]=Math.min(dp[j]+1, dp[j-1]+1, prev+(a[i-1]===b[j-1]?0:1));
-      prev=tmp;
-    }
-  }
-  return dp[n];
-}
-function similarity(a,b){
-  if(!a||!b) return 0;
-  if(a===b) return 1;
-  return 1 - levenshtein(a,b)/Math.max(a.length,b.length);
-}
-function diceBigrams(a,b){
-  if(a.length<2||b.length<2) return a===b?1:0;
-  const A=new Set(), B=new Set();
-  for(let i=0;i<a.length-1;i++) A.add(a.slice(i,i+2));
-  for(let i=0;i<b.length-1;i++) B.add(b.slice(i,i+2));
-  let inter=0;
-  for(const g of A) if(B.has(g)) inter++;
-  return 2*inter/(A.size+B.size);
-}
-function score(query, target){
-  const q = normalize(query);
-  const t = normalize(target);
-  if(!q||!t) return 0;
-  if(q===t) return 1;
-  const qw = tokenize(q);
-  const tw = tokenize(t);
-  if(!qw.length || !tw.length) return 0;
-  const tSet = new Set(tw);
-  let exact = 0, fuzzy = 0;
-  for(const w of qw){
-    if(tSet.has(w)){ exact++; continue; }
-    let best = 0;
-    for(const tw2 of tw){ const s = similarity(w, tw2); if(s>best) best = s; }
-    if(best >= 0.82) fuzzy += best;
-  }
-  const tokenScore = (exact + fuzzy * 0.85) / Math.max(qw.length, tw.length);
-  const bg = diceBigrams(q, t);
-  let s = 0.60 * tokenScore + 0.35 * bg;
-  if(exact === qw.length && qw.length >= 2) s += 0.10;
-  if(t.includes(q) || q.includes(t)) s += 0.12;
-  return Math.min(1, s);
-}
-function bestMatch(db, text){
-  let best=null, highest=0;
-  for(const item of db){
-    const s = score(text, item.vraag);
-    if(s > highest){ highest = s; best = item; }
-  }
-  return { match:best, score:highest };
-}
-
-const metaAnswers = [
-  {
-    patterns: [/\b(hoe|wat)\b.*\b(leer|leren|train)/i, /leer.*(je|jij|ik|nex)/i],
-    answer: "Ik leer terwijl we praten. Als ik iets niet weet, zeg dan gewoon het antwoord in je volgende bericht. Dan onthoud ik het meteen."
-  },
-  {
-    patterns: [/wat kun je( allemaal)?/i, /wat kan je( allemaal)?/i, /^help$/i],
-    answer: "Ik ben Nexi. Ik luister naar je vraag en antwoord met stem. Weet ik iets niet, dan leer ik van jouw volgende antwoord. Alles blijft lokaal opgeslagen."
-  }
+const STORAGE="nexi_data_v3";const THEME_KEY="nexi_theme";const UNKNOWN_BELOW=0.35;
+let data={version:1,chats:[],learned:[]};let currentChatId=null;let qaDatabase=[];let analysisMode=false;let thinking=false;let pendingLearn=null;let voiceOn=true;let isListening=false;let recognition=null;let spraakLoop=false;
+let zelfFeitjes=[
+["Wat is de hoofdstad van Frankrijk?","Parijs is de hoofdstad van Frankrijk."],
+["Wat is de hoofdstad van Duitsland?","Berlijn is de hoofdstad van Duitsland."],
+["Wat is de hoofdstad van Spanje?","Madrid is de hoofdstad van Spanje."],
+["Wat is de hoofdstad van Italie?","Rome is de hoofdstad van Italie."],
+["Hoeveel dagen heeft een week?","Een week heeft 7 dagen."],
+["Hoeveel maanden heeft een jaar?","Een jaar heeft 12 maanden."],
+["Wat is 2 + 2?","2 + 2 is 4."],
+["Wat is de kleur van de lucht?","De lucht is meestal blauw."],
+["Hoeveel poten heeft een spin?","Een spin heeft 8 poten."],
+["Wat is de zon?","De zon is een ster die ons licht en warmte geeft."],
+["Wat is de maan?","De maan draait om de aarde en schijnt in de nacht."],
+["Wat is water?","Water is iets wat je drinkt als je dorst hebt."]
 ];
+let zelfIndex=0;let aantalZelfGeleerd=0;let aantalInternetGeleerd=0;
+const $=id=>document.getElementById(id);const chatList=$("chatList");const messageContainer=$("messageContainer");const messages=$("messages");const input=$("input");const send=$("send");const jumpBottom=$("jumpBottom");const mainEl=$("mainEl");const composerWrap=$("composerWrap");
+function id(){return "c_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,7)}
+function currentChat(){return data.chats.find(c=>c.id===currentChatId)||null}
+function escapeHTML(s){return String(s??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")}
+function save(){try{localStorage.setItem(STORAGE,JSON.stringify(data))}catch(e){toast("Opslaan mislukt")}}
+function toast(m){$("toastRoot").innerHTML="";const t=document.createElement("div");t.className="toast";t.textContent=m;$("toastRoot").appendChild(t);setTimeout(()=>t.remove(),2400)}
+function time(t){return new Date(t).toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"})}
+function truncate(s,n){s=String(s);return s.length>n?s.slice(0,n-1)+"…":s}
+function greeting(){const h=new Date().getHours();if(h<6)return "Goedenacht";if(h<12)return "Goedemorgen";if(h<18)return "Goedemiddag";return "Goedenavond"}
+function updateClock(){const now=new Date();const d=document.querySelector(".when .date");const c=document.querySelector(".when .clock");const g=document.querySelector(".empty h1 .greet");if(d){const s=now.toLocaleDateString("nl-NL",{weekday:"long",day:"numeric",month:"long"});d.textContent=s.charAt(0).toUpperCase()+s.slice(1)}if(c)c.textContent=now.toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"});if(g)g.textContent=greeting()}
+function formatAnswer(t){let x=String(t??"").trim();if(!x)return "";x=x.charAt(0).toUpperCase()+x.slice(1);if(!/[.!?…]$/.test(x))x+=".";return x}
+function normalize(s){return String(s??"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim()}
+const STOPWORDS=new Set(["de","het","een","ik","je","jij","we","wij","ze","zij","mij","me","is","was","zijn","ben","heb","heeft","had","en","of","maar","dat","dit","wat","hoe","waar","wie","aan","in","op","voor","van","met","naar","the","a","an","and","or","are","you","i","it","to","please","can","could","would","should","will","shall","my","your","our","their"]);
+function tokenize(s){return normalize(s).split(" ").filter(w=>w.length>1&&!STOPWORDS.has(w))}
+function levenshtein(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(!m)return n;if(!n)return m;const dp=new Array(n+1);for(let j=0;j<=n;j++)dp[j]=j;for(let i=1;i<=m;i++){let prev=dp[0];dp[0]=i;for(let j=1;j<=n;j++){const tmp=dp[j];dp[j]=Math.min(dp[j]+1,dp[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=tmp}}return dp[n]}
+function similarity(a,b){if(!a||!b)return 0;if(a===b)return 1;return 1-levenshtein(a,b)/Math.max(a.length,b.length)}
+function dice(a,b){if(a.length<2||b.length<2)return a===b?1:0;const A=new Set(),B=new Set();for(let i=0;i<a.length-1;i++)A.add(a.slice(i,i+2));for(let i=0;i<b.length-1;i++)B.add(b.slice(i,i+2));let inter=0;for(const g of A)if(B.has(g))inter++;return 2*inter/(A.size+B.size)}
+function score(q,t){const qq=normalize(q),tt=normalize(t);if(!qq||!tt)return 0;if(qq===tt)return 1;const qw=tokenize(q),tw=tokenize(t);if(!qw.length||!tw.length)return 0;const tSet=new Set(tw);let exact=0,fuzzy=0;for(const w of qw){if(tSet.has(w)){exact++;continue}let best=0;for(const x of tw){const s=similarity(w,x);if(s>best)best=s}if(best>=0.82)fuzzy+=best}const ts=(exact+fuzzy*0.85)/Math.max(qw.length,tw.length);let s=0.60*ts+0.35*dice(qq,tt);if(exact===qw.length&&qw.length>=2)s+=0.10;if(tt.includes(qq)||qq.includes(tt))s+=0.12;return Math.min(1,s)}
+function bestMatch(db,text){let best=null,highest=0;for(const it of db){const s=score(text,it.vraag);if(s>highest){highest=s;best=it}}return{match:best,score:highest}}
 
-function formatAnswer(text){
-  let t = String(text ?? "").trim();
-  if(!t) return "";
-  t = t.charAt(0).toUpperCase() + t.slice(1);
-  if(!/[.!?…]$/.test(t)) t += ".";
-  return t;
-}
-function looksLikeQuestion(text){
-  const t = String(text).trim().toLowerCase();
-  if(!t) return false;
-  if(t.endsWith("?")) return true;
-  return /^(wat|hoe|waar|wanneer|waarom|wie|welke|wiens|is|kan|kun|kun\s+je|kan\s+je|heb|heeft|heb\s+je|doet|denk|vind|wil|mag|moet)\b/i.test(t);
-}
-const SKIP_LEARN = new Set([
-  "ja","nee","ok","oke","oké","okee","dank","thanks","thank you","bedankt",
-  "yes","no","tuurlijk","zeker","goed","prima","top","nice","cool","leuk",
-  "haha","lol","hm","hmm","mhm","uh","uhu","ah","oh","oké dan","prima hoor"
-]);
-
-function createChat(name){
-  const chat = {
-    id: uid(),
-    title: name || "Spraakgesprek",
-    created: Date.now(),
-    updated: Date.now(),
-    messages: []
-  };
-  data.chats.unshift(chat);
-  currentChatId = chat.id;
-  pendingLearn = null;
-  save();
-  return chat;
-}
-function addMessage(role, text){
-  const chat = currentChat();
-  if(!chat) return null;
-  const msg = { id:uid(), role, text:String(text), time:Date.now() };
-  chat.messages.push(msg);
-  chat.updated = Date.now();
-  save();
-  return msg;
-}
-
-function learnFromPair(vraag, antwoord){
-  vraag = String(vraag || "").trim();
-  antwoord = String(antwoord || "").trim();
-  if(!vraag || !antwoord) return false;
-  const nq = normalize(vraag);
-  if(nq.length < 3) return false;
-  const formattedQ = formatAnswer(vraag);
-  const formattedA = formatAnswer(antwoord);
-  data.learned = data.learned.filter(x => normalize(x.vraag) !== nq);
-  data.learned.push({ vraag: formattedQ, antwoord: formattedA, time: Date.now() });
-  save();
-  return true;
-}
-
-async function loadResponses(){
-  try{
-    const res = await fetch("https://raw.githubusercontent.com/jimisdebest/nexi/main/reacties.txt");
-    if(!res.ok) throw new Error("Geen reacties");
-    const text = await res.text();
-    qaDatabase = text.split(/\r?\n/).map(line => {
-      const i = line.indexOf("=");
-      if(i < 0) return null;
-      const vraag = line.slice(0, i).trim();
-      const antwoord = line.slice(i + 1).trim();
-      if(!vraag || !antwoord) return null;
-      return { vraag, antwoord };
-    }).filter(Boolean);
-  }catch(e){
-    console.warn("reacties.txt niet geladen:", e);
-    qaDatabase = [];
-  }
-}
-
-function getAnswer(text){
-  for(const meta of metaAnswers){
-    if(meta.patterns.some(p => p.test(text))){
-      return { answer: meta.answer, matched: true };
-    }
-  }
-  const learned = bestMatch(data.learned, text);
-  const base    = bestMatch(qaDatabase, text);
-  let match = null, best = 0;
-  if(learned.match && learned.score > best){ match = learned.match; best = learned.score; }
-  if(base.match && base.score > best){ match = base.match; best = base.score; }
-  if(match && best >= UNKNOWN_BELOW){
-    return { answer: match.antwoord, matched: true };
-  }
-  return {
-    answer: "Dat weet ik nog niet. Zeg het antwoord maar in je volgende bericht, dan onthoud ik het.",
-    matched: false
-  };
-}
-
-/* ======================================================
-   SPRAAK: HERKENNING + SYNTHESE
-====================================================== */
-
-const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-let recognition = null;
-let synthesis = window.speechSynthesis || null;
-let preferredVoice = null;
-
-function pickVoice(){
-  if(!synthesis) return;
-  const voices = synthesis.getVoices();
-  if(!voices.length) return;
-  preferredVoice =
-    voices.find(v => /nl-NL/i.test(v.lang) && /female|vrouw|google/i.test(v.name)) ||
-    voices.find(v => /nl-NL/i.test(v.lang)) ||
-    voices.find(v => /nl/i.test(v.lang)) ||
-    voices[0];
-}
-
-if(synthesis){
-  pickVoice();
-  if(typeof synthesis.onvoiceschanged !== "undefined"){
-    synthesis.onvoiceschanged = pickVoice;
-  }
-}
-
-function setListening(on){
-  listening = on;
-  stage.classList.toggle("listening", on);
-  micBtn.setAttribute("aria-pressed", on ? "true" : "false");
-  micBtn.title = on ? "Stop met luisteren" : "Spreek";
-}
-
-function setSpeaking(on){
-  speaking = on;
-  stage.classList.toggle("speaking", on);
-}
-
-/* Start hands-free modus: blijft na elk antwoord opnieuw luisteren */
-function startAutoLoop(){
-  autoLoop = true;
-  startListening();
-}
-
-function stopAutoLoop(){
-  autoLoop = false;
-  clearTimeout(restartTimer);
-  if(recognitionActive) stopListening();
-  if(synthesis) synthesis.cancel();
-  setSpeaking(false);
-  setListening(false);
-  setStatus("Tik op de microfoon om te beginnen");
-}
-
-/* Na antwoord: automatisch opnieuw luisteren (met korte vertraging) */
-function scheduleListen(){
-  if(!autoLoop) return;
-  clearTimeout(restartTimer);
-  restartTimer = setTimeout(() => {
-    if(!autoLoop || thinking || speaking) return;
-    startListening();
-  }, 350);
-}
-
-function startListening(){
-  if(!recognition){
-    toast("Spraakherkenning niet ondersteund — typ je vraag.");
-    showFallback();
+// ---------- SPRAAK LOOP: luisteren -> sturen -> vertellen -> weer luisteren ----------
+function spreek(text, naKlaar){
+  if(!voiceOn){
+    if(naKlaar) naKlaar();
     return;
   }
-  if(thinking || speaking || recognitionActive) return;
   try{
-    recognition.start();
-  }catch(e){
-    // al gestart of niet toegestaan; opnieuw proberen na korte vertraging
-    if(autoLoop) scheduleListen();
-  }
-}
-
-function stopListening(){
-  if(recognition && recognitionActive){
-    try{ recognition.stop(); }catch(e){}
-  }
-}
-
-function setupRecognition(){
-  if(!SpeechRecognition){
-    statusEl.textContent = "Spraakherkenning niet ondersteund in deze browser.";
-    hintEl.innerHTML = "Typ je vraag hieronder.<br>Antwoorden worden uitgesproken.";
-    showFallback();
-    return;
-  }
-  recognition = new SpeechRecognition();
-  recognition.lang = "nl-NL";
-  recognition.interimResults = false;
-  recognition.maxAlternatives = 1;
-  recognition.continuous = false;
-
-  recognition.onstart = () => {
-    recognitionActive = true;
-    setListening(true);
-    setStatus("Ik luister…", true);
-  };
-  recognition.onerror = (e) => {
-    recognitionActive = false;
-    setListening(false);
-    if(e.error === "not-allowed" || e.error === "service-not-allowed"){
-      autoLoop = false;
-      setStatus("Microfoon niet toegestaan.");
-      toast("Geef microfoontoegang in je browser.");
-      showFallback();
-    } else if(e.error === "no-speech"){
-      // Geen spraak gehoord: blijf in hands-free modus en luister opnieuw
-      setStatus("Ik hoorde niets. Ik luister opnieuw…", true);
-      if(autoLoop) scheduleListen();
-      else setStatus("Tik op de microfoon en begin te praten");
-    } else if(e.error === "aborted"){
-      // Handmatig gestopt
-    } else {
-      setStatus("Spraakfout: " + e.error);
-      if(autoLoop) scheduleListen();
-    }
-  };
-  recognition.onend = () => {
-    recognitionActive = false;
-    setListening(false);
-    if(thinking || speaking) return; // antwoord wordt nog verwerkt/uitgesproken
-    if(autoLoop){
-      // Klaar voor volgende beurt
-      scheduleListen();
-    } else {
-      setStatus("Tik op de microfoon en begin te praten");
-    }
-  };
-  recognition.onresult = (event) => {
-    const transcript = event.results[0][0].transcript.trim();
-    if(transcript) handleUserSpeech(transcript);
-  };
-}
-
-async function handleUserSpeech(text){
-  if(thinking) return;
-  setStatus("Ik denk…", true);
-  await respond(text);
-}
-
-function speak(text){
-  return new Promise(resolve => {
-    if(!synthesis){
-      resolve();
-      return;
-    }
-    synthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = "nl-NL";
-    utter.rate = 1.02;
-    utter.pitch = 1.0;
-    utter.volume = 1.0;
-    if(preferredVoice) utter.voice = preferredVoice;
-
-    let done = false;
-    const finish = () => {
-      if(done) return;
-      done = true;
-      setSpeaking(false);
-      resolve();
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang="nl-NL";u.rate=1.0;u.pitch=1.1;
+    const stemmen=speechSynthesis.getVoices();
+    const nl=stemmen.find(v=>v.lang.startsWith("nl"));
+    if(nl) u.voice=nl;
+    u.onend=()=>{
+      if(naKlaar) naKlaar();
+      else if(spraakLoop){ setTimeout(()=>{ luisterEenKeer(); }, 300); }
     };
-    utter.onstart = () => setSpeaking(true);
-    utter.onend = finish;
-    utter.onerror = finish;
-    setTimeout(finish, Math.min(30000, 4000 + text.length * 90));
-    synthesis.speak(utter);
-  });
+    u.onerror=()=>{ if(spraakLoop) setTimeout(()=>{ luisterEenKeer(); }, 500); };
+    speechSynthesis.speak(u);
+  }catch(e){ console.log("Spreken mislukt",e); if(spraakLoop) setTimeout(()=>{ luisterEenKeer(); }, 500); }
+}
+function updateMicUI(){
+  const mic=$("micBtn");const dot=$("voiceDot");const status=$("voiceStatus");
+  if(spraakLoop){
+    mic.classList.add("listening");mic.textContent="⏹️";mic.title="Stop met praten (klik om te stoppen)";
+    if(dot) dot.style.background="#ef4444";
+    if(status) status.textContent="● Aan het luisteren... praat maar!";
+  }else{
+    mic.classList.remove("listening");mic.textContent="🎤";mic.title="Praat tegen Nexi";
+    if(dot) dot.style.background="#9ca3af";
+    if(status) status.textContent="Klik op 🎤 om te praten";
+  }
+  if(isListening && dot) dot.style.background="#ef4444";
+}
+function luisterEenKeer(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ toast("Spraakherkenning werkt alleen in Chrome!"); spraakLoop=false; updateMicUI(); return; }
+  if(!spraakLoop) return;
+  if(isListening) return;
+  recognition=new SR();
+  recognition.lang="nl-NL";recognition.interimResults=false;recognition.maxAlternatives=1;
+  isListening=true;updateMicUI();
+  $("voiceStatus").textContent="● Aan het luisteren... praat maar!";
+  recognition.onresult=(e)=>{
+    const tekst=e.results[0][0].transcript;
+    isListening=false;
+    $("voiceStatus").textContent="Verstaan: "+tekst+" — ik zoek het op...";
+    input.value=tekst;
+    sendMessage();
+  };
+  recognition.onerror=()=>{
+    isListening=false;
+    if(spraakLoop){ setTimeout(()=>{ if(spraakLoop) luisterEenKeer(); }, 600); }
+    else updateMicUI();
+  };
+  recognition.onend=()=>{
+    isListening=false;
+    if(spraakLoop && !thinking){ setTimeout(()=>{ if(spraakLoop && !thinking) luisterEenKeer(); }, 400); }
+    else if(!spraakLoop) updateMicUI();
+  };
+  try{ recognition.start(); }catch(err){ isListening=false; }
+}
+function startStopSpraak(){
+  if(spraakLoop){
+    spraakLoop=false;
+    try{ if(recognition) recognition.stop(); }catch{}
+    try{ speechSynthesis.cancel(); }catch{}
+    isListening=false;updateMicUI();toast("Spraak gestopt");return;
+  }
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ toast("Spraakherkenning werkt alleen in Chrome!"); addSystem("Spraakherkenning werkt alleen in Chrome. Typ je vraag of open deze pagina in Chrome."); return; }
+  spraakLoop=true;updateMicUI();
+  spreek("Hoi! Ik luister. Praat maar tegen me!");
 }
 
-async function respond(userText){
-  if(thinking) return;
-  thinking = true;
-  micBtn.disabled = true;
-
+// ---------- ECHT INTERNET LEREN ----------
+async function leerVanInternet(vraag){
   try{
-    if(pendingLearn && !looksLikeQuestion(userText)){
-      const lower = userText.toLowerCase().trim();
-      const tooShort = userText.length < 3;
-      const trivial = SKIP_LEARN.has(lower);
-      if(!tooShort && !trivial){
-        const question = pendingLearn.question;
-        if(learnFromPair(question, userText)){
-          addMessage("user", userText);
-          pendingLearn = null;
-          toast("📌 Geleerd");
-          setStatus("Onthouden.", false);
-          await sleep(400);
-          thinking = false;
-          micBtn.disabled = false;
-          scheduleListen();
-          return;
-        }
+    let zoek=vraag.trim();
+    for(const p of ["wat is ","wat zijn ","wie is ","wie zijn ","waar is ","vertel over ","vertel me over "]){
+      if(zoek.toLowerCase().startsWith(p)){zoek=zoek.slice(p.length).trim();break}
+    }
+    zoek=zoek.replace(/[?.]/g,"").trim();
+    if(zoek.length<2) return null;
+    const zoekUrl=zoek.replace(/ /g,"_");
+    let url="https://nl.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(zoekUrl);
+    console.log("Internet zoeken:",url);
+    let resp=await fetch(url);
+    if(resp.ok){
+      let d2=await resp.json();let sum=d2.extract||"";
+      if(sum && sum.length>20){
+        let zinnen=sum.split(". ");let kort=zinnen.slice(0,2).join(". ");
+        if(!kort.endsWith(".")) kort+=".";
+        learnFromPair(vraag,kort);aantalInternetGeleerd++;updateVoiceCount();return kort;
       }
     }
-    if(pendingLearn) pendingLearn = null;
-
-    addMessage("user", userText);
-    await sleep(200);
-
-    const response = getAnswer(userText);
-    addMessage("bot", response.answer);
-
-    if(!response.matched){
-      pendingLearn = { question: userText, time: Date.now() };
-    } else {
-      pendingLearn = null;
+    let url2="https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(zoekUrl);
+    let resp2=await fetch(url2);
+    if(resp2.ok){
+      let d3=await resp2.json();let sum2=d3.extract||"";
+      if(sum2 && sum2.length>20){
+        let zinnen=sum2.split(". ");let kort=zinnen.slice(0,2).join(". ");
+        if(!kort.endsWith(".")) kort+=".";
+        learnFromPair(vraag,"Ik vond het in het Engels: "+kort);aantalInternetGeleerd++;updateVoiceCount();
+        return "Ik vond het in het Engels: "+kort;
+      }
     }
-
-    setStatus("Nexi antwoordt…", false);
-    await speak(response.answer);
-    if(!response.matched){
-      setStatus("Ik weet het niet zeker. Zeg het antwoord maar.");
-    } else {
-      setStatus(autoLoop ? "Ik luister weer…" : "Tik op de microfoon en begin te praten");
-    }
-  }catch(e){
-    console.error(e);
-    setStatus("Er ging iets mis.");
-    await speak("Er ging iets mis. Probeer het opnieuw.");
-  }finally{
-    thinking = false;
-    micBtn.disabled = false;
-    // Belangrijk: meteen weer luisteren na het antwoord
-    scheduleListen();
-  }
+    return null;
+  }catch(e){ console.log("Internet fout",e); return null; }
 }
-
-function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
-
-function showFallback(){
-  $("fallback").classList.add("show");
-  hintEl.style.display = "none";
+function verzinAntwoordWeb(vraag){
+  const n=normalize(vraag);
+  if(n.includes("hoe")&&n.includes("gaat")) return "Het gaat super goed met mij! Ik leer elke dag bij. En met jou?";
+  if(n.includes("wie")&&n.includes("ben")) return "Ik ben Nexi, je slimme chatbot die altijd leert, zelfs van internet!";
+  if(n.includes("waarom")) return "Goede vraag! Daar moet ik nog even over nadenken.";
+  if(n.includes("hou")||n.includes("bek")) return "Hou je bekje, het is weekend en ik ben blij!";
+  if(data.learned.length){const r=data.learned[Math.floor(Math.random()*data.learned.length)];return `Hmm, daar moet ik even over nadenken... Wat ik wel weet is: ${r.antwoord} En over jouw vraag: ik denk dat het iets te maken heeft met ${vraag}. Ik ga het meteen op internet opzoeken en dan weet ik het de volgende keer zeker!`}
+  return "Oeh, interessante vraag! Ik ga er meteen over nadenken en het opzoeken. Wat ik wel al weet is dat leren super leuk is!";
 }
-
-/* ---------- THEMA ---------- */
-function toggleTheme(){
-  const cur = document.documentElement.getAttribute("data-theme") || "light";
-  const next = cur === "dark" ? "light" : "dark";
-  document.documentElement.setAttribute("data-theme", next);
-  localStorage.setItem(THEME_KEY, next);
+function updateVoiceCount(){$("voiceCount").textContent=(data.learned.length+aantalZelfGeleerd+aantalInternetGeleerd)+" geleerd • "+aantalInternetGeleerd+" van internet"}
+const metaAnswers=[{patterns:[/\b(hoe|wat)\b.*\b(leer|leren|train)/i],answer:"Ik leer terwijl we praten. Als ik iets niet weet, zoek ik het echt op Wikipedia en leer ik het meteen.\n\nHandmatig kan ook:\n• /leer vraag = antwoord\n• 📌 onder een antwoord van mij\n\nZien wat ik weet: /lijst. Vergeten: /verwijder vraag."},{patterns:[/wat kun je( allemaal)?/i,/wat kan je( allemaal)?/i,/^help$/i],answer:"Ik ben Nexi — spraak chatbot die constant bijleert.\n\nZo werk ik:\n• Ik praat terug met een echte stem\n• Ik geef ALTIJD een antwoord\n• Ik zoek onbekende dingen ECHT op Wikipedia\n• Ik leer ook via /leer of de 📌-knop\n• Alles staat lokaal opgeslagen\n\nCommando's:\n/leer vraag = antwoord — iets nieuws leren\n/verwijder vraag — iets vergeten\n/lijst — geleerde kennis tonen\n/help — deze uitleg"}];
+function looksLikeQuestion(t){const x=String(t).trim().toLowerCase();if(!x)return false;if(x.endsWith("?"))return true;return /^(wat|hoe|waar|wanneer|waarom|wie|welke|is|kan|kun|heb|heeft|doet|denk|vind|wil|mag|moet)\b/i.test(x)}
+const SKIP_LEARN=new Set(["ja","nee","ok","oke","oké","dank","bedankt","yes","no","goed","prima","top","nice","cool","leuk","haha","lol","hm","hmm"]);
+function createChat(name){const chat={id:id(),title:name||"Nieuwe chat",created:Date.now(),updated:Date.now(),messages:[]};data.chats.unshift(chat);currentChatId=chat.id;pendingLearn=null;save();renderChats();renderMessages();updateHeader();closeSidebar();input.focus();return chat}
+function switchChat(cid){currentChatId=cid;pendingLearn=null;renderChats();renderMessages();updateHeader();closeSidebar();input.focus()}
+function renameChat(cid){const c=data.chats.find(x=>x.id===cid);if(!c)return;const n=prompt("Naam van de chat:",c.title);if(n===null)return;c.title=n.trim()||"Nieuwe chat";c.updated=Date.now();save();renderChats();updateHeader()}
+function deleteChat(cid){const c=data.chats.find(x=>x.id===cid);if(!c)return;if(!confirm(`Chat "${c.title}" verwijderen?`))return;data.chats=data.chats.filter(x=>x.id!==cid);if(currentChatId===cid)currentChatId=data.chats[0]?.id||null;save();if(!currentChatId)createChat("Nieuwe chat");else{renderChats();renderMessages();updateHeader()}}
+function renderChats(){const q=$("search").value.toLowerCase().trim();chatList.innerHTML="";data.chats.filter(c=>{const last=c.messages?.at(-1)?.text||"";return c.title.toLowerCase().includes(q)||last.toLowerCase().includes(q)}).forEach(chat=>{const item=document.createElement("div");item.className="chat-item"+(chat.id===currentChatId?" active":"");const icon=document.createElement("div");icon.className="chat-icon";icon.textContent="▤";const info=document.createElement("div");info.className="chat-info";const title=document.createElement("div");title.className="chat-title";title.textContent=chat.title;const preview=document.createElement("div");preview.className="chat-preview";preview.textContent=chat.messages?.at(-1)?.text||"Nog geen berichten";info.append(title,preview);const more=document.createElement("button");more.className="more";more.textContent="⋯";more.onclick=e=>{e.stopPropagation();showMenu(chat.id,more)};item.append(icon,info,more);item.onclick=()=>switchChat(chat.id);chatList.appendChild(item)})}
+function updateHeader(){const c=currentChat();$("headerTitle").textContent=c&&c.messages.length?c.title:"Nexi"}
+function showMenu(cid,btn){const r=btn.getBoundingClientRect();$("menu").innerHTML=`<button data-action="rename">✎ Hernoemen</button><button data-action="export">↓ Exporteren</button><button class="delete" data-action="delete">⌫ Verwijderen</button>`;$("menu").classList.remove("hidden");$("menu").style.left=Math.min(r.left,innerWidth-180)+"px";$("menu").style.top=Math.min(r.bottom+4,innerHeight-150)+"px";$("menu").querySelectorAll("[data-action]").forEach(b=>{b.onclick=()=>{$("menu").classList.add("hidden");const a=b.dataset.action;if(a==="rename")renameChat(cid);if(a==="delete")deleteChat(cid);if(a==="export")exportChat(cid)}})}
+document.addEventListener("click",e=>{if(!$("menu").contains(e.target))$("menu").classList.add("hidden")});
+function addMessage(role,text,analysis=null,speak=true){const chat=currentChat();if(!chat)return null;const msg={id:id(),role,text:String(text),time:Date.now(),analysis};chat.messages.push(msg);chat.updated=Date.now();save();renderMessages();renderChats();updateHeader();if(role==="bot"&&speak) spreek(text);return msg}
+function addSystem(text){const chat=currentChat();if(!chat)return;chat.messages.push({id:id(),role:"system",text:String(text),time:Date.now()});chat.updated=Date.now();save();renderMessages();renderChats();updateHeader()}
+function renderMessages(){const hadFocus=document.activeElement===input;if(composerWrap.parentElement!==mainEl)mainEl.appendChild(composerWrap);messageContainer.innerHTML="";const chat=currentChat();const isEmpty=!chat||!chat.messages.length;mainEl.classList.toggle("empty-state",isEmpty);input.placeholder=isEmpty?"Waar zullen we het over hebben?":"Typ of praat tegen Nexi...";if(isEmpty){showEmpty()}else{chat.messages.forEach(renderMessage);scrollBottom()}updateHeader();if(hadFocus)input.focus()}
+function showEmpty(){const empty=document.createElement("div");empty.className="empty";const heading=document.createElement("h1");const greet=document.createElement("span");greet.className="greet";heading.append(greet,document.createTextNode("."));const when=document.createElement("div");when.className="when";const date=document.createElement("span");date.className="date";const clock=document.createElement("span");clock.className="clock";when.append(date,clock);const sug=document.createElement("div");sug.className="suggestions";["Vertel me een leuk weetje","Wat kun je allemaal?","Hoe leer jij eigenlijk?","Leg iets simpel uit"].forEach(s=>{const b=document.createElement("button");b.className="suggestion";b.textContent=s;b.onclick=()=>{input.value=s;sendMessage()};sug.appendChild(b)});empty.append(heading,when,composerWrap,sug);messageContainer.appendChild(empty);updateClock()}
+function renderMessage(msg){if(msg.role==="system"){const el=document.createElement("div");el.className="system-msg";el.textContent=msg.text;messageContainer.appendChild(el);return}const wrapper=document.createElement("div");wrapper.className="message "+(msg.role==="user"?"user":"bot");const avatar=document.createElement("div");avatar.className="avatar";if(msg.role==="bot"){const img=document.createElement("img");img.src="logo.png";img.onerror=()=>{avatar.textContent="N"};avatar.appendChild(img)}else{avatar.textContent="J"}const body=document.createElement("div");body.className="body";const name=document.createElement("div");name.className="name";name.textContent=(msg.role==="user"?"Jij":"Nexi")+" · "+time(msg.time);const bubble=document.createElement("div");bubble.className="bubble";bubble.textContent=msg.text;body.append(name,bubble);if(analysisMode&&msg.analysis?.length){const panel=document.createElement("div");panel.className="analysis";const strong=document.createElement("strong");strong.textContent="Analyse";panel.appendChild(strong);msg.analysis.forEach(st=>{const row=document.createElement("div");row.textContent=(st.ok?"✓ ":"– ")+st.text;panel.appendChild(row)});body.appendChild(panel)}const actions=document.createElement("div");actions.className="msg-actions";const copyBtn=document.createElement("button");copyBtn.textContent="📋";copyBtn.onclick=()=>copyText(msg.text);actions.appendChild(copyBtn);if(msg.role==="bot"){const speakBtn=document.createElement("button");speakBtn.textContent="🔊";speakBtn.title="Laat Nexi dit zeggen";speakBtn.onclick=()=>spreek(msg.text);actions.appendChild(speakBtn);const learnBtn=document.createElement("button");learnBtn.textContent="📌";learnBtn.title="Leer dit";learnBtn.onclick=()=>learnFromBotMessage(msg);actions.appendChild(learnBtn);const chat=currentChat();const lastBot=chat&&[...chat.messages].reverse().find(m=>m.role==="bot");if(lastBot&&lastBot.id===msg.id){const regen=document.createElement("button");regen.textContent="↻";regen.onclick=()=>regenerateLast();actions.appendChild(regen)}}body.appendChild(actions);wrapper.append(avatar,body);messageContainer.appendChild(wrapper)}
+function scrollBottom(smooth){if(smooth)messages.scrollTo({top:messages.scrollHeight,behavior:"smooth"});else requestAnimationFrame(()=>messages.scrollTop=messages.scrollHeight)}
+function showThinking(){const el=document.createElement("div");el.className="message bot thinking";el.id="thinking";el.innerHTML=`<div class="avatar"><img src="logo.png" onerror="this.parentElement.textContent='N'"></div><div class="body"><div class="name">Nexi</div><div class="bubble">Nexi zoekt...</div></div>`;messageContainer.appendChild(el);scrollBottom();return el}
+async function copyText(t){try{await navigator.clipboard.writeText(t);toast("Gekopieerd")}catch{const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();toast("Gekopieerd")}}
+async function loadResponses(){try{const res=await fetch("https://raw.githubusercontent.com/jimisdebest/nexi/main/reacties.txt");if(!res.ok)throw new Error("Geen reacties");const text=await res.text();qaDatabase=text.split(/\r?\n/).map(line=>{const i=line.indexOf("=");if(i<0)return null;const vraag=line.slice(0,i).trim();const antwoord=line.slice(i+1).trim();if(!vraag||!antwoord)return null;return{vraag,antwoord}}).filter(Boolean)}catch(e){qaDatabase=[]}}
+async function getAnswer(text){
+  for(const meta of metaAnswers){if(meta.patterns.some(p=>p.test(text))){return{answer:meta.answer,analysis:[{text:"Meta-vraag herkend",ok:true}],matched:true}}}
+  const analysis=[{text:`Geleerde kennis (${data.learned.length} items)`,ok:true},{text:`reacties.txt (${qaDatabase.length} items)`,ok:qaDatabase.length>0}];
+  const learned=bestMatch(data.learned,text);const base=bestMatch(qaDatabase,text);let match=null,best=0,source="";
+  if(learned.match&&learned.score>best){match=learned.match;best=learned.score;source="geleerde kennis"}
+  if(base.match&&base.score>best){match=base.match;best=base.score;source="reacties.txt"}
+  if(match&&best>=UNKNOWN_BELOW){analysis.push({text:`Match (${Math.round(best*100)}%) uit ${source}`,ok:true});return{answer:match.antwoord,analysis,matched:true}}
+  analysis.push({text:"Geen match — ik zoek het ECHT op Wikipedia...",ok:true});
+  const internetAntw=await leerVanInternet(text);
+  if(internetAntw){analysis.push({text:"Gevonden op Wikipedia + meteen geleerd!",ok:true});return{answer:"Ik heb het even op internet opgezocht! "+internetAntw,analysis,matched:true}}
+  analysis.push({text:"Geen internet gevonden — ik verzin toch een antwoord, maar sla het NIET op als feit",ok:true});
+  const verzonnen=verzinAntwoordWeb(text);
+  return{answer:verzonnen,analysis,matched:true}
 }
-function loadTheme(){
-  const saved = localStorage.getItem(THEME_KEY);
-  if(saved) document.documentElement.setAttribute("data-theme", saved);
+function learnFromPair(vraag,antwoord){vraag=String(vraag||"").trim();antwoord=String(antwoord||"").trim();if(!vraag||!antwoord)return false;const nq=normalize(vraag);if(nq.length<3)return false;data.learned=data.learned.filter(x=>normalize(x.vraag)!==nq);data.learned.push({vraag:formatAnswer(vraag),antwoord:formatAnswer(antwoord),time:Date.now()});save();updateVoiceCount();return true}
+function forget(vraag){const nq=normalize(vraag);const before=data.learned.length;data.learned=data.learned.filter(x=>normalize(x.vraag)!==nq);if(data.learned.length!==before)save();return data.learned.length!==before}
+function learnFromBotMessage(botMsg){const chat=currentChat();if(!chat)return;const idx=chat.messages.findIndex(m=>m.id===botMsg.id);if(idx<0)return;let prev=null;for(let i=idx-1;i>=0;i--){if(chat.messages[i].role==="user"){prev=chat.messages[i];break}}if(!prev){toast("Geen voorafgaande vraag gevonden");return}if(learnFromPair(prev.text,botMsg.text)){toast("📌 Geleerd")}else{toast("Kon niet leren")}}
+function parseCommand(t){const x=t.trim();if(!x.startsWith("/"))return null;if(x.startsWith("/leer ")){const rest=x.slice(6);const m=rest.match(/^(.*?)\s*(?:=>|=|:|\|)\s*([\s\S]+)$/);if(!m)return{type:"unknown",hint:"Gebruik: /leer vraag = antwoord"};return{type:"learn",vraag:m[1].trim(),antwoord:m[2].trim()}}if(x.startsWith("/verwijder ")){return{type:"forget",vraag:x.slice(11).trim()}}if(x==="/lijst"||x==="/kennis"){return{type:"list"}}if(x==="/help"||x==="/?"){return{type:"help"}}return{type:"unknown",hint:"Onbekend commando. Typ /help."}}
+function handleCommand(cmd){pendingLearn=null;if(cmd.type==="learn"){if(learnFromPair(cmd.vraag,cmd.antwoord)){addSystem(`📌 Geleerd: "${truncate(cmd.vraag,60)}"`);spreek("Oké, geleerd!");toast("Kennis opgeslagen")}else{toast("Kon niet leren")}return}if(cmd.type==="forget"){if(forget(cmd.vraag)){addSystem(`🗑️ Vergeten: "${truncate(cmd.vraag,60)}"`);toast("Kennis verwijderd")}else{toast("Niets gevonden")}return}if(cmd.type==="list"){if(!data.learned.length){addSystem("📚 Geen geleerde kennis.")}else{const recent=data.learned.slice(-10).reverse();const lines=recent.map((x,i)=>`${i+1}. ${truncate(x.vraag,60)} → ${truncate(x.antwoord,80)}`);addSystem(`📚 Laatste ${recent.length} geleerde items:\n${lines.join("\n")}`)}return}if(cmd.type==="help"){addSystem("Nexi commando's:\n/leer vraag = antwoord — iets nieuws leren\n/verwijder vraag — iets vergeten\n/lijst — geleerde kennis tonen\n/help — deze uitleg\n\nAutomatisch leren: ik zoek alles ECHT op Wikipedia als ik het niet weet!");spreek("Dit zijn mijn commando's!");return}if(cmd.type==="unknown"){toast(cmd.hint||"Onbekend commando")}}
+async function sendMessage(){if(thinking)return;const text=input.value.trim();if(!text)return;if(!currentChatId)createChat("Nieuwe chat");const cmd=parseCommand(text);if(cmd){input.value="";resizeInput();handleCommand(cmd);return}if(pendingLearn&&!looksLikeQuestion(text)){const lower=text.toLowerCase().trim();if(text.length>=3&&!SKIP_LEARN.has(lower)){const q=pendingLearn.question;if(learnFromPair(q,text)){addMessage("user",text,null,false);toast("📌 Geleerd");input.value="";resizeInput();pendingLearn=null;return}}}if(pendingLearn)pendingLearn=null;addMessage("user",text,null,false);autoTitle(text);input.value="";resizeInput();await runAnswer(text)}
+function autoTitle(text){const chat=currentChat();if(!chat||chat.title!=="Nieuwe chat")return;const msgs=chat.messages.filter(m=>m.role==="user");if(msgs.length!==1)return;chat.title=truncate(text.replace(/\s+/g," ").trim(),40);save();renderChats();updateHeader()}
+async function runAnswer(userText){thinking=true;send.disabled=true;const typing=showThinking();await new Promise(r=>setTimeout(r,250));try{const res=await getAnswer(userText);typing.remove();addMessage("bot",res.answer,res.analysis,true);pendingLearn=null}catch(e){typing.remove();addMessage("bot","Er ging iets mis. Probeer het opnieuw.");console.error(e)}finally{thinking=false;send.disabled=false;input.focus()}}
+async function regenerateLast(){if(thinking)return;const chat=currentChat();if(!chat)return;let lb=-1;for(let i=chat.messages.length-1;i>=0;i--){if(chat.messages[i].role==="bot"){lb=i;break}}if(lb<0)return;let lu=-1;for(let i=lb-1;i>=0;i--){if(chat.messages[i].role==="user"){lu=i;break}}if(lu<0)return;const txt=chat.messages[lu].text;chat.messages.splice(lb,1);save();renderMessages();await runAnswer(txt)}
+function exportAll(){const backup={marker:"NEXI BACKUP FILE",version:1,exportedAt:new Date().toISOString(),chats:data.chats,learned:data.learned};download("nexi.txt","NEXI BACKUP FILE\n\n"+JSON.stringify(backup,null,2));toast("nexi.txt geëxporteerd")}
+function exportChat(cid){const c=data.chats.find(x=>x.id===cid);if(!c)return;download(c.title.replace(/[\\/:*?"<>|]/g,"_")+".txt","NEXI SINGLE CHAT\n\n"+JSON.stringify({marker:"NEXI SINGLE CHAT",chat:c},null,2));toast("Chat geëxporteerd")}
+function exportKnowledge(){download("nexi-kennis.txt","NEXI KNOWLEDGE ONLY\n\n"+JSON.stringify(data.learned,null,2));toast("Kennis geëxporteerd")}
+function download(fn,txt){const blob=new Blob([txt],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function sanitizeChat(c){if(!c||typeof c!=="object")return null;return{id:String(c.id||id()),title:String(c.title||"Naamloos").slice(0,100),created:Number(c.created)||Date.now(),updated:Number(c.updated)||Date.now(),messages:(Array.isArray(c.messages)?c.messages:[]).map(sanitizeMessage).filter(Boolean)}}
+function sanitizeMessage(m){if(!m||typeof m!=="object")return null;const role=["user","bot","system"].includes(m.role)?m.role:"bot";return{id:String(m.id||id()),role,text:String(m.text??""),time:Number(m.time)||Date.now(),analysis:Array.isArray(m.analysis)?m.analysis.map(s=>({text:String(s?.text??""),ok:!!s?.ok})):null}}
+function settings(){closeSidebar();$("modalRoot").innerHTML=`<div class="backdrop"><div class="modal"><h3>Nexi instellingen</h3><p>Beheer je chats, kennis en backups.</p><div class="settings-buttons"><button class="btn" id="backupExport">↓ Alles exporteren (nexi.txt)</button><button class="btn" id="backupImport">↑ Backup importeren</button><button class="btn" id="learnExport">↓ Alleen kennis exporteren</button><button class="btn" id="learnView">👁 Geleerde kennis bekijken</button><button class="btn danger" id="clearLearned">⌫ Geleerde kennis wissen</button><button class="btn danger" id="clearChats">⌫ Alle chats verwijderen</button></div><div class="actions"><button class="btn primary" id="closeSettings">Sluiten</button></div></div></div>`;$("closeSettings").onclick=()=>$("modalRoot").innerHTML="";$("backupExport").onclick=()=>{exportAll();$("modalRoot").innerHTML=""};$("backupImport").onclick=()=>{$("modalRoot").innerHTML="";$("backupInput").click()};$("learnExport").onclick=()=>{exportKnowledge();$("modalRoot").innerHTML=""};$("learnView").onclick=showKnowledge;$("clearLearned").onclick=()=>{if(confirm("Alle geleerde kennis verwijderen?")){data.learned=[];save();toast("Kennis verwijderd");$("modalRoot").innerHTML=""}};$("clearChats").onclick=()=>{if(confirm("Alle chats verwijderen?")){data.chats=[];currentChatId=null;pendingLearn=null;createChat("Nieuwe chat");$("modalRoot").innerHTML="";toast("Chats verwijderd")}};}
+function showKnowledge(){closeSidebar();const items=data.learned.slice().reverse();const body=items.length?items.map((x,i)=>`<div class="kb-item"><div class="kb-q">${escapeHTML(x.vraag)}</div><div class="kb-a">${escapeHTML(x.antwoord)}</div><button class="btn" data-kb-del="${i}" style="margin-top:8px">⌫ Verwijder</button></div>`).join(""):"<p>Geen geleerde kennis.</p>";$("modalRoot").innerHTML=`<div class="backdrop"><div class="modal" style="max-width:560px"><h3>Geleerde kennis (${items.length})</h3><div class="kb-list">${body}</div><div class="actions"><button class="btn primary" id="closeKb">Sluiten</button></div></div></div>`;$("closeKb").onclick=()=>$("modalRoot").innerHTML="";$("modalRoot").querySelectorAll("[data-kb-del]").forEach(b=>{b.onclick=()=>{const idx=Number(b.dataset.kbDel);const it=items[idx];if(it)forget(it.vraag);showKnowledge()}})}
+function toggleTheme(){const cur=document.documentElement.getAttribute("data-theme")||"light";const next=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",next);localStorage.setItem(THEME_KEY,next)}
+function loadTheme(){const s=localStorage.getItem(THEME_KEY);if(s)document.documentElement.setAttribute("data-theme",s)}
+function openSidebar(){$("sidebar").classList.add("open");$("overlay").classList.remove("hidden")}
+function closeSidebar(){$("sidebar").classList.remove("open");$("overlay").classList.add("hidden")}
+function resizeInput(){input.style.height="auto";input.style.height=Math.min(input.scrollHeight,150)+"px"}
+function doeZelfLeren(){
+  if(zelfIndex>=zelfFeitjes.length) zelfIndex=0;
+  const [v,a]=zelfFeitjes[zelfIndex];zelfIndex++;
+  const nq=normalize(v);
+  if(!data.learned.some(x=>normalize(x.vraag)===nq)){ learnFromPair(v,a); aantalZelfGeleerd++; updateVoiceCount(); console.log("ZELF GELEERD:",v,"->",a); }
 }
-
-/* ---------- EVENTS ---------- */
-micBtn.onclick = () => {
-  // Als hij spreekt: onderbreek en ga meteen luisteren
-  if(speaking){
-    if(synthesis) synthesis.cancel();
-    setSpeaking(false);
-    startAutoLoop();
-    return;
-  }
-  // Als hij luistert: stop hands-free modus
-  if(listening || autoLoop){
-    stopAutoLoop();
-    return;
-  }
-  // Start hands-free gesprek
-  startAutoLoop();
-};
-
-$("themeBtn").onclick = toggleTheme;
-$("clearBtn").onclick = () => {
-  if(confirm("Gesprek wissen? Geleerde kennis blijft bewaard.")){
-    const chat = currentChat();
-    if(chat){ chat.messages = []; save(); }
-    setStatus("Gesprek gewist.");
-  }
-};
-
-$("fallbackSend").onclick = () => {
-  const v = $("fallbackInput").value.trim();
-  if(!v) return;
-  $("fallbackInput").value = "";
-  handleUserSpeech(v);
-};
-$("fallbackInput").addEventListener("keydown", e => {
-  if(e.key === "Enter"){ e.preventDefault(); $("fallbackSend").click(); }
-});
-
-/* ---------- INIT ---------- */
-function init(){
-  loadTheme();
-  try{
-    const stored = JSON.parse(localStorage.getItem(STORAGE) || "null");
-    if(stored && Array.isArray(stored.chats) && Array.isArray(stored.learned)){
-      data = { version:1, chats: stored.chats, learned: stored.learned };
-    }
-  }catch(e){ console.warn("Lokale data kon niet gelezen worden", e); }
-
-  loadResponses().then(() => {
-    if(!data.chats.length){
-      createChat("Spraakgesprek");
-    } else {
-      currentChatId = data.chats[0].id;
-    }
-    setupRecognition();
-    setStatus("Tik op de microfoon om te beginnen");
-  });
+function proactiefVertel(){
+  doeZelfLeren();
+  const [v,a]=zelfFeitjes[(zelfIndex-1+zelfFeitjes.length)%zelfFeitjes.length];
+  const msg=`Hee, ik heb zelf geleerd dat ${a} Wist jij dat al? Ik heb nu al ${aantalZelfGeleerd+aantalInternetGeleerd} dingen zelf geleerd!`;
+  addMessage("bot","✨ "+msg,null,true);
 }
-
+$("newChat").onclick=()=>createChat();$("tabNew").onclick=()=>createChat();$("renameCurrent").onclick=()=>currentChatId&&renameChat(currentChatId);$("theme").onclick=toggleTheme;$("settings").onclick=settings;$("tabKnowledge").onclick=showKnowledge;$("mobileMenu").onclick=openSidebar;$("overlay").onclick=closeSidebar;$("exportChat").onclick=()=>currentChatId&&exportChat(currentChatId);$("analysisToggle").onclick=()=>{analysisMode=!analysisMode;$("analysisToggle").textContent=analysisMode?"✓ Analyse":"⌘ Analyse";renderMessages()};$("search").oninput=renderChats;send.onclick=sendMessage;input.oninput=resizeInput;input.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}};$("backupInput").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const raw=String(r.result);const st=raw.indexOf("{");const parsed=JSON.parse(raw.slice(st));if(parsed.marker==="NEXI BACKUP FILE"){if(!confirm("Import vervangt je huidige chats en kennis. Doorgaan?"))return;data={version:1,chats:parsed.chats.map(sanitizeChat).filter(Boolean),learned:parsed.learned};save();currentChatId=data.chats[0]?.id||null;if(!currentChatId)createChat("Nieuwe chat");else{renderChats();renderMessages();updateHeader()}toast("Backup geladen")}}catch(err){alert("Import mislukt: "+err.message)}};r.readAsText(f);e.target.value=""};messages.addEventListener("scroll",()=>{const near=messages.scrollTop+messages.clientHeight>messages.scrollHeight-200;jumpBottom.classList.toggle("visible",!near)});jumpBottom.onclick=()=>scrollBottom(true);
+$("micBtn").onclick=startStopSpraak;
+$("testVoice").onclick=()=>{spreek("Hoi! Ik ben Nexi. Ik kan praten en ik leer elke dag bij. Vraag me maar iets!")};
+$("proactiefBtn").onclick=proactiefVertel;
+$("voiceToggle").onclick=()=>{voiceOn=!voiceOn;$("voiceToggle").textContent=voiceOn?"🔊 Stem: Aan":"🔇 Stem: Uit";$("voiceToggle").classList.toggle("on",voiceOn);if(!voiceOn){try{speechSynthesis.cancel()}catch{}}else{spreek("Stem staat weer aan!")}};
+let picoMode=false;let picoDevice=null,picoCharRX=null,picoCharTX=null;let picoBuffer="";let picoPendingLearn=null;
+async function stuurPico(msg){const d=new TextEncoder().encode(msg);for(let i=0;i<d.length;i+=20){await picoCharRX.writeValue(d.slice(i,i+20));await new Promise(r=>setTimeout(r,20))}await picoCharRX.writeValue(new Uint8Array([0]))}
+async function verbindPico(){try{if(!navigator.bluetooth){toast("Pico Mode werkt alleen in Chrome!");return}toast("Zoeken naar Pico Nexi...");picoDevice=await navigator.bluetooth.requestDevice({filters:[{name:"Nexi"}],optionalServices:[0x1234]});const server=await picoDevice.gatt.connect();const service=await server.getPrimaryService(0x1234);picoCharRX=await service.getCharacteristic(0x1235);picoCharTX=await service.getCharacteristic(0x1236);await picoCharTX.startNotifications();picoCharTX.addEventListener("characteristicvaluechanged",(e)=>{const chunk=new TextDecoder().decode(e.target.value);if(chunk==="\x00"){const m=picoBuffer;picoBuffer="";verwerkPicoBericht(m)}else{picoBuffer+=chunk}});picoDevice.addEventListener("gattserverdisconnected",()=>{picoMode=false;picoCharRX=null;picoCharTX=null;$("picoModeBtn").textContent="📡 Pico Mode: Uit";$("picoModeBtn").classList.remove("on");toast("Pico losgekoppeld")});picoMode=true;$("picoModeBtn").textContent="📡 Pico Mode: Aan";$("picoModeBtn").classList.add("on");toast("Verbonden met Pico Nexi!");addSystem("📡 Pico Mode aan — berichten gaan nu naar je Pico (met geluidjes op GP3).")}catch(err){toast("Niet verbonden: "+err)}}
+function verwerkPicoBericht(msg){if(msg.startsWith("ANTWOORD|")){const txt=msg.replace("ANTWOORD|","");addMessage("bot",txt,null,true)}else if(msg.startsWith("PROACTIEF|")){addMessage("bot","✨ "+msg.replace("PROACTIEF|",""),null,true)}else if(msg.startsWith("LEER|")){const v=msg.replace("LEER|","");picoPendingLearn=v;addMessage("bot",'"'+v+'"? Dat weet ik nog niet! Wat moet ik zeggen als je dat zegt?',null,true)}else if(msg){addMessage("bot",msg,null,true)}}
+$("picoModeBtn").onclick=async()=>{if(picoMode){try{if(picoDevice&&picoDevice.gatt.connected)picoDevice.gatt.disconnect()}catch{}picoMode=false;picoCharRX=null;picoCharTX=null;$("picoModeBtn").textContent="📡 Pico Mode: Uit";$("picoModeBtn").classList.remove("on");toast("Pico Mode uit")}else{await verbindPico()}};
+async function init(){loadTheme();try{const stored=JSON.parse(localStorage.getItem(STORAGE)||"null");if(stored&&Array.isArray(stored.chats)&&Array.isArray(stored.learned)){data={version:1,chats:stored.chats.map(sanitizeChat).filter(Boolean),learned:stored.learned}}}catch(e){}await loadResponses();if(!data.chats.length){createChat("Nieuwe chat")}else{currentChatId=data.chats[0].id;renderChats();renderMessages();updateHeader()}resizeInput();updateVoiceCount();setInterval(updateClock,1000);setInterval(()=>{if(!document.hidden && Math.random()<0.3) doeZelfLeren()},30000);if("speechSynthesis" in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}}
 init();
 </script>
 </body>
