@@ -192,12 +192,9 @@ function dice(a,b){if(a.length<2||b.length<2)return a===b?1:0;const A=new Set(),
 function score(q,t){const qq=normalize(q),tt=normalize(t);if(!qq||!tt)return 0;if(qq===tt)return 1;const qw=tokenize(q),tw=tokenize(t);if(!qw.length||!tw.length)return 0;const tSet=new Set(tw);let exact=0,fuzzy=0;for(const w of qw){if(tSet.has(w)){exact++;continue}let best=0;for(const x of tw){const s=similarity(w,x);if(s>best)best=s}if(best>=0.82)fuzzy+=best}const ts=(exact+fuzzy*0.85)/Math.max(qw.length,tw.length);let s=0.60*ts+0.35*dice(qq,tt);if(exact===qw.length&&qw.length>=2)s+=0.10;if(tt.includes(qq)||qq.includes(tt))s+=0.12;return Math.min(1,s)}
 function bestMatch(db,text){let best=null,highest=0;for(const it of db){const s=score(text,it.vraag);if(s>highest){highest=s;best=it}}return{match:best,score:highest}}
 
-// ---------- SPRAAK LOOP: luisteren -> sturen -> vertellen -> weer luisteren ----------
+// ---------- SPRAAK LOOP ----------
 function spreek(text, naKlaar){
-  if(!voiceOn){
-    if(naKlaar) naKlaar();
-    return;
-  }
+  if(!voiceOn){ if(naKlaar) naKlaar(); return; }
   try{
     speechSynthesis.cancel();
     const u=new SpeechSynthesisUtterance(text);
@@ -205,10 +202,7 @@ function spreek(text, naKlaar){
     const stemmen=speechSynthesis.getVoices();
     const nl=stemmen.find(v=>v.lang.startsWith("nl"));
     if(nl) u.voice=nl;
-    u.onend=()=>{
-      if(naKlaar) naKlaar();
-      else if(spraakLoop){ setTimeout(()=>{ luisterEenKeer(); }, 300); }
-    };
+    u.onend=()=>{ if(naKlaar) naKlaar(); else if(spraakLoop){ setTimeout(()=>{ luisterEenKeer(); }, 300); } };
     u.onerror=()=>{ if(spraakLoop) setTimeout(()=>{ luisterEenKeer(); }, 500); };
     speechSynthesis.speak(u);
   }catch(e){ console.log("Spreken mislukt",e); if(spraakLoop) setTimeout(()=>{ luisterEenKeer(); }, 500); }
@@ -216,7 +210,7 @@ function spreek(text, naKlaar){
 function updateMicUI(){
   const mic=$("micBtn");const dot=$("voiceDot");const status=$("voiceStatus");
   if(spraakLoop){
-    mic.classList.add("listening");mic.textContent="⏹️";mic.title="Stop met praten (klik om te stoppen)";
+    mic.classList.add("listening");mic.textContent="⏹️";mic.title="Stop met praten";
     if(dot) dot.style.background="#ef4444";
     if(status) status.textContent="● Aan het luisteren... praat maar!";
   }else{
@@ -267,49 +261,103 @@ function startStopSpraak(){
   spreek("Hoi! Ik luister. Praat maar tegen me!");
 }
 
-// ---------- ECHT INTERNET LEREN ----------
+// ---------- SLIM INTERNET LEREN V2 ----------
+function haalBelangrijkeWoorden(vraag){
+  const stop=new Set(["dus","hij","zij","het","een","de","ik","je","jij","we","wij","ze","is","was","zijn","ben","heb","heeft","had","en","of","maar","dat","dit","wat","hoe","waar","wanneer","waarom","wie","welke","aan","in","op","voor","van","met","naar","erg","heel","goed","echt","wel","niet","nog","even","al","ook","toen","dan","daar","hier"]);
+  const woorden=normalize(vraag).split(" ").filter(w=>w.length>2 && !stop.has(w));
+  return woorden;
+}
 async function leerVanInternet(vraag){
   try{
-    let zoek=vraag.trim();
-    for(const p of ["wat is ","wat zijn ","wie is ","wie zijn ","waar is ","vertel over ","vertel me over "]){
-      if(zoek.toLowerCase().startsWith(p)){zoek=zoek.slice(p.length).trim();break}
+    const woorden=haalBelangrijkeWoorden(vraag);
+    if(woorden.length===0) return null;
+    const pogingen=[];
+    pogingen.push(woorden.join(" "));
+    if(woorden.length>=2) pogingen.push(woorden.slice(-2).join(" "));
+    pogingen.push(woorden[woorden.length-1]);
+    if(normalize(vraag).includes("wie was")||normalize(vraag).includes("wie is")){
+      if(woorden.length>=2) pogingen.unshift(woorden.slice(-2).join(" "));
     }
-    zoek=zoek.replace(/[?.]/g,"").trim();
-    if(zoek.length<2) return null;
-    const zoekUrl=zoek.replace(/ /g,"_");
-    let url="https://nl.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(zoekUrl);
-    console.log("Internet zoeken:",url);
-    let resp=await fetch(url);
-    if(resp.ok){
-      let d2=await resp.json();let sum=d2.extract||"";
-      if(sum && sum.length>20){
-        let zinnen=sum.split(". ");let kort=zinnen.slice(0,2).join(". ");
-        if(!kort.endsWith(".")) kort+=".";
-        learnFromPair(vraag,kort);aantalInternetGeleerd++;updateVoiceCount();return kort;
+    for(const zoekterm of pogingen){
+      console.log("Internet proberen met zoekterm:",zoekterm);
+      try{
+        const searchUrl="https://nl.wikipedia.org/w/api.php?action=query&list=search&srsearch="+encodeURIComponent(zoekterm)+"&format=json&origin=*&srlimit=1";
+        const searchResp=await fetch(searchUrl);
+        if(searchResp.ok){
+          const searchData=await searchResp.json();
+          const hits=searchData.query?.search;
+          if(hits && hits.length>0){
+            const titel=hits[0].title;
+            console.log("Wikipedia vond:",titel);
+            const summaryUrl="https://nl.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(titel.replace(/ /g,"_"));
+            const sumResp=await fetch(summaryUrl);
+            if(sumResp.ok){
+              const d2=await sumResp.json();let sum=d2.extract||"";
+              if(sum && sum.length>20){
+                let zinnen=sum.split(". ");let kort=zinnen.slice(0,2).join(". ");
+                if(!kort.endsWith(".")) kort+=".";
+                learnFromPair(vraag,kort);aantalInternetGeleerd++;updateVoiceCount();return kort;
+              }
+            }
+          }
+        }
+      }catch(e){ console.log("Zoekpoging mislukt voor",zoekterm,e); }
+    }
+    try{
+      const zoekterm=woorden.join(" ");
+      const searchUrlEN="https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch="+encodeURIComponent(zoekterm)+"&format=json&origin=*&srlimit=1";
+      const r=await fetch(searchUrlEN);
+      if(r.ok){
+        const sd=await r.json();const hits=sd.query?.search;
+        if(hits && hits.length>0){
+          const titel=hits[0].title;
+          const sumResp=await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(titel.replace(/ /g,"_")));
+          if(sumResp.ok){
+            const d3=await sumResp.json();let sum2=d3.extract||"";
+            if(sum2 && sum2.length>20){
+              let zinnen=sum2.split(". ");let kort=zinnen.slice(0,2).join(". ");
+              if(!kort.endsWith(".")) kort+=".";
+              learnFromPair(vraag,"Ik vond het in het Engels: "+kort);aantalInternetGeleerd++;updateVoiceCount();
+              return "Ik vond het in het Engels: "+kort;
+            }
+          }
+        }
       }
-    }
-    let url2="https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(zoekUrl);
-    let resp2=await fetch(url2);
-    if(resp2.ok){
-      let d3=await resp2.json();let sum2=d3.extract||"";
-      if(sum2 && sum2.length>20){
-        let zinnen=sum2.split(". ");let kort=zinnen.slice(0,2).join(". ");
-        if(!kort.endsWith(".")) kort+=".";
-        learnFromPair(vraag,"Ik vond het in het Engels: "+kort);aantalInternetGeleerd++;updateVoiceCount();
-        return "Ik vond het in het Engels: "+kort;
-      }
-    }
+    }catch(e){}
     return null;
   }catch(e){ console.log("Internet fout",e); return null; }
 }
+
+// ---------- GOED ANTWOORD, NOOIT MEER RANDOM FEITJE ----------
 function verzinAntwoordWeb(vraag){
   const n=normalize(vraag);
+  const laag=vraag.toLowerCase().trim();
+  if(!laag.endsWith("?") && !laag.startsWith("wat") && !laag.startsWith("hoe") && !laag.startsWith("wie") && !laag.startsWith("waar") && !laag.startsWith("waarom") && !laag.startsWith("wanneer") && !laag.startsWith("welke")){
+    if(n.includes("goed in zingen")||n.includes("goed zingen")||n.includes("zanger")||n.includes("zingen")){
+      return "Oh cool! Wie was dat dan? Was hij een bekende zanger? Vertel eens meer, ik ben benieuwd!";
+    }
+    if(n.includes("leuk")||n.includes("cool")||n.includes("grappig")){
+      return "Ja, dat klinkt inderdaad leuk! Vertel eens meer erover?";
+    }
+    if(n.includes("niet leuk")||n.includes("stom")||n.includes("saai")){
+      return "Oh, jammer dat je het niet leuk vond. Wat vond je er dan stom aan?";
+    }
+    if(n.includes("moe")||n.includes("slapen")){
+      return "Ben je moe? Dan moet je straks lekker gaan slapen. Heb je vandaag veel gedaan?";
+    }
+    return "Oh echt? Vertel eens meer! Dat klinkt interessant, ik wil er alles over weten.";
+  }
   if(n.includes("hoe")&&n.includes("gaat")) return "Het gaat super goed met mij! Ik leer elke dag bij. En met jou?";
   if(n.includes("wie")&&n.includes("ben")) return "Ik ben Nexi, je slimme chatbot die altijd leert, zelfs van internet!";
-  if(n.includes("waarom")) return "Goede vraag! Daar moet ik nog even over nadenken.";
+  if(n.includes("waarom")) return "Goede vraag! Ik denk dat daar een goede reden voor is. Wat denk jij zelf waarom dat zo is?";
+  if(n.includes("wie was")||n.includes("wie is")){
+    return "Hmm, die persoon ken ik nog niet goed. Weet jij hoe hij heet? Als je zijn naam zegt, zoek ik hem meteen echt op!";
+  }
+  if(n.includes("wat is")||n.includes("wat zijn")){
+    return "Dat woord ken ik nog niet goed. Kun je het in andere woorden uitleggen? Dan leer ik het meteen en vergeet ik het nooit meer!";
+  }
   if(n.includes("hou")||n.includes("bek")) return "Hou je bekje, het is weekend en ik ben blij!";
-  if(data.learned.length){const r=data.learned[Math.floor(Math.random()*data.learned.length)];return `Hmm, daar moet ik even over nadenken... Wat ik wel weet is: ${r.antwoord} En over jouw vraag: ik denk dat het iets te maken heeft met ${vraag}. Ik ga het meteen op internet opzoeken en dan weet ik het de volgende keer zeker!`}
-  return "Oeh, interessante vraag! Ik ga er meteen over nadenken en het opzoeken. Wat ik wel al weet is dat leren super leuk is!";
+  return "Interessante vraag! Wat denk jij zelf? Ik ben benieuwd naar jouw idee, dan leer ik ook van jou!";
 }
 function updateVoiceCount(){$("voiceCount").textContent=(data.learned.length+aantalZelfGeleerd+aantalInternetGeleerd)+" geleerd • "+aantalInternetGeleerd+" van internet"}
 const metaAnswers=[{patterns:[/\b(hoe|wat)\b.*\b(leer|leren|train)/i],answer:"Ik leer terwijl we praten. Als ik iets niet weet, zoek ik het echt op Wikipedia en leer ik het meteen.\n\nHandmatig kan ook:\n• /leer vraag = antwoord\n• 📌 onder een antwoord van mij\n\nZien wat ik weet: /lijst. Vergeten: /verwijder vraag."},{patterns:[/wat kun je( allemaal)?/i,/wat kan je( allemaal)?/i,/^help$/i],answer:"Ik ben Nexi — spraak chatbot die constant bijleert.\n\nZo werk ik:\n• Ik praat terug met een echte stem\n• Ik geef ALTIJD een antwoord\n• Ik zoek onbekende dingen ECHT op Wikipedia\n• Ik leer ook via /leer of de 📌-knop\n• Alles staat lokaal opgeslagen\n\nCommando's:\n/leer vraag = antwoord — iets nieuws leren\n/verwijder vraag — iets vergeten\n/lijst — geleerde kennis tonen\n/help — deze uitleg"}];
@@ -342,7 +390,7 @@ async function getAnswer(text){
   analysis.push({text:"Geen match — ik zoek het ECHT op Wikipedia...",ok:true});
   const internetAntw=await leerVanInternet(text);
   if(internetAntw){analysis.push({text:"Gevonden op Wikipedia + meteen geleerd!",ok:true});return{answer:"Ik heb het even op internet opgezocht! "+internetAntw,analysis,matched:true}}
-  analysis.push({text:"Geen internet gevonden — ik verzin toch een antwoord, maar sla het NIET op als feit",ok:true});
+  analysis.push({text:"Geen internet gevonden — ik geef een gezellig antwoord",ok:true});
   const verzonnen=verzinAntwoordWeb(text);
   return{answer:verzonnen,analysis,matched:true}
 }
