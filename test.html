@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexi — AI Chatbot</title>
+<style>
+  :root{
+    --bg:#0b0618; --card:#170f2e; --card2:#1e1540; --line:rgba(168,85,247,.35);
+    --text:#f5f3ff; --muted:#c4b5fd; --purple:#a855f7; --purple2:#7c3aed; --pink:#ec4899; --cyan:#22d3ee;
+    --bubble-ai:#241a4d; --bubble-me:linear-gradient(135deg,#a855f7,#7c3aed,#ec4899);
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg:#f5f3ff; --card:#ffffff; --card2:#ede9fe; --line:rgba(124,58,237,.25);
+      --text:#1e1b4b; --muted:#6d28d9; --bubble-ai:#ede9fe;
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    background:
+      radial-gradient(600px 300px at 15% 0%, rgba(168,85,247,.35), transparent 60%),
+      radial-gradient(600px 300px at 90% 20%, rgba(236,72,153,.25), transparent 60%),
+      radial-gradient(500px 300px at 50% 100%, rgba(34,211,238,.18), transparent 60%),
+      var(--bg);
+    color:var(--text); min-height:100vh; display:flex; justify-content:center; padding:18px;
+  }
+  .app{width:100%; max-width:880px; display:flex; flex-direction:column; gap:14px}
+  header{
+    background:linear-gradient(135deg,rgba(168,85,247,.22),rgba(124,58,237,.12));
+    border:1px solid var(--line); border-radius:24px; padding:18px 20px;
+    display:flex; align-items:center; gap:16px; backdrop-filter:blur(12px);
+    box-shadow:0 20px 60px rgba(124,58,237,.25);
+  }
+  .logo{
+    width:62px; height:62px; border-radius:20px; flex-shrink:0;
+    background:conic-gradient(from 210deg,#a855f7,#ec4899,#22d3ee,#a855f7);
+    display:grid; place-items:center; font-size:30px; position:relative;
+    box-shadow:0 0 0 3px rgba(255,255,255,.15), 0 0 35px #a855f7;
+  }
+  .logo::after{content:""; position:absolute; inset:6px; border-radius:14px; background:rgba(0,0,0,.18)}
+  .logo span{position:relative; z-index:1}
+  h1{margin:0; font-size:32px; letter-spacing:-.5px; line-height:1}
+  h1 i{font-style:normal; background:linear-gradient(90deg,#c084fc,#f472b6,#22d3ee); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .sub{color:var(--muted); font-size:13px; margin-top:5px}
+  .pill{margin-left:auto; display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end}
+  .pill span{font-size:12px; padding:7px 10px; border-radius:999px; border:1px solid var(--line); background:var(--card2)}
+  .dot{width:9px; height:9px; background:#22c55e; border-radius:50%; display:inline-block; box-shadow:0 0 10px #22c55e; margin-right:6px}
+  .chat{
+    background:var(--card); border:1px solid var(--line); border-radius:24px;
+    height:520px; overflow-y:auto; padding:20px; display:flex; flex-direction:column; gap:14px;
+    box-shadow:0 20px 60px rgba(0,0,0,.25);
+  }
+  .msg{max-width:82%; padding:13px 16px; border-radius:20px; line-height:1.5; font-size:15px; animation:pop .25s ease; white-space:pre-wrap; word-break:break-word}
+  @keyframes pop{from{opacity:0; transform:translateY(6px) scale(.98)}}
+  .ai{align-self:flex-start; background:var(--bubble-ai); border:1px solid var(--line); border-bottom-left-radius:6px}
+  .me{align-self:flex-end; background:var(--bubble-me); color:white; border-bottom-right-radius:6px}
+  .name{font-size:11px; letter-spacing:.8px; text-transform:uppercase; opacity:.7; margin-bottom:5px; font-weight:700}
+  .typing{display:flex; gap:5px; align-items:center; padding:6px 2px}
+  .typing b{width:7px; height:7px; background:#c084fc; border-radius:50%; display:block; animation:b 1s infinite}
+  .typing b:nth-child(2){animation-delay:.15s}.typing b:nth-child(3){animation-delay:.3s}
+  @keyframes b{0%,100%{transform:translateY(0); opacity:.4}50%{transform:translateY(-5px); opacity:1}}
+  .composer{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:10px; display:flex; gap:10px; align-items:center}
+  .composer input{flex:1; border:0; outline:0; background:transparent; color:var(--text); font-size:16px; padding:12px}
+  .composer input::placeholder{color:var(--muted)}
+  button{border:0; cursor:pointer; font-weight:700}
+  .send{background:linear-gradient(135deg,#a855f7,#ec4899); color:white; padding:13px 20px; border-radius:14px; font-size:15px; box-shadow:0 8px 25px rgba(168,85,247,.45)}
+  .send:hover{filter:brightness(1.1)}
+  .learn{background:var(--card2); border:1px solid var(--line); border-radius:20px; padding:16px; display:none}
+  .learn.show{display:block}
+  .learn h3{margin:0 0 4px}.learn p{margin:0 0 12px; color:var(--muted); font-size:13px}
+  .learn-row{display:flex; gap:10px; flex-wrap:wrap}
+  .learn-row input{flex:1; min-width:200px; padding:12px; border-radius:12px; border:1px solid var(--line); background:var(--bg); color:var(--text); outline:0}
+  .learn-row button{background:#22c55e; color:#04120a; padding:12px 16px; border-radius:12px}
+  .foot{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:12px; color:var(--muted)}
+  .foot a{color:#c084fc; text-decoration:none}
+  .foot button{background:transparent; color:var(--muted); text-decoration:underline; padding:0; font-size:12px}
+  @media(max-width:600px){.pill{display:none}.chat{height:62vh}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo"><span>✦</span></div>
+    <div>
+      <h1>NEXI <i>AI</i></h1>
+      <div class="sub">Antwoorden uit <b>schellekensjim/nexi/reacties.txt</b> + wat je hem zelf leert</div>
+    </div>
+    <div class="pill"><span><span class="dot"></span>Online</span><span id="count">… antwoorden</span></div>
+  </header>
+
+  <div class="chat" id="chat"></div>
+
+  <div class="learn" id="learnBox">
+    <h3>🧠 Nexi weet dit nog niet — leer het hem!</h3>
+    <p>Je vraag was: <b id="learnQ"></b> — wat moet Nexi voortaan antwoorden?</p>
+    <div class="learn-row">
+      <input id="learnA" placeholder="Typ hier het antwoord voor Nexi…">
+      <button onclick="leerNexi()">Opslaan in localStorage ✓</button>
+      <button onclick="sluitLeren()" style="background:transparent;border:1px solid var(--line);color:var(--text)">Overslaan</button>
+    </div>
+  </div>
+
+  <div class="composer">
+    <input id="input" placeholder="Vraag iets aan Nexi…  bijv. hoe oud is mama" autocomplete="off">
+    <button class="send" onclick="verstuur()">Verstuur ➤</button>
+  </div>
+
+  <div class="foot">
+    <span>Bron: <a href="https://github.com/schellekensjim/nexi/blob/main/reacties.txt" target="_blank">【entity-github¦canonical_name=GitHub】.com/schellekensjim/nexi/reacties.txt</a> • Geleerd staat in localStorage</span>
+    <span><button onclick="verversGithub()">↻ Opnieuw laden van 【entity-GitHub¦canonical_name=GitHub】</button> • <button onclick="vergeetAlles()">Vergeet wat ik leerde</button></span>
+  </div>
+</div>
+
+<script>
+const GITHUB_RAW = "https://raw.githubusercontent.com/schellekensjim/nexi/main/reacties.txt";
+const chat = document.getElementById('chat');
+const input = document.getElementById('input');
+const countEl = document.getElementById('count');
+
+// Standaard als 【entity-GitHub¦canonical_name=GitHub】 even niet bereikbaar is
+let kennis = {
+  "hoe oud is mama": "dat is niet bekend",
+  "hoe heet je": "Ik ben Nexi! Jouw paarse AI ✨",
+  "hoe gaat het": "Goed! En met jou?",
+  "wie heeft je gemaakt": "Jim heeft me gemaakt! 💜",
+  "wat kun je": "Ik haal mijn antwoorden uit reacties.txt op 【entity-GitHub¦canonical_name=GitHub】. En ik leer bij wat jij me leert!",
+  "hallo": "Hallo! Leuk dat je er bent! Wat wil je weten?",
+  "hey": "Heyy! Stel me een vraag 😄"
+};
+
+function schoon(s){
+  return s.toLowerCase().trim().replace(/[?!.,'"]/g,"").replace(/\s+/g," ");
+}
+function parseReacties(text){
+  const out = {};
+  text.split(/\r?\n/).forEach(regel=>{
+    regel = regel.trim();
+    if(!regel || regel.startsWith("#") || !regel.includes("=")) return;
+    const [v, ...rest] = regel.split("=");
+    if(v && rest.length) out[schoon(v)] = rest.join("=").trim();
+  });
+  return out;
+}
+function laadGeleerd(){
+  try{
+    const geleerd = JSON.parse(localStorage.getItem("nexi_geleerd") || "{}");
+    Object.assign(kennis, geleerd);
+  }catch(e){}
+}
+function updateCount(){
+  countEl.textContent = Object.keys(kennis).length + " antwoorden";
+}
+async function laadGithub(){
+  try{
+    const res = await fetch(GITHUB_RAW + "?t=" + Date.now());
+    if(!res.ok) throw new Error("GitHub niet bereikbaar");
+    const tekst = await res.text();
+    const vanGithub = parseReacties(tekst);
+    if(Object.keys(vanGithub).length){
+      // GitHub is de basis, geleerd blijft erbovenop
+      kennis = {...vanGithub};
+      laadGeleerd();
+      updateCount();
+    }
+  }catch(e){ console.log("GitHub laden mislukt, gebruik standaard + geleerd", e); }
+}
+function bericht(tekst, wie){
+  const div = document.createElement('div');
+  div.className = 'msg ' + wie;
+  div.innerHTML = `<div class="name">${wie === 'ai' ? '✦ Nexi AI' : 'Jij'}</div>${tekst}`;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+  return div;
+}
+let wachtOpAntwoordVoor = "";
+
+function verstuur(){
+  const vraag = input.value.trim();
+  if(!vraag) return;
+  bericht(vraag.replace(/</g,"&lt;"), 'me');
+  input.value = "";
+  sluitLeren();
+
+  const typ = document.createElement('div');
+  typ.className = 'msg ai';
+  typ.innerHTML = '<div class="name">✦ Nexi AI</div><div class="typing"><b></b><b></b><b></b></div>';
+  chat.appendChild(typ);
+  chat.scrollTop = chat.scrollHeight;
+
+  setTimeout(()=>{
+    typ.remove();
+    const key = schoon(vraag);
+    let antwoord = kennis[key];
+
+    // Slim zoeken: bevat / wordt bevat
+    if(!antwoord){
+      for(const k in kennis){
+        if(key.includes(k) || k.includes(key)){ antwoord = kennis[k]; break; }
+      }
+    }
+    if(antwoord){
+      bericht(antwoord, 'ai');
+    } else {
+      bericht("Dat weet ik nog niet! 🤔<br>Leer het me hieronder, dan onthoud ik het voor altijd (in localStorage).", 'ai');
+      wachtOpAntwoordVoor = key;
+      document.getElementById('learnQ').textContent = vraag;
+      document.getElementById('learnBox').classList.add('show');
+      document.getElementById('learnA').focus();
+    }
+  }, 550);
+}
+function leerNexi(){
+  const antw = document.getElementById('learnA').value.trim();
+  if(!wachtOpAntwoordVoor || !antw) return;
+  const geleerd = JSON.parse(localStorage.getItem("nexi_geleerd") || "{}");
+  geleerd[wachtOpAntwoordVoor] = antw;
+  localStorage.setItem("nexi_geleerd", JSON.stringify(geleerd));
+  kennis[wachtOpAntwoordVoor] = antw;
+  updateCount();
+  sluitLeren();
+  bericht("Geleerd! ✅ Voortaan antwoord ik op “" + wachtOpAntwoordVoor + "”: " + antw, 'ai');
+}
+function sluitLeren(){
+  document.getElementById('learnBox').classList.remove('show');
+  document.getElementById('learnA').value = "";
+  wachtOpAntwoordVoor = "";
+}
+async function verversGithub(){
+  bericht("Even opnieuw laden van GitHub… 🔄", 'ai');
+  await laadGithub();
+  bericht("Klaar! Ik heb nu " + Object.keys(kennis).length + " antwoorden.", 'ai');
+}
+function vergeetAlles(){
+  if(confirm("Alles wat je Nexi leerde vergeten?")){
+    localStorage.removeItem("nexi_geleerd");
+    location.reload();
+  }
+}
+input.addEventListener('keydown', e=>{
+  if(e.key === 'Enter') verstuur();
+});
+document.getElementById('learnA').addEventListener('keydown', e=>{
+  if(e.key === 'Enter') leerNexi();
+});
+
+// Start
+laadGeleerd();
+updateCount();
+laadGithub();
+bericht("Hoi! Ik ben <b>Nexi</b> 💜<br>Ik haal mijn antwoorden live uit <b>schellekensjim/nexi/reacties.txt</b> op 【entity-GitHub¦canonical_name=GitHub】.<br>Probeer maar: <i>hoe oud is mama</i>", 'ai');
+</script>
+</body>
+</html>
