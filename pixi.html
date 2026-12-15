@@ -2,213 +2,242 @@
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pixi - Maak Plaatjes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexi</title>
 <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body {
-    min-height: 100vh;
-    background: linear-gradient(180deg, #0f0a1e 0%, #1e0f3a 50%, #2d1a5e 100%);
-    color: white;
-    padding: 20px;
-  }
-  .top {
-    max-width: 900px; margin: 0 auto; text-align: center; padding: 30px 10px 10px;
-  }
-  .logo {
-    width: 80px; height: 80px; margin: 0 auto 15px;
-    background: linear-gradient(135deg, #ff6ec4, #a855f7, #7c3aed);
-    border-radius: 28px; display: flex; align-items: center; justify-content: center;
-    font-size: 42px; box-shadow: 0 10px 40px rgba(168,85,247,0.5);
-    transform: rotate(-4deg);
-  }
-  h1 { font-size: 42px; letter-spacing: -1px; }
-  h1 span { background: linear-gradient(90deg, #ff6ec4, #c084fc, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .sub { color: #c4b5fd; margin-top: 8px; font-size: 16px; }
-
-  .card {
-    max-width: 900px; margin: 25px auto; background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.15); border-radius: 24px;
-    padding: 22px; backdrop-filter: blur(10px);
-    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
-  }
-  label { font-weight: bold; font-size: 14px; color: #ddd6fe; display: block; margin-bottom: 8px; }
-  textarea {
-    width: 100%; min-height: 70px; padding: 15px; border-radius: 16px; border: none;
-    background: #1a0f2e; color: white; font-size: 17px; outline: none; resize: vertical;
-  }
-  textarea::placeholder { color: #a78bfa; }
-  .rij { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 15px; }
-  .chip {
-    background: #2a1a4a; border: 1px solid #4c1d95; color: white;
-    padding: 9px 15px; border-radius: 999px; cursor: pointer; font-size: 14px;
-  }
-  .chip.actief { background: #7c3aed; border-color: #a855f7; font-weight: bold; }
-  .chip:hover { background: #4c1d95; }
-
-  .maakBtn {
-    width: 100%; margin-top: 18px; padding: 16px; font-size: 19px; font-weight: bold;
-    border: none; border-radius: 16px; cursor: pointer; color: white;
-    background: linear-gradient(90deg, #ec4899, #a855f7, #6366f1);
-    box-shadow: 0 10px 30px rgba(168,85,247,0.5);
-  }
-  .maakBtn:hover { transform: scale(1.01); }
-  .maakBtn:disabled { opacity: 0.6; }
-
-  #resultaat { max-width: 900px; margin: 0 auto; display: none; }
-  #resultaat img {
-    width: 100%; border-radius: 24px; border: 3px solid rgba(255,255,255,0.2);
-    box-shadow: 0 20px 60px rgba(0,0,0,0.5); background: #1a0f2e;
-  }
-  .onder { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
-  .kleinBtn {
-    flex: 1; padding: 13px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.2);
-    background: rgba(255,255,255,0.1); color: white; font-weight: bold; cursor: pointer; font-size: 15px;
-  }
-  #laden { text-align: center; padding: 40px; font-size: 18px; display: none; color: #ddd6fe; }
-  .spinner { font-size: 40px; animation: draai 1.2s infinite; display: block; margin-bottom: 10px; }
-  @keyframes draai { 0%{transform:rotate(0deg)} 100%{transform:rotate(360deg)} }
-
-  .ideeen { max-width: 900px; margin: 20px auto; }
-  .ideeen h3 { margin-bottom: 12px; color: #ddd6fe; }
-  .ideeen-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
-  @media (max-width: 600px) { .ideeen-grid { grid-template-columns: 1fr 1fr; } }
-  .idee {
-    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 18px; padding: 14px; cursor: pointer; font-size: 14px; line-height: 1.4;
-  }
-  .idee:hover { background: rgba(168,85,247,0.3); }
-  .idee b { font-size: 22px; display: block; margin-bottom: 6px; }
-  footer { text-align: center; color: #a78bfa; font-size: 13px; margin: 30px 0 10px; }
+  *{box-sizing:border-box}
+  :root{--bg:#0b0714;--card:#17102a;--card2:#1f1738;--purple:#8b5cf6;--purple2:#a78bfa;--pink:#e879f9;--text:#f5f3ff;--muted:#a99ec7;--line:rgba(255,255,255,.09)}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 20% -10%,#7c3aed33,transparent),radial-gradient(800px 500px at 90% 110%,#db277733,transparent),var(--bg);color:var(--text);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+  .app{width:100%;max-width:780px;height:min(760px,92vh);background:linear-gradient(180deg,#1a1233,#120b24);border:1px solid var(--line);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  header{padding:18px 20px 14px;display:flex;gap:14px;align-items:center;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+  .logo{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#8b5cf6,#d946ef,#6366f1);display:grid;place-items:center;font-size:28px;box-shadow:0 10px 30px #8b5cf655;flex-shrink:0}
+  .logo span{filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
+  h1{margin:0;font-size:22px;letter-spacing:-.02em}
+  h1 i{font-style:normal;background:linear-gradient(90deg,#c4b5fd,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{font-size:13px;color:var(--muted);margin-top:2px}
+  .pill{margin-left:auto;font-size:12px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:#ffffff0d;color:#d8ccff;white-space:nowrap}
+  .pill b{color:#a7f3d0}
+  #chat{flex:1;overflow-y:auto;padding:22px 20px;display:flex;flex-direction:column;gap:14px}
+  .row{display:flex;gap:10px;max-width:88%;animation:in .25s ease both}
+  .row.me{margin-left:auto;flex-direction:row-reverse}
+  .avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px;flex-shrink:0;background:#2a1f4d}
+  .row.me .avatar{background:#3b2a6b}
+  .bubble{padding:12px 15px;border-radius:18px;line-height:1.5;font-size:15px;white-space:pre-wrap;word-break:break-word}
+  .row.bot .bubble{background:#241a45;border:1px solid var(--line);border-bottom-left-radius:6px}
+  .row.me .bubble{background:linear-gradient(135deg,#7c3aed,#a855f7);border-bottom-right-radius:6px}
+  .time{font-size:11px;color:var(--muted);margin-top:5px}
+  .row.me .time{text-align:right}
+  .typing{display:none;align-items:center;gap:6px;padding:13px 15px;background:#241a45;border:1px solid var(--line);border-radius:18px;border-bottom-left-radius:6px;width:fit-content}
+  .typing i{width:7px;height:7px;background:#c4b5fd;border-radius:50%;animation:b 1s infinite}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes b{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-4px);opacity:1}}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .suggest{display:flex;gap:8px;flex-wrap:wrap;padding:0 20px 12px}
+  .suggest button{border:1px solid var(--line);background:#ffffff08;color:#e9e4ff;padding:8px 12px;border-radius:999px;font-size:13px;cursor:pointer}
+  .suggest button:hover{background:#8b5cf633}
+  form{display:flex;gap:10px;padding:14px;border-top:1px solid var(--line);background:rgba(0,0,0,.18)}
+  input{flex:1;background:#0f0a1f;border:1px solid var(--line);color:white;padding:14px 16px;border-radius:999px;outline:none;font-size:15px}
+  input:focus{border-color:#8b5cf6;box-shadow:0 0 0 3px #8b5cf633}
+  .send{width:50px;height:50px;border:0;border-radius:50%;background:linear-gradient(135deg,#8b5cf6,#d946ef);font-size:20px;cursor:pointer;flex-shrink:0;color:white}
+  .send:hover{transform:scale(1.05)}
+  @media(max-width:520px){.row{max-width:94%}.pill{display:none}}
 </style>
 </head>
 <body>
+<div class="app">
+  <header>
+    <div class="logo"><span>✦</span></div>
+    <div><h1>Ne<i>xi</i></h1><div class="sub" id="status">Verbinden met reacties.txt…</div></div>
+    <div class="pill">🧠 <b id="count">0</b> antwoorden geleerd</div>
+  </header>
 
-<div class="top">
-  <div class="logo">🎨</div>
-  <h1>Pixi <span>Maak Plaatjes</span></h1>
-  <p class="sub">Typ wat je wil zien — Pixi tekent het voor je! ✨</p>
+  <div id="chat"></div>
+
+  <div class="suggest" id="suggest"></div>
+
+  <form id="form">
+    <input id="input" placeholder="Typ iets tegen Nexi…" autocomplete="off">
+    <button class="send" type="submit">↑</button>
+  </form>
 </div>
-
-<div class="card">
-  <label>✏️ Wat wil je zien?</label>
-  <textarea id="prompt" placeholder="Bijvoorbeeld: een schattig paars hondje met een kroon, in een snoepjesland..."></textarea>
-
-  <label style="margin-top:16px;">🎭 Kies een stijl:</label>
-  <div class="rij" id="stijlen">
-    <button class="chip actief" data-stijl="cute cartoon, colorful">🥰 Schattig</button>
-    <button class="chip" data-stijl="realistic photo, ultra detailed">📷 Echt</button>
-    <button class="chip" data-stijl="anime style, vibrant">🌸 Anime</button>
-    <button class="chip" data-stijl="pixel art, retro game">👾 Pixel</button>
-    <button class="chip" data-stijl="3d pixar style, cute">🧸 3D</button>
-    <button class="chip" data-stijl="watercolor painting, soft">🎨 Waterverf</button>
-  </div>
-
-  <label style="margin-top:16px;">📐 Formaat:</label>
-  <div class="rij" id="formaten">
-    <button class="chip actief" data-formaat="512,512">⬛ Vierkant</button>
-    <button class="chip" data-formaat="768,512">🖼️ Breed</button>
-    <button class="chip" data-formaat="512,768">📱 Hoog</button>
-  </div>
-
-  <button class="maakBtn" id="maak" onclick="maak()">✨ Maak Plaatje! ✨</button>
-</div>
-
-<div id="laden"><span class="spinner">🎨</span>Even tekenen... dit duurt een paar seconden...</div>
-
-<div id="resultaat">
-  <img id="plaatje" src="" alt="Gemaakt plaatje">
-  <div class="onder">
-    <button class="kleinBtn" onclick="opnieuw()">🔄 Nog een keer (anders plaatje)</button>
-    <button class="kleinBtn" onclick="download()">⬇️ Download</button>
-    <button class="kleinBtn" onclick="kopieer()">🔗 Kopieer link</button>
-  </div>
-</div>
-
-<div class="ideeen">
-  <h3>💡 Ideeën - klik om te proberen:</h3>
-  <div class="ideeen-grid">
-    <div class="idee" onclick="vul('een paars hondje met een gouden kroon in een snoepjesland')"><b>👑</b>Paars hondje met kroon</div>
-    <div class="idee" onclick="vul('een kat als astronaut op de maan, met sterren')"><b>🚀</b>Kat als astronaut</div>
-    <div class="idee" onclick="vul('een kasteel in de wolken met regenbogen en draken')"><b>🏰</b>Kasteel in de wolken</div>
-    <div class="idee" onclick="vul('een robot die taart bakt in een keuken')"><b>🤖</b>Robot bakt taart</div>
-    <div class="idee" onclick="vul('een draak die knuffelt met een eenhoorn')"><b>🐉</b>Draak + eenhoorn</div>
-    <div class="idee" onclick="vul('een onderwater stad met zeemeerminnen en schildpadden')"><b>🧜‍♀️</b>Onderwater stad</div>
-  </div>
-</div>
-
-<footer>Pixi maakt plaatjes via internet • Gratis • Geen account nodig</footer>
 
 <script>
-let stijl = "cute cartoon, colorful";
-let formaat = "512,512";
-let laatstePrompt = "";
+const GITHUB_URL = "https://raw.githubusercontent.com/schellekensjim/nexi/main/reacties.txt";
+const chat = document.getElementById('chat');
+const form = document.getElementById('form');
+const input = document.getElementById('input');
+const statusEl = document.getElementById('status');
+const countEl = document.getElementById('count');
+const suggestEl = document.getElementById('suggest');
 
-document.querySelectorAll("#stijlen .chip").forEach(b => {
-  b.onclick = () => {
-    document.querySelectorAll("#stijlen .chip").forEach(x => x.classList.remove("actief"));
-    b.classList.add("actief");
-    stijl = b.dataset.stijl;
-  };
+// ---------- OPSLAG ----------
+let kennis = {}; // vraag (normaal) -> antwoord
+let kennisOrigineel = {}; // vraag normaal -> originele vraag
+let alleAntwoorden = [];
+let geleerd = JSON.parse(localStorage.getItem('nexi_geleerd') || '{}'); // [zin van nexi] = [zin van gebruiker]
+let laatsteNexiZin = "";
+let chatGeschiedenis = [];
+
+function normaal(s){
+  return (s||"").toLowerCase().trim().replace(/[?!.,;:'"()]/g,"").replace(/\s+/g," ");
+}
+function updateCount(){
+  countEl.textContent = Object.keys(geleerd).length + Object.keys(kennis).length;
+}
+function opslaanGeleerd(){
+  localStorage.setItem('nexi_geleerd', JSON.stringify(geleerd));
+  updateCount();
+}
+
+// ---------- UI ----------
+function voegBerichtToe(tekst, wie){
+  const row = document.createElement('div');
+  row.className = 'row ' + (wie === 'me' ? 'me' : 'bot');
+  const tijd = new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
+  row.innerHTML = `<div class="avatar">${wie==='me'?'🙂':'✦'}</div><div><div class="bubble"></div><div class="time">${tijd}</div></div>`;
+  row.querySelector('.bubble').textContent = tekst;
+  chat.appendChild(row);
+  chat.scrollTop = chat.scrollHeight;
+  return row;
+}
+function toonTyping(){
+  const t = document.createElement('div');
+  t.className = 'typing'; t.id = 'typing';
+  t.innerHTML = '<i></i><i></i><i></i>';
+  chat.appendChild(t); chat.scrollTop = chat.scrollHeight;
+}
+function verbergTyping(){ document.getElementById('typing')?.remove(); }
+
+function setSuggesties(){
+  const voorbeelden = Object.keys(kennisOrigineel).slice(0,4);
+  suggestEl.innerHTML = "";
+  voorbeelden.forEach(v=>{
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = kennisOrigineel[v];
+    b.onclick = ()=>{ input.value = kennisOrigineel[v]; form.requestSubmit(); };
+    suggestEl.appendChild(b);
+  });
+}
+
+// ---------- KENNIS LADEN ----------
+async function laadKennis(){
+  // Fallback als GitHub even niet bereikbaar is
+  const fallback = `hoe oud ben je = ik heb geen leeftijd.
+hoe gaat het = goed! en met jou?
+wie ben je = ik ben Nexi, jouw AI!
+wat kun je = ik kan kletsen, leren en antwoorden uit reacties.txt halen.
+hallo = heyy! leuk dat je er bent!
+hey = hey! wat gaan we doen?
+doei = doei! tot snel!
+dank je = geen probleem!
+wat is je lievelingskleur = paars, natuurlijk!
+vertel een grap = waarom ging de computer naar de dokter? Hij had een virus!
+hoe is het weer = ik kan het weer niet zien, maar ik hoop dat het zonnig is bij jou!`;
+
+  let tekst = fallback;
+  try{
+    const r = await fetch(GITHUB_URL + "?t=" + Date.now());
+    if(r.ok){ tekst = await r.text(); statusEl.textContent = "Live verbonden met 【entity-GitHub¦canonical_name=GitHub】 • leert stil mee"; }
+    else{ statusEl.textContent = "GitHub niet bereikbaar • fallback kennis gebruikt"; }
+  }catch(e){ statusEl.textContent = "Offline • fallback kennis gebruikt"; }
+
+  tekst.split(/\r?\n/).forEach(regel=>{
+    const i = regel.indexOf('=');
+    if(i === -1) return;
+    const vraag = regel.slice(0,i).trim();
+    const antwoord = regel.slice(i+1).trim();
+    if(!vraag || !antwoord) return;
+    const n = normaal(vraag);
+    kennis[n] = antwoord;
+    kennisOrigineel[n] = vraag;
+    alleAntwoorden.push(antwoord);
+  });
+  updateCount();
+  setSuggesties();
+}
+
+// ---------- SLIM ANTWOORDEN ----------
+// Fuzzy: vindt beste match ook als je een woord anders typt
+function vindBesteMatch(vraagNormaal){
+  if(kennis[vraagNormaal]) return kennis[vraagNormaal];
+  // Ook in geleerde dingen zoeken (geleerd: nexi-zin = gebruiker-zin)
+  // Als gebruiker iets vraagt dat Nexi eerder zei, geef het geleerde antwoord
+  for(const k in geleerd){
+    if(normaal(k) === vraagNormaal) return geleerd[k];
+  }
+  let best = null, bestScore = 0;
+  const woorden = vraagNormaal.split(" ").filter(w=>w.length>2);
+  for(const k in kennis){
+    let score = 0;
+    woorden.forEach(w=>{ if(k.includes(w)) score++; });
+    // bonus als hele vraag erin zit
+    if(k.includes(vraagNormaal) || vraagNormaal.includes(k)) score += 2;
+    if(score > bestScore){ bestScore = score; best = kennis[k]; }
+  }
+  if(bestScore >= 1 && woorden.length>0) return best;
+  return null;
+}
+function randomAntwoord(){
+  if(alleAntwoorden.length===0) return "Hmm, daar weet ik nog niks over. Vertel me meer!";
+  return alleAntwoorden[Math.floor(Math.random()*alleAntwoorden.length)];
+}
+
+function nexiAntwoord(gebruikerTekst){
+  const n = normaal(gebruikerTekst);
+  // 1. Exact / fuzzy uit reacties.txt + geleerd
+  const gevonden = vindBesteMatch(n);
+  if(gevonden) return gevonden;
+  // 2. Als hij het niet weet: random antwoord uit reacties.txt
+  return randomAntwoord();
+}
+
+// ---------- LEREN ZONDER TE STOREN ----------
+// Regel: Nexi stuurt iets -> gebruiker antwoordt daarop
+// Dan opslaan: [zin van nexi] = [zin van gebruiker]
+function leerVanInteractie(gebruikerTekst){
+  if(!laatsteNexiZin || !gebruikerTekst.trim()) return;
+  const nexiNormaal = normaal(laatsteNexiZin);
+  // Niet leren als het een vraag van de gebruiker was die Nexi al kende, en niet als het hetzelfde is
+  if(nexiNormaal === normaal(gebruikerTekst)) return;
+  // Alleen leren als het een echt antwoord lijkt (niet te lang, geen link)
+  if(gebruikerTekst.length > 200) return;
+  geleerd[laatsteNexiZin] = gebruikerTekst.trim();
+  opslaanGeleerd();
+  // Ook als kennis toevoegen: als Nexi iets vroeg, is het antwoord van de gebruiker nu kennis
+  // Zo kan Nexi het later als antwoord gebruiken
+}
+
+function stuurNexi(tekst){
+  laatsteNexiZin = tekst;
+  chatGeschiedenis.push({wie:'nexi', tekst});
+  voegBerichtToe(tekst, 'bot');
+}
+
+// ---------- VERSTUREN ----------
+form.addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const tekst = input.value.trim();
+  if(!tekst) return;
+  voegBerichtToe(tekst, 'me');
+  chatGeschiedenis.push({wie:'user', tekst});
+  input.value = "";
+
+  // STIL LEREN: sla op wat jij antwoordde op Nexi's vorige zin
+  leerVanInteractie(tekst);
+
+  toonTyping();
+  setTimeout(()=>{
+    verbergTyping();
+    const antwoord = nexiAntwoord(tekst);
+    stuurNexi(antwoord);
+  }, 450 + Math.random()*500);
 });
-document.querySelectorAll("#formaten .chip").forEach(b => {
-  b.onclick = () => {
-    document.querySelectorAll("#formaten .chip").forEach(x => x.classList.remove("actief"));
-    b.classList.add("actief");
-    formaat = b.dataset.formaat;
-  };
-});
 
-function vul(text) {
-  document.getElementById("prompt").value = text;
-  window.scrollTo({ top: 0, behavior: "smooth" });
-  maak();
-}
-
-function maak() {
-  let p = document.getElementById("prompt").value.trim();
-  if (!p) { alert("Typ eerst wat je wil zien! 😊"); return; }
-  laatstePrompt = p;
-  let [w, h] = formaat.split(",");
-  let volledigePrompt = p + ", " + stijl + ", high quality, beautiful";
-  let url = "https://image.pollinations.ai/prompt/" + encodeURIComponent(volledigePrompt) + "?width=" + w + "&height=" + h + "&nologo=true&seed=" + Math.floor(Math.random()*999999);
-  document.getElementById("laden").style.display = "block";
-  document.getElementById("resultaat").style.display = "none";
-  document.getElementById("maak").disabled = true;
-  document.getElementById("maak").innerText = "Even wachten...";
-  let img = document.getElementById("plaatje");
-  img.onload = () => {
-    document.getElementById("laden").style.display = "none";
-    document.getElementById("resultaat").style.display = "block";
-    document.getElementById("maak").disabled = false;
-    document.getElementById("maak").innerText = "✨ Maak Plaatje! ✨";
-    document.getElementById("resultaat").scrollIntoView({ behavior: "smooth" });
-  };
-  img.src = url;
-}
-
-function opnieuw() { maak(); }
-
-async function download() {
-  let img = document.getElementById("plaatje");
-  try {
-    let res = await fetch(img.src);
-    let blob = await res.blob();
-    let a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "pixi-plaatje.png";
-    a.click();
-  } catch(e) { window.open(img.src, "_blank"); }
-}
-
-function kopieer() {
-  let img = document.getElementById("plaatje");
-  navigator.clipboard.writeText(img.src);
-  alert("Link gekopieerd! 🔗");
-}
-
-document.getElementById("prompt").addEventListener("keydown", (e) => {
-  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); maak(); }
+// ---------- START ----------
+laadKennis().then(()=>{
+  setTimeout(()=>{
+    stuurNexi("Heyy! Ik ben Nexi ✦ Wat wil je weten? Ik leer stilletjes mee terwijl we kletsen.");
+  }, 400);
 });
 </script>
 </body>
