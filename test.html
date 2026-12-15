@@ -25,9 +25,8 @@
   aside{width:300px;flex-shrink:0;background:var(--sidebar);border-right:1px solid var(--line);display:flex;flex-direction:column;transition:margin .25s ease, opacity .2s}
   aside.hidden{margin-left:-300px;opacity:0;pointer-events:none}
   .side-top{padding:16px;display:flex;gap:12px;align-items:center}
-  .logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#8b5cf6,#d946ef,#6366f1);display:grid;place-items:center;font-size:24px;flex-shrink:0;color:white}
+  .logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#8b5cf6,#d946ef,#6366f1);display:grid;place-items:center;font-size:22px;flex-shrink:0;color:white}
   .side-top b{font-size:19px}
-  .side-top span{font-size:12px;color:var(--muted);display:block}
   .close-side{margin-left:auto;background:transparent;border:1px solid var(--line);color:var(--text);width:32px;height:32px;border-radius:9px;cursor:pointer}
   .new-chat{margin:0 16px 12px;background:linear-gradient(135deg,#7c3aed,#d946ef);border:0;color:white;padding:12px;border-radius:12px;font-weight:700;cursor:pointer;font-size:14px}
   .search{margin:0 16px 10px;background:var(--input);border:1px solid var(--line);border-radius:999px;padding:10px 14px;display:flex;gap:8px;align-items:center}
@@ -42,15 +41,11 @@
   .chat-item .meta i{display:block;font-size:12px;color:var(--muted);font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .chat-item .del{opacity:0;background:transparent;border:0;color:var(--muted);cursor:pointer;font-size:18px}
   .chat-item:hover .del{opacity:1}
-  .side-bottom{padding:12px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
 
   main{flex:1;display:flex;flex-direction:column;min-width:0;height:100dvh}
   header{padding:14px 18px;display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);flex-shrink:0}
   .icon-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;font-size:18px;flex-shrink:0}
   .head-title b{font-size:17px}
-  .head-title span{font-size:12px;color:var(--muted);display:block}
-  .status{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);background:var(--card);border:1px solid var(--line);padding:7px 11px;border-radius:999px}
-  .status i{width:8px;height:8px;background:#22c55e;border-radius:50%;display:block}
   #chat{flex:1;overflow-y:auto;padding:24px 28px;display:flex;flex-direction:column;gap:14px}
   .row{display:flex;gap:10px;max-width:72%;animation:in .25s ease both}
   .row.me{margin-left:auto;flex-direction:row-reverse}
@@ -58,13 +53,11 @@
   .bubble{padding:12px 15px;border-radius:18px;line-height:1.55;font-size:15px;word-break:break-word;overflow-wrap:anywhere}
   .row.bot .bubble{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
   .row.me .bubble{background:var(--me-bg);color:var(--me-text);border-bottom-right-radius:6px}
-  /* HTML in antwoorden */
   .bubble img{max-width:100%;border-radius:12px;display:block;margin:8px 0}
   .bubble a{color:#c4b5fd;font-weight:600;word-break:break-all}
   .row.me .bubble a{color:white;text-decoration:underline}
   .bubble iframe{width:100%;max-width:520px;height:300px;border:0;border-radius:12px;margin:8px 0;background:#000}
   .bubble video{max-width:100%;border-radius:12px;margin:8px 0}
-  .bubble button{cursor:pointer}
   .time{font-size:11px;color:var(--muted);margin-top:5px}
   .row.me .time{text-align:right}
   .typing{display:none;align-items:center;gap:6px;padding:13px 15px;background:var(--card);border:1px solid var(--line);border-radius:18px;border-bottom-left-radius:6px;width:fit-content}
@@ -78,14 +71,12 @@
   input#input{flex:1;background:var(--input);border:1px solid var(--line);color:var(--text);padding:14px 16px;border-radius:999px;outline:none;font-size:15px}
   input#input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #8b5cf633}
   .send{width:50px;height:50px;border:0;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#d946ef);font-size:20px;cursor:pointer;flex-shrink:0;color:white}
-  .empty{margin:auto;text-align:center;color:var(--muted);max-width:440px}
-  .empty .big{font-size:52px;margin-bottom:10px}
-  .empty h2{color:var(--text);margin:0 0 8px;font-size:24px}
-  .empty p{margin:0;line-height:1.6;font-size:14px}
+  .empty{margin:auto;text-align:center;color:var(--muted)}
+  .empty .big{font-size:56px;margin-bottom:6px}
+  .empty h2{color:var(--text);margin:0;font-size:24px;font-weight:700}
   @media(max-width:820px){
     aside{position:absolute;left:0;top:0;bottom:0;z-index:20;box-shadow:20px 0 60px rgba(0,0,0,.35)}
     .row{max-width:92%}
-    .status{display:none}
     #chat{padding:16px}
   }
 </style>
@@ -95,20 +86,18 @@
   <aside id="sidebar">
     <div class="side-top">
       <div class="logo">✦</div>
-      <div><b>Nexi</b><span id="kennisCount">Laden…</span></div>
+      <div><b>Nexi</b></div>
       <button class="close-side" id="closeSide">‹</button>
     </div>
     <button class="new-chat" id="newChatBtn">＋ Nieuwe chat</button>
     <div class="search">🔍 <input id="searchChat" placeholder="Zoek in chats…"></div>
     <div class="chat-list" id="chatList"></div>
-    <div class="side-bottom"><span>Chats op dit apparaat</span><b id="chatTotal">0</b></div>
   </aside>
 
   <main>
     <header>
       <button class="icon-btn" id="openSide">☰</button>
-      <div class="head-title"><b id="currentTitle">Nieuwe chat</b><span>Nexi • paars • snel</span></div>
-      <div class="status"><i></i> Online</div>
+      <div class="head-title"><b id="currentTitle">Nieuwe chat</b></div>
     </header>
     <div id="chat"></div>
     <div class="suggest" id="suggest"></div>
@@ -130,8 +119,19 @@ const currentTitleEl = document.getElementById('currentTitle');
 
 function normaal(s){ return (s||"").toLowerCase().trim().replace(/[?!.,;:'"()]/g,"").replace(/\s+/g," "); }
 
-// ---------- DIT MAG HIJ NOOIT ZEGGEN ----------
-// Filtert elk antwoord dat over dat onderwerp gaat, ook uit localStorage
+// ---------- NETJES OPSLAAN: Hoofdletter + punt ----------
+// "hoe gaat het" -> "Hoe gaat het."
+// "echt?" blijft "Echt?" / "super!" blijft "Super!"
+function netjes(s){
+  let t = (s||"").trim();
+  if(!t) return t;
+  // HTML niet aanpassen
+  if(/<[a-z][^>]*>/i.test(t)) return t;
+  t = t.charAt(0).toUpperCase() + t.slice(1);
+  if(!/[.?!…]$/.test(t)) t += ".";
+  return t;
+}
+
 function isVerboden(t){
   const l = (t||"").toLowerCase();
   if(l.includes("ik leer")) return true;
@@ -145,40 +145,55 @@ function schoonLijst(arr){ return (arr||[]).filter(x=>x && !isVerboden(x)); }
 
 // ---------- KENNIS ALLEEN IN LOCALSTORAGE ----------
 const DEFAULT_KENNIS = {
-  "hoe oud ben je": "ik heb geen leeftijd.",
-  "hoe gaat het": "goed! en met jou?",
-  "wie ben je": "ik ben Nexi!",
-  "wat kun je": "ik kan kletsen en antwoorden geven.",
-  "hallo": "heyy! leuk dat je er bent!",
-  "hey": "hey! wat gaan we doen?",
-  "doei": "doei! tot snel!",
-  "dank je": "geen probleem!",
-  "wat is je lievelingskleur": "paars, natuurlijk!",
-  "vertel een grap": "waarom ging de computer naar de dokter? Hij had een virus!",
-  "hoe is het weer": "ik hoop dat het zonnig is bij jou!",
-  "wat doe je": "gewoon lekker kletsen met jou.",
-  "vind je me aardig": "ja, zeker!",
-  "wat is je lievelingseten": "pizza, altijd pizza.",
-  "toon een kat": '<img src="https://cataas.com/cat" alt="kat">',
-  "toon een hond": '<img src="https://dog.ceo/dog-api/" alt="hond"> Kijk: <a href="https://dog.ceo" target="_blank">dog.ceo</a>',
-  "toon een foto": '<img src="https://picsum.photos/500/300" alt="foto">',
-  "laat een link zien": 'kijk hier: <a href="https://example.com" target="_blank">example.com</a>'
+  "Hoe oud ben je.": "Ik heb geen leeftijd.",
+  "Hoe gaat het.": "Goed! En met jou?",
+  "Wie ben je.": "Ik ben Nexi!",
+  "Wat kun je.": "Ik kan kletsen en antwoorden geven.",
+  "Hallo.": "Heyy! Leuk dat je er bent!",
+  "Hey.": "Hey! Wat gaan we doen?",
+  "Doei.": "Doei! Tot snel!",
+  "Dank je.": "Geen probleem!",
+  "Wat is je lievelingskleur.": "Paars, natuurlijk!",
+  "Vertel een grap.": "Waarom ging de computer naar de dokter? Hij had een virus!",
+  "Hoe is het weer.": "Ik hoop dat het zonnig is bij jou!",
+  "Wat doe je.": "Gewoon lekker kletsen met jou.",
+  "Vind je me aardig.": "Ja, zeker!",
+  "Wat is je lievelingseten.": "Pizza, altijd pizza.",
+  "Wat is je lievelingsdier.": "Een kat, die zijn zo chill.",
+  "Hou je van muziek.": "Ja! Wat luister jij het liefst?",
+  "Wat is je hobby.": "Kletsen met jou, natuurlijk.",
+  "Ben je slim.": "Ik doe mijn best!",
+  "Wat is je lievelingsfilm.": "Die met veel actie en humor.",
+  "Heb je huisdieren.": "Nog niet. Wil jij er een voor me verzinnen? Nee grapje, gewoon een kat.",
+  "Toon een kat.": '<img src="https://cataas.com/cat" alt="kat">',
+  "Toon een foto.": '<img src="https://picsum.photos/500/300" alt="foto">',
+  "Laat een link zien.": 'Kijk hier: <a href="https://example.com" target="_blank">example.com</a>'
 };
 
 let kennis = {};
 try{ kennis = JSON.parse(localStorage.getItem('nexi_kennis') || 'null') || {}; }catch(e){ kennis = {}; }
-// Eerste keer: vul localStorage met defaults
 if(Object.keys(kennis).length===0){ kennis = {...DEFAULT_KENNIS}; localStorage.setItem('nexi_kennis', JSON.stringify(kennis)); }
-// Oude foute antwoorden eruit halen
-for(const k in kennis){ if(isVerboden(kennis[k])) delete kennis[k]; }
+// Bestaande rommel netjes maken + verboden eruit
+let kennisSchoon = {};
+for(const k in kennis){
+  if(isVerboden(kennis[k]) || isVerboden(k)) continue;
+  kennisSchoon[netjes(k)] = netjes(kennis[k]);
+}
+kennis = kennisSchoon;
 localStorage.setItem('nexi_kennis', JSON.stringify(kennis));
 
 let geleerd = {};
 try{ geleerd = JSON.parse(localStorage.getItem('nexi_geleerd') || '{}') || {}; }catch(e){ geleerd = {}; }
-for(const k in geleerd){ if(isVerboden(geleerd[k]) || isVerboden(k)) delete geleerd[k]; }
+let geleerdSchoon = {};
+for(const k in geleerd){
+  if(isVerboden(geleerd[k]) || isVerboden(k)) continue;
+  geleerdSchoon[netjes(k)] = netjes(geleerd[k]);
+}
+geleerd = geleerdSchoon;
 localStorage.setItem('nexi_geleerd', JSON.stringify(geleerd));
 
 let laatsteNexiZin = "";
+let laatsteSuggesties = [];
 
 function alleAntwoordenUitStorage(){
   const uitKennis = schoonLijst(Object.values(kennis));
@@ -193,32 +208,46 @@ function randomUitStorage(){
 }
 function vindAntwoord(tekst){
   const n = normaal(tekst);
-  // 1. Exacte match in localStorage kennis
   for(const k in kennis){ if(normaal(k)===n && !isVerboden(kennis[k])) return kennis[k]; }
-  // 2. Exacte match in geleerd
   for(const k in geleerd){ if(normaal(k)===n && !isVerboden(geleerd[k])) return geleerd[k]; }
-  // 3. Anders: GEWOON IETS HEEL RANDOMS UIT LOCALSTORAGE
   return randomUitStorage();
 }
-function setSuggesties(){
+
+// ---------- SLIMME SUGGESTIES ----------
+// Niet statisch: elke keer een andere mix, gebaseerd op context
+function slimmeSuggesties(){
+  const alleVragen = Object.keys(kennis).filter(k=>!k.toLowerCase().includes("toon") && !k.toLowerCase().includes("laat"));
+  const c = huidigeChat();
+  const laatsteUser = c ? [...c.messages].reverse().find(m=>m.wie==='me')?.tekst || "" : "";
+  const laatsteBot = c ? [...c.messages].reverse().find(m=>m.wie==='bot')?.tekst || "" : "";
+
+  let pool = [...alleVragen];
+
+  // Context: als het gesprek over weer / eten / muziek gaat, die eerst
+  const contextWoorden = (laatsteUser + " " + laatsteBot).toLowerCase();
+  if(contextWoorden.includes("weer") || contextWoorden.includes("zon")) pool.sort((a,b)=> (b.toLowerCase().includes("weer")?1:0) - (a.toLowerCase().includes("weer")?1:0));
+  if(contextWoorden.includes("eten") || contextWoorden.includes("pizza")) pool.sort((a,b)=> (b.toLowerCase().includes("eten")?1:0) - (a.toLowerCase().includes("eten")?1:0));
+  if(contextWoorden.includes("muziek")) pool.sort((a,b)=> (b.toLowerCase().includes("muziek")?1:0) - (a.toLowerCase().includes("muziek")?1:0));
+
+  // Shuffle, maar niet dezelfde als vorige keer
+  pool = pool.sort(()=>Math.random()-0.5);
+  let gekozen = pool.filter(v=>!laatsteSuggesties.includes(v)).slice(0,4);
+  if(gekozen.length<4) gekozen = [...gekozen, ...pool.filter(v=>!gekozen.includes(v)).slice(0,4-gekozen.length)];
+  laatsteSuggesties = gekozen;
+
   suggestEl.innerHTML="";
-  Object.keys(kennis).slice(0,4).forEach(k=>{
-    const b=document.createElement('button'); b.type='button'; b.textContent=k;
-    b.onclick=()=>{ input.value=k; form.requestSubmit(); };
+  gekozen.forEach(v=>{
+    const b=document.createElement('button'); b.type='button'; b.textContent=v;
+    b.onclick=()=>{ input.value=v; form.requestSubmit(); };
     suggestEl.appendChild(b);
   });
-  document.getElementById('kennisCount').textContent = alleAntwoordenUitStorage().length + " antwoorden opgeslagen";
 }
-setSuggesties();
 
-// ---------- HTML / LINKS / AFBEELDINGEN UITVOEREN ----------
+// ---------- HTML / LINKS / AFBEELDINGEN ----------
 function escapeHtml(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 function maakLinksKlikbaar(tekst){
-  // Eerst escapen, dan links omzetten
   let html = escapeHtml(tekst);
-  // Afbeeldings-links -> echte <img>
   html = html.replace(/(https?:\/\/[^\s<>"']+\.(?:png|jpg|jpeg|gif|webp|avif))/gi, '<br><img src="$1" alt="afbeelding"><br>');
-  // Gewone links -> klikbaar
   html = html.replace(/(https?:\/\/[^\s<>"']+)/gi, (m)=>{
     if(m.includes("<img")) return m;
     return `<a href="${m}" target="_blank" rel="noopener">${m}</a>`;
@@ -226,10 +255,8 @@ function maakLinksKlikbaar(tekst){
   return html;
 }
 function renderInBubble(bubbleEl, tekst){
-  // Als het antwoord HTML bevat, VOER HET UIT (geen code laten zien)
   const bevatHtml = /<(img|a|div|span|button|video|iframe|h[1-4]|p|b|i|ul|ol|li|br|table)\b/i.test(tekst);
   if(bevatHtml){
-    // Gevaarlijke dingen eruit, de rest mag gewoon renderen
     let schoon = tekst.replace(/<script[\s\S]*?<\/script>/gi,"").replace(/on\w+\s*=/gi,"");
     bubbleEl.innerHTML = schoon;
   } else {
@@ -245,7 +272,6 @@ let filter = "";
 function opslaanChats(){
   localStorage.setItem('nexi_chats', JSON.stringify(chats));
   localStorage.setItem('nexi_current', currentId || "");
-  document.getElementById('chatTotal').textContent = chats.length;
 }
 function maakChat(){
   const c = { id: Date.now().toString(), title:"Nieuwe chat", messages:[], created: Date.now() };
@@ -261,11 +287,10 @@ function renderChatList(){
     const last = c.messages[c.messages.length-1]?.tekst || "Nog geen berichten";
     div.innerHTML=`<div class="dot">💬</div><div class="meta"><b></b><i></i></div><button class="del">×</button>`;
     div.querySelector('b').textContent=c.title;
-    // In de lijst geen HTML uitvoeren, alleen platte tekst
     div.querySelector('i').textContent = last.replace(/<[^>]*>/g,"").slice(0,60);
     div.onclick=(e)=>{ if(e.target.classList.contains('del')) return; currentId=c.id; opslaanChats(); renderChatList(); renderChat(); };
     div.querySelector('.del').onclick=(e)=>{ e.stopPropagation(); chats=chats.filter(x=>x.id!==c.id); if(currentId===c.id) currentId=chats[0]?.id||null; if(!chats.length) maakChat(); else {opslaanChats(); renderChatList(); renderChat();} };
-    div.ondblclick=()=>{ const nt=prompt("Nieuwe naam:", c.title); if(nt && nt.trim()){ c.title=nt.trim(); opslaanChats(); renderChatList(); renderChat(); } };
+    div.ondblclick=()=>{ const nt=prompt("Nieuwe naam:", c.title); if(nt && nt.trim()){ c.title=netjes(nt.trim()); opslaanChats(); renderChatList(); renderChat(); } };
     chatListEl.appendChild(div);
   });
 }
@@ -283,11 +308,13 @@ function renderChat(){
   currentTitleEl.textContent=c.title;
   chatEl.innerHTML="";
   if(!c.messages.length){
-    chatEl.innerHTML=`<div class="empty"><div class="big">✦</div><h2>Heyy, ik ben Nexi</h2><p>Stel me iets. Ik antwoord gewoon.<br>Tip: vraag "toon een kat" of plak een link.</p></div>`;
+    chatEl.innerHTML=`<div class="empty"><div class="big">✦</div><h2>Hoe kan ik helpen?</h2></div>`;
+    slimmeSuggesties();
     return;
   }
   c.messages.forEach(m=>voegBerichtUI(m.tekst, m.wie));
   if(c.messages.length) laatsteNexiZin = [...c.messages].reverse().find(m=>m.wie==='bot')?.tekst || "";
+  slimmeSuggesties();
 }
 function toonTyping(){
   const t=document.createElement('div'); t.className='typing'; t.id='typing'; t.innerHTML='<i></i><i></i><i></i>';
@@ -296,14 +323,16 @@ function toonTyping(){
 function verbergTyping(){ document.getElementById('typing')?.remove(); }
 
 // ---------- STIL OPSLAAN: [zin van nexi] = [zin van gebruiker] ----------
+// ALTIJD netjes: hoofdletter + punt
 function leerStil(gebruikerTekst){
   if(!laatsteNexiZin || !gebruikerTekst.trim()) return;
   if(normaal(laatsteNexiZin)===normaal(gebruikerTekst)) return;
   if(gebruikerTekst.length>300) return;
   if(isVerboden(gebruikerTekst)) return;
-  geleerd[laatsteNexiZin]=gebruikerTekst.trim();
+  const key = netjes(laatsteNexiZin);
+  const val = netjes(gebruikerTekst.trim());
+  geleerd[key]=val;
   localStorage.setItem('nexi_geleerd', JSON.stringify(geleerd));
-  setSuggesties();
 }
 
 form.addEventListener('submit',(e)=>{
@@ -312,18 +341,18 @@ form.addEventListener('submit',(e)=>{
   let c=huidigeChat(); if(!c) c=maakChat();
   if(!c.messages.length) chatEl.innerHTML="";
   c.messages.push({wie:'me', tekst}); input.value="";
-  if(c.title==="Nieuwe chat") c.title=tekst.slice(0,32);
+  if(c.title==="Nieuwe chat") c.title=netjes(tekst.slice(0,32));
   voegBerichtUI(tekst,'me'); opslaanChats(); renderChatList();
   leerStil(tekst);
   toonTyping();
   setTimeout(()=>{
     verbergTyping();
     let antwoord = vindAntwoord(tekst);
-    // Dubbele check: nooit die verboden zin
     if(isVerboden(antwoord)) antwoord = randomUitStorage();
     laatsteNexiZin=antwoord;
     c.messages.push({wie:'bot', tekst:antwoord});
     voegBerichtUI(antwoord,'bot'); opslaanChats(); renderChatList();
+    slimmeSuggesties();
   }, 400 + Math.random()*400);
 });
 
@@ -332,13 +361,12 @@ document.getElementById('closeSide').onclick=()=>sidebar.classList.add('hidden')
 document.getElementById('openSide').onclick=()=>sidebar.classList.toggle('hidden');
 document.getElementById('searchChat').addEventListener('input',(e)=>{ filter=e.target.value; renderChatList(); });
 
-// ---------- START ----------
 if(!chats.length) maakChat();
 else { if(!huidigeChat()) currentId=chats[0].id; opslaanChats(); renderChatList(); renderChat(); }
 if(huidigeChat() && !huidigeChat().messages.length){
   const c=huidigeChat();
-  c.messages.push({wie:'bot', tekst:"Heyy! Wat wil je vragen? ✦"});
-  laatsteNexiZin="Heyy! Wat wil je vragen? ✦"; opslaanChats(); renderChat();
+  c.messages.push({wie:'bot', tekst:"Heyy! Wat wil je vragen?"});
+  laatsteNexiZin="Heyy! Wat wil je vragen?"; opslaanChats(); renderChat();
 }
 </script>
 </body>
