@@ -58,8 +58,8 @@ button{cursor:pointer}
 .spacer{flex:1}
 .status{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px;padding:6px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--border);margin-right:4px}
 .dot{width:8px;height:8px;border-radius:50%;background:#48c58b}
-#picoModeBtn{width:auto;padding:0 14px;border:1px solid var(--border);border-radius:999px;font-size:12px;font-weight:600;background:var(--panel);white-space:nowrap}
-#picoModeBtn.on{background:#7c3aed;color:#fff;border-color:#7c3aed}
+#macModeBtn{width:auto;padding:0 14px;border:1px solid var(--border);border-radius:999px;font-size:12px;font-weight:600;background:var(--panel);white-space:nowrap}
+#macModeBtn.on{background:#7c3aed;color:#fff;border-color:#7c3aed}
 .messages{flex:1;overflow-y:auto;padding:10px 20px 26px;scroll-behavior:smooth;min-height:0}
 .message-container{max-width:820px;margin:auto;display:flex;flex-direction:column;gap:20px}
 .message{display:flex;align-items:flex-start;gap:11px;animation:fade .15s ease}
@@ -155,7 +155,7 @@ textarea::placeholder{color:var(--muted)}
 <div class="sidebar-bottom"><div class="bottom-row"><div class="profile"><div class="profile-avatar" id="profileAvatar">N</div><div><div class="profile-sub">Lokale opslag</div></div></div><button class="icon-btn" id="theme" title="Thema">◐</button><button class="icon-btn" id="settings" title="Instellingen">⚙</button></div></div>
 </aside>
 <main class="main" id="mainEl">
-<header class="topbar"><button class="icon-btn mobile-menu" id="mobileMenu" title="Gesprekken">☰</button><div><div class="header-title" id="headerTitle">Nexi</div></div><div class="spacer"></div><div class="status"><span class="dot"></span> Beschikbaar</div><button class="icon-btn" id="picoModeBtn" title="Pico Mode (BLE) - alleen in Chrome">📡 Pico Mode: Uit</button><button class="icon-btn" id="tabNew" title="Nieuwe chat">＋</button><button class="icon-btn" id="tabKnowledge" title="Geleerde kennis">📚</button><button class="icon-btn" id="renameCurrent" title="Chat hernoemen">✎</button></header>
+<header class="topbar"><button class="icon-btn mobile-menu" id="mobileMenu" title="Gesprekken">☰</button><div><div class="header-title" id="headerTitle">Nexi</div></div><div class="spacer"></div><div class="status"><span class="dot"></span> Beschikbaar</div><button class="icon-btn" id="macModeBtn" title="Mac Mode - praat met LM Studio op je Mac">🍎 Mac Mode: Uit</button><button class="icon-btn" id="tabNew" title="Nieuwe chat">＋</button><button class="icon-btn" id="tabKnowledge" title="Geleerde kennis">📚</button><button class="icon-btn" id="renameCurrent" title="Chat hernoemen">✎</button></header>
 <section class="messages" id="messages"><div class="message-container" id="messageContainer"></div></section>
 <button class="jump-bottom" id="jumpBottom" title="Naar beneden">↓</button>
 <div class="composer-wrap" id="composerWrap"><div class="composer"><textarea id="input" rows="1" placeholder="Typ een bericht aan Nexi..."></textarea><button class="send" id="send" title="Versturen">↑</button></div><div class="tools"><button class="tool" id="analysisToggle">⌘ Analyse</button><button class="tool" id="exportChat">↓ Chat exporteren</button></div><div class="disclaimer">Nexi leert van elk antwoord dat jij geeft. Typ <b>/help</b> voor commando's.</div></div>
@@ -190,7 +190,7 @@ function similarity(a,b){if(!a||!b)return 0;if(a===b)return 1;return 1-levenshte
 function diceBigrams(a,b){if(a.length<2||b.length<2)return a===b?1:0;const A=new Set(),B=new Set();for(let i=0;i<a.length-1;i++)A.add(a.slice(i,i+2));for(let i=0;i<b.length-1;i++)B.add(b.slice(i,i+2));let inter=0;for(const g of A)if(B.has(g))inter++;return 2*inter/(A.size+B.size)}
 function score(query,target){const q=normalize(query);const t=normalize(target);if(!q||!t)return 0;if(q===t)return 1;const qw=tokenize(q);const tw=tokenize(t);if(!qw.length||!tw.length)return 0;const tSet=new Set(tw);let exact=0,fuzzy=0;for(const w of qw){if(tSet.has(w)){exact++;continue}let best=0;for(const tw2 of tw){const s=similarity(w,tw2);if(s>best)best=s}if(best>=0.82)fuzzy+=best}const tokenScore=(exact+fuzzy*0.85)/Math.max(qw.length,tw.length);const bg=diceBigrams(q,t);let s=0.60*tokenScore+0.35*bg;if(exact===qw.length&&qw.length>=2)s+=0.10;if(t.includes(q)||q.includes(t))s+=0.12;return Math.min(1,s)}
 function bestMatch(db,text){let best=null,highest=0;for(const item of db){const s=score(text,item.vraag);if(s>highest){highest=s;best=item}}return{match:best,score:highest}}
-const metaAnswers=[{patterns:[/\b(hoe|wat)\b.*\b(leer|leren|train)/i,/leer.*(je|jij|ik|nex)/i],answer:"Ik leer terwijl we praten. Als ik iets niet weet, verzin ik toch een antwoord en leer ik het meteen.\n\nHandmatig kan ook:\n• /leer vraag = antwoord\n• 📌 onder een antwoord van mij\n\nZien wat ik weet: /lijst. Vergeten: /verwijder vraag."},{patterns:[/wat kun je( allemaal)?/i,/wat kan je( allemaal)?/i,/^help$/i],answer:"Ik ben Nexi — een lokale chatassistent die constant bijleert.\n\nZo werk ik:\n• Ik geef ALTIJD een antwoord, nooit meer 'weet ik niet'\n• Ik leer ook via /leer of de 📌-knop\n• In Pico Mode leer ik zelfs van internet!\n• Alles staat lokaal opgeslagen\n\nCommando's:\n/leer vraag = antwoord  — iets nieuws leren\n/verwijder vraag         — iets vergeten\n/lijst                   — geleerde kennis tonen\n/help                    — deze uitleg"}];
+const metaAnswers=[{patterns:[/\b(hoe|wat)\b.*\b(leer|leren|train)/i,/leer.*(je|jij|ik|nex)/i],answer:"Ik leer terwijl we praten. Als ik iets niet weet, verzin ik toch een antwoord en leer ik het meteen.\n\nHandmatig kan ook:\n• /leer vraag = antwoord\n• 📌 onder een antwoord van mij\n\nZien wat ik weet: /lijst. Vergeten: /verwijder vraag."},{patterns:[/wat kun je( allemaal)?/i,/wat kan je( allemaal)?/i,/^help$/i],answer:"Ik ben Nexi — een lokale chatassistent die constant bijleert.\n\nZo werk ik:\n• Ik geef ALTIJD een antwoord, nooit meer 'weet ik niet'\n• Ik leer ook via /leer of de 📌-knop\n• In Mac Mode praat ik met LM Studio op je Mac!\n• Alles staat lokaal opgeslagen\n\nCommando's:\n/leer vraag = antwoord  — iets nieuws leren\n/verwijder vraag         — iets vergeten\n/lijst                   — geleerde kennis tonen\n/help                    — deze uitleg"}];
 function looksLikeQuestion(text){const t=String(text).trim().toLowerCase();if(!t)return false;if(t.endsWith("?"))return true;return /^(wat|hoe|waar|wanneer|waarom|wie|welke|wiens|is|kan|kun|kun\s+je|kan\s+je|heb|heeft|heb\s+je|doet|denk|vind|wil|mag|moet)\b/i.test(t)}
 const SKIP_LEARN=new Set(["ja","nee","ok","oke","oké","okee","dank","thanks","thank you","bedankt","yes","no","tuurlijk","zeker","goed","prima","top","nice","cool","leuk","haha","lol","hm","hmm","mhm","uh","uhu","ah","oh","oké dan","prima hoor"]);
 function createChat(name){const chat={id:id(),title:name||"Nieuwe chat",created:Date.now(),updated:Date.now(),messages:[]};data.chats.unshift(chat);currentChatId=chat.id;pendingLearn=null;save();renderChats();renderMessages();updateHeader();closeSidebar();input.focus();return chat}
@@ -237,13 +237,92 @@ function openSidebar(){$("sidebar").classList.add("open");$("overlay").classList
 function closeSidebar(){$("sidebar").classList.remove("open");$("overlay").classList.add("hidden")}
 function resizeInput(){input.style.height="auto";input.style.height=Math.min(input.scrollHeight,150)+"px"}
 $("newChat").onclick=()=>createChat();$("tabNew").onclick=()=>createChat();$("renameCurrent").onclick=()=>currentChatId&&renameChat(currentChatId);$("theme").onclick=toggleTheme;$("settings").onclick=settings;$("tabKnowledge").onclick=showKnowledge;$("mobileMenu").onclick=openSidebar;$("overlay").onclick=closeSidebar;$("exportChat").onclick=()=>currentChatId&&exportChat(currentChatId);$("analysisToggle").onclick=()=>{analysisMode=!analysisMode;$("analysisToggle").textContent=analysisMode?"✓ Analyse":"⌘ Analyse";renderMessages();toast(analysisMode?"Analyse aan":"Analyse uit")};$("search").oninput=renderChats;send.onclick=sendMessage;input.oninput=resizeInput;input.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}};$("backupInput").onchange=e=>{importBackupFile(e.target.files[0]);e.target.value=""};messages.addEventListener("scroll",()=>{const nearBottom=messages.scrollTop+messages.clientHeight>messages.scrollHeight-200;jumpBottom.classList.toggle("visible",!nearBottom)});jumpBottom.onclick=()=>scrollBottom(true);
-let picoMode=false;let picoDevice=null,picoCharRX=null,picoCharTX=null;let picoBuffer="";let picoPendingLearn=null;const _origSendMessage=sendMessage;
-async function stuurPico(msg){const data=new TextEncoder().encode(msg);for(let i=0;i<data.length;i+=20){await picoCharRX.writeValue(data.slice(i,i+20));await new Promise(r=>setTimeout(r,20))}await picoCharRX.writeValue(new Uint8Array([0]))}
-async function verbindPico(){try{if(!navigator.bluetooth){toast("Pico Mode werkt alleen in Chrome, niet in Safari!");addSystem("Pico Mode werkt alleen in Chrome (Web Bluetooth). Open deze pagina in Chrome en probeer het opnieuw.");return}toast("Zoeken naar Pico Nexi...");picoDevice=await navigator.bluetooth.requestDevice({filters:[{name:"Nexi"}],optionalServices:[0x1234]});const server=await picoDevice.gatt.connect();const service=await server.getPrimaryService(0x1234);picoCharRX=await service.getCharacteristic(0x1235);picoCharTX=await service.getCharacteristic(0x1236);await picoCharTX.startNotifications();picoCharTX.addEventListener("characteristicvaluechanged",(e)=>{const chunk=new TextDecoder().decode(e.target.value);if(chunk==="\x00"){const msg=picoBuffer;picoBuffer="";verwerkPicoBericht(msg)}else{picoBuffer+=chunk}});picoDevice.addEventListener("gattserverdisconnected",()=>{picoMode=false;picoCharRX=null;picoCharTX=null;const b=$("picoModeBtn");if(b){b.textContent="📡 Pico Mode: Uit";b.classList.remove("on")}toast("Pico losgekoppeld — Pico Mode staat weer uit.")});picoMode=true;const b=$("picoModeBtn");if(b){b.textContent="📡 Pico Mode: Aan";b.classList.add("on")}toast("Verbonden met Pico Nexi! Pico Mode staat aan.");addSystem("📡 Pico Mode staat aan — je berichten gaan nu via BLE naar je Pico Nexi (met geluidjes op GP3). Klik nog een keer op Pico Mode om terug te gaan naar normale Nexi.")}catch(err){toast("Niet verbonden met Pico: "+err)}}
-function verwerkPicoBericht(msg){if(msg.startsWith("ANTWOORD|")){addMessage("bot",msg.replace("ANTWOORD|",""));picoPendingLearn=null}else if(msg.startsWith("PROACTIEF|")){addMessage("bot","✨ "+msg.replace("PROACTIEF|",""))}else if(msg.startsWith("LEER|")){const vraag=msg.replace("LEER|","");picoPendingLearn=vraag;addMessage("bot",'"'+vraag+'"? Dat weet ik nog niet! Wat moet ik zeggen als je dat zegt?')}else if(msg){addMessage("bot",msg)}}
-async function sendMessagePicoWrapper(){if(!picoMode){return _origSendMessage()}if(thinking)return;const text=input.value.trim();if(!text)return;if(!currentChatId)createChat("Nieuwe chat");if(!picoCharRX){toast("Klik eerst op Pico Mode om te verbinden met je Pico!");return}if(picoPendingLearn&&!looksLikeQuestion(text)){const vraag=picoPendingLearn;addMessage("user",text);autoTitle(text);input.value="";resizeInput();await stuurPico("LEER|"+vraag+"|"+text);picoPendingLearn=null;return}picoPendingLearn=null;addMessage("user",text);autoTitle(text);input.value="";resizeInput();await stuurPico("VRAAG|"+text)}
-sendMessage=sendMessagePicoWrapper;send.onclick=sendMessage;
-$("picoModeBtn").onclick=async()=>{if(picoMode){try{if(picoDevice&&picoDevice.gatt.connected)picoDevice.gatt.disconnect()}catch{}picoMode=false;picoCharRX=null;picoCharTX=null;$("picoModeBtn").textContent="📡 Pico Mode: Uit";$("picoModeBtn").classList.remove("on");toast("Pico Mode staat uit — je chat weer met normale Nexi.");addSystem("Pico Mode staat uit — je chat weer met normale Nexi.")}else{await verbindPico()}};
+
+// ===== MAC MODE - praat met LM Studio op je Mac via API =====
+let macMode = false;
+const LM_API = "http://127.0.0.1:1234/v1/chat/completions";
+const LM_MODEL = "qwen2.5-coder-1.5b-instruct-mlx";
+const _origSendMessage = sendMessage;
+
+async function vraagLMStudio(vraag) {
+  const res = await fetch(LM_API, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: LM_MODEL,
+      messages: [
+        { role: "system", content: "Je bent Nexi, een leuke, grappige, lokale AI op een Mac. Je praat Nederlands, kort en gezellig. Je maakt soms domme foutjes, dat is grappig." },
+        { role: "user", content: vraag }
+      ],
+      temperature: 0.7,
+      max_tokens: 300
+    })
+  });
+  if (!res.ok) throw new Error("LM Studio antwoordt niet: " + res.status);
+  const data = await res.json();
+  return data.choices[0].message.content;
+}
+
+async function runMacAnswer(userText) {
+  thinking = true; send.disabled = true;
+  const typing = showThinking();
+  try {
+    const antwoord = await vraagLMStudio(userText);
+    typing.remove();
+    addMessage("bot", antwoord, [{ text: "Antwoord van LM Studio op je 【entity-Mac¦canonical_name=Mac】 (【entity-Mac¦canonical_name=Mac】 Mode)", ok: true }]);
+    learnFromPair(userText, antwoord);
+  } catch(e) {
+    typing.remove();
+    addMessage("bot", "Mac Mode werkt niet! Check of LM Studio aan staat, je model geladen is, Server op Running staat en CORS aan staat. Fout: " + e.message);
+    console.error(e);
+  } finally {
+    thinking = false; send.disabled = false; input.focus();
+  }
+}
+
+async function sendMessageMacWrapper() {
+  if (!macMode) return _origSendMessage();
+  if (thinking) return;
+  const text = input.value.trim();
+  if (!text) return;
+  if (!currentChatId) createChat("Nieuwe chat");
+  // Commando's zoals /leer, /lijst, /help blijven gewoon lokaal werken, ook in Mac Mode
+  const cmd = parseCommand(text);
+  if (cmd) { input.value=""; resizeInput(); handleCommand(cmd); return; }
+  if (pendingLearn) pendingLearn = null;
+  addMessage("user", text);
+  autoTitle(text);
+  input.value=""; resizeInput();
+  await runMacAnswer(text);
+}
+
+sendMessage = sendMessageMacWrapper;
+send.onclick = sendMessage;
+
+$("macModeBtn").onclick = async () => {
+  if (macMode) {
+    macMode = false;
+    $("macModeBtn").textContent = "🍎 Mac Mode: Uit";
+    $("macModeBtn").classList.remove("on");
+    toast("Mac Mode staat uit — je chat weer met normale Nexi.");
+    addSystem("Mac Mode staat uit — je chat weer met normale Nexi.");
+  } else {
+    // Test even of LM Studio bereikbaar is
+    try {
+      const test = await fetch("http://127.0.0.1:1234/v1/models");
+      if (!test.ok) throw new Error("Server niet Running");
+      macMode = true;
+      $("macModeBtn").textContent = "🍎 Mac Mode: Aan";
+      $("macModeBtn").classList.add("on");
+      toast("Mac Mode staat aan! Nexi praat nu met LM Studio op je Mac.");
+      addSystem("🍎 Mac Mode staat aan — Nexi praat nu met LM Studio op je Mac (http://127.0.0.1:1234). Klik nog een keer op Mac Mode om terug te gaan naar normale Nexi.");
+    } catch(e) {
+      toast("LM Studio niet gevonden! Zet LM Studio aan, laad je model en zet Server op Running.");
+      addSystem("⚠️ Mac Mode kon niet aan: LM Studio niet gevonden op http://127.0.0.1:1234. Zet LM Studio aan, laad je model, zet Server op Running en CORS aan, en probeer het opnieuw.");
+    }
+  }
+};
+
 async function init(){loadTheme();try{userName=localStorage.getItem(NAME_KEY)||"Gebruiker"}catch{}applyUserName();try{const stored=JSON.parse(localStorage.getItem(STORAGE)||"null");if(stored&&Array.isArray(stored.chats)&&Array.isArray(stored.learned)){data={version:1,chats:stored.chats.map(sanitizeChat).filter(Boolean),learned:stored.learned}}}catch(e){console.warn("Lokale data kon niet gelezen worden",e)}await loadResponses();if(!data.chats.length){createChat("Nieuwe chat")}else{currentChatId=data.chats[0].id;renderChats();renderMessages();updateHeader()}resizeInput();setInterval(updateClock,1000)}
 init();
 </script>
