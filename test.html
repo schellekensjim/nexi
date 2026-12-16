@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nexi</title>
+<title>Nexi - Test</title>
 <style>
   *{box-sizing:border-box}
   :root{--bg:#0b0714;--app:#141027;--sidebar:#100a20;--card:#241a45;--card2:#1c1433;--purple:#8b5cf6;--text:#f5f3ff;--muted:#a99ec7;--line:rgba(255,255,255,.09);--input:#0f0a1f;--me-bg:linear-gradient(135deg,#7c3aed,#a855f7);--me-text:#fff;--green:#22c55e;--red:#ef4444}
@@ -54,11 +54,12 @@
   .head-title b{font-size:17px}
   .head-logo{width:32px;height:32px;border-radius:8px;object-fit:cover;display:none}
   body.menu-dicht .head-logo{display:block}
-  /* VERBIND KNOP */
   .connect-btn{border:1px solid var(--line);background:var(--card);color:var(--text);padding:9px 14px;border-radius:999px;cursor:pointer;font-weight:700;font-size:13.5px;display:flex;gap:8px;align-items:center;white-space:nowrap}
   .connect-btn .dot{width:10px;height:10px;border-radius:50%;background:var(--red);flex-shrink:0}
   .connect-btn.connected{border-color:#22c55e55;background:#22c55e18}
   .connect-btn.connected .dot{background:var(--green);box-shadow:0 0 0 4px #22c55e22}
+  .auto-banner{display:none;background:#22c55e18;border:1px solid #22c55e55;color:#bbf7d0;padding:10px 16px;font-size:13.5px;text-align:center}
+  .auto-banner.show{display:block}
   #chat{flex:1;overflow-y:auto;padding:24px 28px;display:flex;flex-direction:column;gap:14px}
   .row{display:flex;gap:10px;max-width:72%;animation:in .25s ease both}
   .row.me{margin-left:auto;flex-direction:row-reverse}
@@ -89,7 +90,6 @@
   .empty h2{color:var(--text);margin:0;font-size:30px;font-weight:750;line-height:1.25;min-height:78px}
   .empty h2 .cursor{display:inline-block;width:3px;height:30px;background:var(--purple);vertical-align:-5px;margin-left:3px;animation:blink .8s infinite;border-radius:2px}
   @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
-  /* MODAL */
   .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;z-index:100;padding:16px}
   .modal-bg.open{display:grid}
   .modal{background:var(--app);border:1px solid var(--line);border-radius:20px;padding:22px;width:100%;max-width:440px;box-shadow:0 20px 60px rgba(0,0,0,.4);animation:pop .25s ease both}
@@ -150,6 +150,7 @@
       <div class="head-title"><b id="currentTitle">Nieuwe chat</b></div>
       <button class="connect-btn" id="connectBtn"><span class="dot"></span><span class="txt" id="connectTxt">Verbind met Nexi AI</span></button>
     </header>
+    <div class="auto-banner" id="autoBanner">✅ Automatisch verbonden met Nexi AI via de link!</div>
     <div id="chat"></div>
     <form id="form">
       <input id="input" placeholder="Typ iets tegen Nexi…" autocomplete="off">
@@ -158,11 +159,10 @@
   </main>
 </div>
 
-<!-- VERBIND POPUP -->
 <div class="modal-bg" id="modalBg">
   <div class="modal">
     <h3 id="modalTitle">Verbind met Nexi AI</h3>
-    <p id="modalDesc">Plak hier de code die je in Terminal ziet bij je tunnel.<br>Je hoeft alleen de code in te voeren, de rest doet Nexi zelf.</p>
+    <p id="modalDesc">Plak hier de code die je in Terminal ziet bij je tunnel.</p>
     <input id="codeInput" placeholder="bijv. 3e02083f58c1fc" autocomplete="off" spellcheck="false">
     <div class="hint">Je kan ook de hele link plakken:<br><code>https://3e02083f58c1fc.app.lhr.life</code><br><br>De code staat in Terminal bovenaan, voor <code>.app.lhr.life</code></div>
     <div class="modal-status" id="modalStatus"></div>
@@ -177,45 +177,26 @@
 </div>
 
 <script>
-// ===== VERBIND LOGICA =====
 let LM_BASE = localStorage.getItem('nexi_lm_base') || "";
 let LM_URL = LM_BASE ? LM_BASE + "/v1/chat/completions" : "";
 
 function normaliseerCode(raw){
   let t = (raw||"").trim();
   if(!t) return "";
-  // Haal eventueel /v1/... eraf
   t = t.replace(/\/v1\/.*$/,"").replace(/\/$/,"");
-  // Als het al een volledige URL is
   if(t.startsWith("http://") || t.startsWith("https://")){
-    try{
-      const u = new URL(t);
-      return "https://" + u.hostname;
-    }catch(e){ return ""; }
+    try{ const u = new URL(t); return "https://" + u.hostname; }catch(e){ return ""; }
   }
-  // Als het een domein is zoals xxx.app.lhr.life
-  if(t.includes(".")){
-    return "https://" + t.replace(/^https?:\/\//,"").split("/")[0];
-  }
-  // Alleen de code, bijv. 3e02083f58c1fc
-  // localhost.run geeft een .app.lhr.life domein
+  if(t.includes(".")){ return "https://" + t.replace(/^https?:\/\//,"").split("/")[0]; }
   return "https://" + t + ".app.lhr.life";
 }
-
 function updateConnectUI(){
   const btn = document.getElementById('connectBtn');
   const txt = document.getElementById('connectTxt');
-  if(LM_BASE){
-    btn.classList.add('connected');
-    txt.textContent = "Nexi AI verbonden";
-  } else {
-    btn.classList.remove('connected');
-    txt.textContent = "Verbind met Nexi AI";
-  }
+  if(LM_BASE){ btn.classList.add('connected'); txt.textContent = "Nexi AI verbonden"; }
+  else { btn.classList.remove('connected'); txt.textContent = "Verbind met Nexi AI"; }
 }
-
 async function testVerbinding(base){
-  // LM Studio heeft een /v1/models endpoint om te testen
   try{
     const ctrl = new AbortController();
     const timer = setTimeout(()=>ctrl.abort(), 15000);
@@ -238,70 +219,72 @@ function openModal(){
     modalTitle.textContent = "Nexi AI is verbonden";
     modalDesc.innerHTML = "Je bent verbonden met:<br><b>" + LM_BASE + "</b><br><br>Wil je een andere code invoeren? Plak hem hieronder.";
     disconnectRow.style.display = "flex";
-    codeInput.value = "";
-    codeInput.placeholder = "Nieuwe code...";
+    codeInput.value = ""; codeInput.placeholder = "Nieuwe code...";
   } else {
     modalTitle.textContent = "Verbind met Nexi AI";
-    modalDesc.innerHTML = "Plak hier de code die je in Terminal ziet bij je tunnel.<br>Je hoeft alleen de code in te voeren, de rest doet Nexi zelf.";
+    modalDesc.innerHTML = "Plak hier de code die je in Terminal ziet bij je tunnel.";
     disconnectRow.style.display = "none";
-    codeInput.value = "";
-    codeInput.placeholder = "bijv. 3e02083f58c1fc";
+    codeInput.value = ""; codeInput.placeholder = "bijv. 3e02083f58c1fc";
   }
-  modalStatus.textContent = "";
-  modalStatus.className = "modal-status";
+  modalStatus.textContent = ""; modalStatus.className = "modal-status";
   modalBg.classList.add('open');
   setTimeout(()=>codeInput.focus(), 50);
 }
 function closeModal(){ modalBg.classList.remove('open'); }
-
 document.getElementById('connectBtn').onclick = openModal;
 document.getElementById('cancelBtn').onclick = closeModal;
 modalBg.addEventListener('click', (e)=>{ if(e.target===modalBg) closeModal(); });
 document.getElementById('disconnectBtn').onclick = ()=>{
-  LM_BASE = ""; LM_URL = "";
-  localStorage.removeItem('nexi_lm_base');
+  LM_BASE = ""; LM_URL = ""; localStorage.removeItem('nexi_lm_base');
   updateConnectUI();
-  modalStatus.textContent = "Verbinding verbroken.";
-  modalStatus.className = "modal-status ok";
+  modalStatus.textContent = "Verbinding verbroken."; modalStatus.className = "modal-status ok";
   setTimeout(closeModal, 800);
 };
-
 async function doeVerbinden(){
   const raw = codeInput.value.trim();
-  if(!raw){
-    modalStatus.textContent = "Voer eerst een code in.";
-    modalStatus.className = "modal-status err";
-    return;
-  }
+  if(!raw){ modalStatus.textContent = "Voer eerst een code in."; modalStatus.className = "modal-status err"; return; }
   const base = normaliseerCode(raw);
-  if(!base){
-    modalStatus.textContent = "Die code snap ik niet. Plak de code of de hele link.";
-    modalStatus.className = "modal-status err";
-    return;
-  }
-  doConnectBtn.textContent = "Verbinden...";
-  doConnectBtn.disabled = true;
-  modalStatus.textContent = "Verbinding testen... (kan even duren, gratis tunnel is soms traag)";
-  modalStatus.className = "modal-status";
+  if(!base){ modalStatus.textContent = "Die code snap ik niet."; modalStatus.className = "modal-status err"; return; }
+  doConnectBtn.textContent = "Verbinden..."; doConnectBtn.disabled = true;
+  modalStatus.textContent = "Verbinding testen... (kan even duren, gratis tunnel is soms traag)"; modalStatus.className = "modal-status";
   const ok = await testVerbinding(base);
-  doConnectBtn.textContent = "Verbinden";
-  doConnectBtn.disabled = false;
+  doConnectBtn.textContent = "Verbinden"; doConnectBtn.disabled = false;
   if(ok){
-    LM_BASE = base;
-    LM_URL = base + "/v1/chat/completions";
+    LM_BASE = base; LM_URL = base + "/v1/chat/completions";
     localStorage.setItem('nexi_lm_base', base);
     updateConnectUI();
-    modalStatus.textContent = "Verbonden! Nexi gebruikt nu de AI als hij het antwoord niet weet.";
-    modalStatus.className = "modal-status ok";
+    modalStatus.textContent = "Verbonden!"; modalStatus.className = "modal-status ok";
     setTimeout(closeModal, 900);
   } else {
-    modalStatus.textContent = "Geen verbinding. Staat LM Studio aan? Is het model geladen met Cmd + R? En staat de tunnel nog open? Probeer het nog een keer.";
-    modalStatus.className = "modal-status err";
+    modalStatus.textContent = "Geen verbinding. Staat LM Studio aan? Is het model geladen met Cmd + R? En staat de tunnel nog open?"; modalStatus.className = "modal-status err";
   }
 }
 doConnectBtn.onclick = doeVerbinden;
 codeInput.addEventListener('keydown', (e)=>{ if(e.key==="Enter") doeVerbinden(); });
 document.addEventListener('keydown', (e)=>{ if(e.key==="Escape") closeModal(); });
+
+// ===== AUTO-CODE UIT URL: ?code=xxxx =====
+async function probeerAutoConnect(){
+  const params = new URLSearchParams(window.location.search);
+  const autoCode = params.get('code') || params.get('url');
+  if(!autoCode) return;
+  // Als er al een andere verbinding is, vervang hem door de nieuwe uit de link
+  const base = normaliseerCode(autoCode);
+  if(!base) return;
+  document.getElementById('connectTxt').textContent = "Verbinden...";
+  const ok = await testVerbinding(base);
+  if(ok){
+    LM_BASE = base; LM_URL = base + "/v1/chat/completions";
+    localStorage.setItem('nexi_lm_base', base);
+    updateConnectUI();
+    const banner = document.getElementById('autoBanner');
+    banner.classList.add('show');
+    setTimeout(()=>banner.classList.remove('show'), 5000);
+  } else {
+    document.getElementById('connectTxt').textContent = "Verbind met Nexi AI";
+    updateConnectUI();
+  }
+}
 
 // ===== REST VAN NEXI =====
 const chatEl = document.getElementById('chat');
@@ -310,11 +293,9 @@ const input = document.getElementById('input');
 const sidebar = document.getElementById('sidebar');
 const chatListEl = document.getElementById('chatList');
 const currentTitleEl = document.getElementById('currentTitle');
-
 function normaal(s){ return (s||"").toLowerCase().trim().replace(/[?!.,;:'"()]/g,"").replace(/\s+/g," "); }
 function netjes(s){
-  let t = (s||"").trim();
-  if(!t) return t;
+  let t = (s||"").trim(); if(!t) return t;
   if(/<[a-z][^>]*>/i.test(t)) return t;
   t = t.charAt(0).toUpperCase() + t.slice(1);
   if(!/[.?!…]$/.test(t)) t += ".";
@@ -330,7 +311,6 @@ function isVerboden(t){
   return false;
 }
 function schoonLijst(arr){ return (arr||[]).filter(x=>x && !isVerboden(x)); }
-
 const DEFAULT_KENNIS = {
   "Hoe oud ben je.": "Ik heb geen leeftijd.",
   "Hoe gaat het.": "Goed! En met jou?",
@@ -350,55 +330,32 @@ const DEFAULT_KENNIS = {
   "Toon een foto.": '<img src="https://picsum.photos/500/300" alt="foto">',
   "Laat een link zien.": 'Kijk hier: <a href="https://example.com" target="_blank">example.com</a>'
 };
-
 let kennis = {};
 try{ kennis = JSON.parse(localStorage.getItem('nexi_kennis') || 'null') || {}; }catch(e){ kennis = {}; }
 if(Object.keys(kennis).length===0){ kennis = {...DEFAULT_KENNIS}; localStorage.setItem('nexi_kennis', JSON.stringify(kennis)); }
 let kennisSchoon = {};
 for(const k in kennis){ if(isVerboden(kennis[k]) || isVerboden(k)) continue; kennisSchoon[netjes(k)] = netjes(kennis[k]); }
 kennis = kennisSchoon; localStorage.setItem('nexi_kennis', JSON.stringify(kennis));
-
 let geleerd = {};
 try{ geleerd = JSON.parse(localStorage.getItem('nexi_geleerd') || '{}') || {}; }catch(e){ geleerd = {}; }
 let geleerdSchoon = {};
 for(const k in geleerd){ if(isVerboden(geleerd[k]) || isVerboden(k)) continue; geleerdSchoon[netjes(k)] = netjes(geleerd[k]); }
 geleerd = geleerdSchoon; localStorage.setItem('nexi_geleerd', JSON.stringify(geleerd));
-
 let laatsteNexiZin = "";
-function alleAntwoordenUitStorage(){
-  return [...schoonLijst(Object.values(kennis)), ...schoonLijst(Object.values(geleerd)), ...schoonLijst(Object.keys(geleerd))];
-}
-function randomUitStorage(){
-  const pool = alleAntwoordenUitStorage();
-  if(!pool.length) return "Heyy!";
-  return pool[Math.floor(Math.random()*pool.length)];
-}
+function alleAntwoordenUitStorage(){ return [...schoonLijst(Object.values(kennis)), ...schoonLijst(Object.values(geleerd)), ...schoonLijst(Object.keys(geleerd))]; }
+function randomUitStorage(){ const pool = alleAntwoordenUitStorage(); if(!pool.length) return "Heyy!"; return pool[Math.floor(Math.random()*pool.length)]; }
 function vindInStorage(tekst){
   const n = normaal(tekst);
   for(const k in kennis){ if(normaal(k)===n && !isVerboden(kennis[k])) return kennis[k]; }
   for(const k in geleerd){ if(normaal(k)===n && !isVerboden(geleerd[k])) return geleerd[k]; }
   return null;
 }
-
 async function vraagAanLM(tekst){
   if(!LM_URL) return null;
   try{
     const ctrl = new AbortController();
     const timer = setTimeout(()=>ctrl.abort(), 90000);
-    const r = await fetch(LM_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model: "local-model",
-        messages: [
-          { role: "system", content: "Je bent Nexi, je praat kort en leuk in het Nederlands. Antwoord altijd met een hoofdletter en een punt aan het eind. Geef geen uitleg over hoe je werkt." },
-          { role: "user", content: tekst }
-        ],
-        temperature: 0.7,
-        max_tokens: 200
-      }),
-      signal: ctrl.signal
-    });
+    const r = await fetch(LM_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model: "local-model", messages: [{ role: "system", content: "Je bent Nexi, je praat kort en leuk in het Nederlands. Antwoord altijd met een hoofdletter en een punt aan het eind. Geef geen uitleg over hoe je werkt." }, { role: "user", content: tekst }], temperature: 0.7, max_tokens: 200 }), signal: ctrl.signal });
     clearTimeout(timer);
     const data = await r.json();
     let ant = data.choices?.[0]?.message?.content?.trim();
@@ -406,9 +363,7 @@ async function vraagAanLM(tekst){
     return netjes(ant);
   }catch(e){ return null; }
 }
-
-let laatsteBegroeting = "";
-let typeTimer = null;
+let laatsteBegroeting = ""; let typeTimer = null;
 function kiesBegroeting(){
   const uur = new Date().getHours();
   const algemeen = ["Wat houdt je bezig?","Hoe kan ik je helpen?","Hallo, waar kan ik je mee helpen?","Hey! Wat gaan we doen?","Wat wil je weten?","Vertel, ik ben er!","Wat speelt er vandaag?","Waar heb je zin in?","Hoi! Wat kan ik voor je doen?","Zin om te kletsen?"];
@@ -421,69 +376,45 @@ function kiesBegroeting(){
   else if(uur >= 18 || uur < 5) pool = [...avond, ...algemeen];
   pool = pool.filter(x=>x !== laatsteBegroeting);
   const gekozen = pool[Math.floor(Math.random()*pool.length)];
-  laatsteBegroeting = gekozen;
-  return gekozen;
+  laatsteBegroeting = gekozen; return gekozen;
 }
 function typeBegroeting(el, tekst){
   if(typeTimer) clearInterval(typeTimer);
-  el.innerHTML = "";
-  let i = 0;
-  const cursor = document.createElement('span');
-  cursor.className = 'cursor';
-  el.appendChild(cursor);
-  typeTimer = setInterval(()=>{
-    i++;
-    el.innerHTML = "";
-    el.appendChild(document.createTextNode(tekst.slice(0,i)));
-    el.appendChild(cursor);
-    if(i >= tekst.length){ clearInterval(typeTimer); setTimeout(()=>{ cursor.style.opacity = '0'; }, 900); }
-  }, 38);
+  el.innerHTML = ""; let i = 0;
+  const cursor = document.createElement('span'); cursor.className = 'cursor'; el.appendChild(cursor);
+  typeTimer = setInterval(()=>{ i++; el.innerHTML = ""; el.appendChild(document.createTextNode(tekst.slice(0,i))); el.appendChild(cursor); if(i >= tekst.length){ clearInterval(typeTimer); setTimeout(()=>{ cursor.style.opacity = '0'; }, 900); } }, 38);
 }
 function toonLeegScherm(){
   const begroeting = kiesBegroeting();
   chatEl.innerHTML = `<div class="empty"><img src="logo.png" alt="Nexi" onerror="this.style.display='none'"><h2 id="greetTitle"></h2></div>`;
   typeBegroeting(document.getElementById('greetTitle'), begroeting);
 }
-
 function escapeHtml(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 function maakLinksKlikbaar(tekst){
   let html = escapeHtml(tekst);
   html = html.replace(/(https?:\/\/[^\s<>"']+\.(?:png|jpg|jpeg|gif|webp|avif))/gi, '<br><img src="$1" alt="afbeelding"><br>');
-  html = html.replace(/(https?:\/\/[^\s<>"']+)/gi, (m)=>{
-    if(m.includes("<img")) return m;
-    return `<a href="${m}" target="_blank" rel="noopener">${m}</a>`;
-  });
+  html = html.replace(/(https?:\/\/[^\s<>"']+)/gi, (m)=>{ if(m.includes("<img")) return m; return `<a href="${m}" target="_blank" rel="noopener">${m}</a>`; });
   return html;
 }
 function renderInBubble(bubbleEl, tekst){
   const bevatHtml = /<(img|a|div|span|button|video|iframe|h[1-4]|p|b|i|ul|ol|li|br|table)\b/i.test(tekst);
-  if(bevatHtml){
-    let schoon = tekst.replace(/<script[\s\S]*?<\/script>/gi,"").replace(/on\w+\s*=/gi,"");
-    bubbleEl.innerHTML = schoon;
-  } else {
-    bubbleEl.innerHTML = maakLinksKlikbaar(tekst);
-  }
+  if(bevatHtml){ let schoon = tekst.replace(/<script[\s\S]*?<\/script>/gi,"").replace(/on\w+\s*=/gi,""); bubbleEl.innerHTML = schoon; }
+  else { bubbleEl.innerHTML = maakLinksKlikbaar(tekst); }
 }
-
 let chats = [];
 try{ chats = JSON.parse(localStorage.getItem('nexi_chats') || '[]'); }catch(e){ chats=[]; }
 let currentId = localStorage.getItem('nexi_current') || null;
 let filter = "";
-function opslaanChats(){
-  localStorage.setItem('nexi_chats', JSON.stringify(chats));
-  localStorage.setItem('nexi_current', currentId || "");
-}
+function opslaanChats(){ localStorage.setItem('nexi_chats', JSON.stringify(chats)); localStorage.setItem('nexi_current', currentId || ""); }
 function maakChat(){
   const c = { id: Date.now().toString(), title:"Nieuwe chat", messages:[], created: Date.now() };
   chats.unshift(c); currentId=c.id; opslaanChats(); renderChatList(); renderChat(); return c;
 }
 function huidigeChat(){ return chats.find(c=>c.id===currentId) || null; }
 function renderChatList(){
-  const q = normaal(filter);
-  chatListEl.innerHTML="";
+  const q = normaal(filter); chatListEl.innerHTML="";
   chats.filter(c=> !q || normaal(c.title).includes(q) || c.messages.some(m=>normaal(m.tekst).includes(q))).forEach(c=>{
-    const div=document.createElement('div');
-    div.className='chat-item'+(c.id===currentId?' active':'');
+    const div=document.createElement('div'); div.className='chat-item'+(c.id===currentId?' active':'');
     const last = c.messages[c.messages.length-1]?.tekst || "Nog geen berichten";
     div.innerHTML=`<div class="dot">💬</div><div class="meta"><b></b><i></i></div><button class="del">×</button>`;
     div.querySelector('b').textContent=c.title;
@@ -500,22 +431,17 @@ function voegBerichtUI(tekst, wie){
   const avatarHtml = wie==='bot' ? `<div class="avatar"><img src="logo.png" alt="" onerror="this.parentElement.textContent='✦'"></div>` : `<div class="avatar">🙂</div>`;
   row.innerHTML=`${avatarHtml}<div><div class="bubble"></div><div class="time">${tijd}</div></div>`;
   const bubble=row.querySelector('.bubble');
-  if(wie==='bot') renderInBubble(bubble, tekst);
-  else bubble.innerHTML = maakLinksKlikbaar(tekst);
+  if(wie==='bot') renderInBubble(bubble, tekst); else bubble.innerHTML = maakLinksKlikbaar(tekst);
   chatEl.appendChild(row); chatEl.scrollTop=chatEl.scrollHeight;
 }
 function renderChat(){
   const c=huidigeChat(); if(!c) return;
-  currentTitleEl.textContent=c.title;
-  chatEl.innerHTML="";
+  currentTitleEl.textContent=c.title; chatEl.innerHTML="";
   if(!c.messages.length){ toonLeegScherm(); return; }
   c.messages.forEach(m=>voegBerichtUI(m.tekst, m.wie));
   if(c.messages.length) laatsteNexiZin = [...c.messages].reverse().find(m=>m.wie==='bot')?.tekst || "";
 }
-function toonTyping(){
-  const t=document.createElement('div'); t.className='typing'; t.id='typing'; t.innerHTML='<i></i><i></i><i></i>';
-  chatEl.appendChild(t); chatEl.scrollTop=chatEl.scrollHeight;
-}
+function toonTyping(){ const t=document.createElement('div'); t.className='typing'; t.id='typing'; t.innerHTML='<i></i><i></i><i></i>'; chatEl.appendChild(t); chatEl.scrollTop=chatEl.scrollHeight; }
 function verbergTyping(){ document.getElementById('typing')?.remove(); }
 function leerStil(gebruikerTekst){
   if(!laatsteNexiZin || !gebruikerTekst.trim()) return;
@@ -525,7 +451,6 @@ function leerStil(gebruikerTekst){
   geleerd[netjes(laatsteNexiZin)]=netjes(gebruikerTekst.trim());
   localStorage.setItem('nexi_geleerd', JSON.stringify(geleerd));
 }
-
 form.addEventListener('submit', async (e)=>{
   e.preventDefault();
   const tekst=input.value.trim(); if(!tekst) return;
@@ -535,26 +460,18 @@ form.addEventListener('submit', async (e)=>{
   c.messages.push({wie:'me', tekst}); input.value="";
   if(c.title==="Nieuwe chat") c.title=netjes(tekst.slice(0,32));
   voegBerichtUI(tekst,'me'); opslaanChats(); renderChatList();
-  leerStil(tekst);
-  toonTyping();
-
+  leerStil(tekst); toonTyping();
   let antwoord = vindInStorage(tekst);
   if(!antwoord){
     antwoord = await vraagAanLM(tekst);
-    if(antwoord){
-      kennis[netjes(tekst)] = antwoord;
-      localStorage.setItem('nexi_kennis', JSON.stringify(kennis));
-    }
+    if(antwoord){ kennis[netjes(tekst)] = antwoord; localStorage.setItem('nexi_kennis', JSON.stringify(kennis)); }
   }
   if(!antwoord) antwoord = randomUitStorage();
   if(isVerboden(antwoord)) antwoord = randomUitStorage();
-
-  verbergTyping();
-  laatsteNexiZin=antwoord;
+  verbergTyping(); laatsteNexiZin=antwoord;
   c.messages.push({wie:'bot', tekst:antwoord});
   voegBerichtUI(antwoord,'bot'); opslaanChats(); renderChatList();
 });
-
 function updateMenuState(){
   const dicht = sidebar.classList.contains('collapsed') || sidebar.classList.contains('hidden');
   document.body.classList.toggle('menu-dicht', dicht);
@@ -564,28 +481,19 @@ document.getElementById('closeSide').onclick=()=>{
   else { sidebar.classList.add('collapsed'); sidebar.classList.remove('hidden'); }
   updateMenuState();
 };
-document.getElementById('openSide').onclick=()=>{
-  sidebar.classList.remove('hidden');
-  sidebar.classList.remove('collapsed');
-  updateMenuState();
-};
+document.getElementById('openSide').onclick=()=>{ sidebar.classList.remove('hidden'); sidebar.classList.remove('collapsed'); updateMenuState(); };
 document.getElementById('newChatBtn').onclick=()=>{
-  maakChat();
-  sidebar.classList.remove('hidden');
-  sidebar.classList.remove('collapsed');
-  updateMenuState();
+  maakChat(); sidebar.classList.remove('hidden'); sidebar.classList.remove('collapsed'); updateMenuState();
   if(window.innerWidth<820) sidebar.classList.add('hidden');
 };
 document.getElementById('searchChat').addEventListener('input',(e)=>{ filter=e.target.value; renderChatList(); });
-
 if(!chats.length) maakChat();
 else { if(!huidigeChat()) currentId=chats[0].id; opslaanChats(); renderChatList(); renderChat(); }
 if(huidigeChat() && !huidigeChat().messages.length){
-  const c=huidigeChat();
-  c.messages.push({wie:'bot', tekst:"Heyy! Wat wil je vragen?"});
-  laatsteNexiZin="Heyy! Wat wil je vragen?"; opslaanChats(); renderChat();
+  const c=huidigeChat(); c.messages.push({wie:'bot', tekst:"Heyy! Wat wil je vragen?"}); laatsteNexiZin="Heyy! Wat wil je vragen?"; opslaanChats(); renderChat();
 }
 updateConnectUI();
+probeerAutoConnect();
 updateMenuState();
 </script>
 </body>
