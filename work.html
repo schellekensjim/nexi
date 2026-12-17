@@ -5,496 +5,201 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nexi Work</title>
 <style>
-  *{box-sizing:border-box}
-  :root{--bg:#0b0714;--app:#141027;--sidebar:#100a20;--card:#241a45;--card2:#1c1433;--purple:#8b5cf6;--text:#f5f3ff;--muted:#a99ec7;--line:rgba(255,255,255,.09);--input:#0f0a1f;--me-bg:linear-gradient(135deg,#7c3aed,#a855f7);--me-text:#fff;--green:#22c55e;--red:#ef4444}
-  @media (prefers-color-scheme: light){:root{--bg:#ede9fe;--app:#ffffff;--sidebar:#f5f3ff;--card:#f1edff;--card2:#e9e2ff;--purple:#7c3aed;--text:#1e1b2e;--muted:#6b648a;--line:rgba(30,20,60,.1);--input:#ffffff;--me-bg:linear-gradient(135deg,#7c3aed,#a855f7);--me-text:#fff}}
-  html,body{margin:0;padding:0;height:100%;width:100%;overflow:hidden}
-  body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);display:flex}
-  .app{width:100vw;height:100dvh;background:var(--app);display:flex;position:relative}
-  aside{width:300px;flex-shrink:0;background:var(--sidebar);border-right:1px solid var(--line);display:flex;flex-direction:column;transition:width .25s ease, margin .25s ease, opacity .2s;overflow:hidden}
-  aside.hidden{margin-left:-300px;opacity:0;pointer-events:none}
-  aside.collapsed{width:76px}
-  aside.collapsed .side-top{flex-direction:column;gap:12px;padding:16px 0 12px;justify-content:flex-start}
-  aside.collapsed .side-top b{display:none}
-  aside.collapsed .close-side{display:none}
-  aside.collapsed .search{display:none}
-  aside.collapsed .new-chat{margin:0 auto 14px;width:48px;height:48px;padding:0;border-radius:50%;display:grid;place-items:center}
-  aside.collapsed .new-chat .new-text{display:none}
-  aside.collapsed .new-chat .new-icon{display:block !important;font-size:22px;line-height:1}
-  aside.collapsed .chat-list{padding:6px 0;align-items:center}
-  aside.collapsed .chat-item{width:48px;height:48px;padding:0;justify-content:center;border-radius:50%;margin:0 auto}
-  aside.collapsed .chat-item .meta{display:none}
-  aside.collapsed .chat-item .del{display:none}
-  aside.collapsed .chat-item .dot{width:48px;height:48px;margin:0;font-size:19px;background:var(--card)}
-  aside.collapsed .chat-item.active{border:2px solid var(--purple);background:var(--card)}
-  .side-top{padding:16px;display:flex;gap:12px;align-items:center}
-  .logo-img{width:40px;height:40px;border-radius:12px;object-fit:cover;flex-shrink:0;background:#2a1f4d;display:block}
-  aside.collapsed .logo-img{width:48px;height:48px;border-radius:14px}
-  .logo-fallback{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#8b5cf6,#d946ef,#6366f1);display:none;place-items:center;font-size:22px;flex-shrink:0;color:white}
-  .side-top b{font-size:19px;white-space:nowrap}
-  .close-side{background:transparent;border:1px solid var(--line);color:var(--text);width:32px;height:32px;border-radius:9px;cursor:pointer;margin-left:auto;flex-shrink:0}
-  .new-chat{margin:0 16px 12px;background:linear-gradient(135deg,#7c3aed,#d946ef);border:0;color:white;padding:12px;border-radius:12px;font-weight:700;cursor:pointer;font-size:14px;white-space:nowrap;overflow:hidden}
-  .new-chat .new-icon{display:none}
-  .search{margin:0 16px 10px;background:var(--input);border:1px solid var(--line);border-radius:999px;padding:10px 14px;display:flex;gap:8px;align-items:center}
-  .search input{border:0;background:transparent;outline:none;color:var(--text);width:100%;font-size:13px}
-  .chat-list{flex:1;overflow-y:auto;padding:6px 10px;display:flex;flex-direction:column;gap:6px}
-  .chat-item{display:flex;gap:10px;align-items:center;padding:11px 10px;border-radius:12px;cursor:pointer;border:1px solid transparent;text-align:left;background:transparent;color:var(--text);width:100%}
-  .chat-item:hover{background:var(--card)}
-  .chat-item.active{background:var(--card);border-color:var(--line)}
-  .chat-item .dot{width:32px;height:32px;border-radius:50%;background:var(--card2);display:grid;place-items:center;flex-shrink:0}
-  .chat-item .meta{flex:1;min-width:0}
-  .chat-item .meta b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .chat-item .meta i{display:block;font-size:12px;color:var(--muted);font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .chat-item .del{opacity:0;background:transparent;border:0;color:var(--muted);cursor:pointer;font-size:18px}
-  .chat-item:hover .del{opacity:1}
-  main{flex:1;display:flex;flex-direction:column;min-width:0;height:100dvh}
-  header{padding:14px 18px;display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);flex-shrink:0;flex-wrap:wrap}
-  .icon-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;font-size:18px;flex-shrink:0}
-  .head-title{flex:1;min-width:120px}
-  .head-title b{font-size:17px}
-  .head-logo{width:32px;height:32px;border-radius:8px;object-fit:cover;display:none}
-  body.menu-dicht .head-logo{display:block}
-  .connect-btn{border:1px solid var(--line);background:var(--card);color:var(--text);padding:9px 14px;border-radius:999px;cursor:pointer;font-weight:700;font-size:13.5px;display:flex;gap:8px;align-items:center;white-space:nowrap}
-  .connect-btn .dot{width:10px;height:10px;border-radius:50%;background:var(--red);flex-shrink:0}
-  .connect-btn.connected{border-color:#22c55e55;background:#22c55e18}
-  .connect-btn.connected .dot{background:var(--green);box-shadow:0 0 0 4px #22c55e22}
-  .auto-banner{display:none;background:#22c55e18;border:1px solid #22c55e55;color:#bbf7d0;padding:10px 16px;font-size:13.5px;text-align:center}
-  .auto-banner.show{display:block}
-  #chat{flex:1;overflow-y:auto;padding:24px 28px;display:flex;flex-direction:column;gap:14px}
-  .row{display:flex;gap:10px;max-width:72%;animation:in .25s ease both}
-  .row.me{margin-left:auto;flex-direction:row-reverse}
-  .avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px;flex-shrink:0;background:var(--card);overflow:hidden}
-  .avatar img{width:100%;height:100%;object-fit:cover}
-  .bubble{padding:12px 15px;border-radius:18px;line-height:1.55;font-size:15px;word-break:break-word;overflow-wrap:anywhere}
-  .row.bot .bubble{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
-  .row.me .bubble{background:var(--me-bg);color:var(--me-text);border-bottom-right-radius:6px}
-  .bubble img{max-width:100%;border-radius:12px;display:block;margin:8px 0}
-  .bubble a{color:#c4b5fd;font-weight:600;word-break:break-all}
-  .row.me .bubble a{color:white;text-decoration:underline}
-  .bubble iframe{width:100%;max-width:520px;height:300px;border:0;border-radius:12px;margin:8px 0;background:#000}
-  .bubble video{max-width:100%;border-radius:12px;margin:8px 0}
-  .time{font-size:11px;color:var(--muted);margin-top:5px}
-  .row.me .time{text-align:right}
-  .typing{display:none;align-items:center;gap:6px;padding:13px 15px;background:var(--card);border:1px solid var(--line);border-radius:18px;border-bottom-left-radius:6px;width:fit-content}
-  .typing i{width:7px;height:7px;background:var(--purple);border-radius:50%;animation:b 1s infinite}
-  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
-  @keyframes b{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-4px);opacity:1}}
-  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-  form{display:flex;gap:10px;padding:14px 18px;border-top:1px solid var(--line);flex-shrink:0}
-  input#input{flex:1;background:var(--input);border:1px solid var(--line);color:var(--text);padding:14px 16px;border-radius:999px;outline:none;font-size:15px}
-  input#input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #8b5cf633}
-  .send{width:50px;height:50px;border:0;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#d946ef);font-size:20px;cursor:pointer;flex-shrink:0;color:white}
-  .empty{margin:auto;text-align:center;color:var(--muted);max-width:560px;padding:20px}
-  .empty img{width:84px;height:84px;border-radius:22px;object-fit:cover;margin-bottom:14px;animation:pop .5s ease both}
-  @keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
-  .empty h2{color:var(--text);margin:0;font-size:30px;font-weight:750;line-height:1.25;min-height:78px}
-  .empty h2 .cursor{display:inline-block;width:3px;height:30px;background:var(--purple);vertical-align:-5px;margin-left:3px;animation:blink .8s infinite;border-radius:2px}
-  @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
-  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;z-index:100;padding:16px}
-  .modal-bg.open{display:grid}
-  .modal{background:var(--app);border:1px solid var(--line);border-radius:20px;padding:22px;width:100%;max-width:440px;box-shadow:0 20px 60px rgba(0,0,0,.4);animation:pop .25s ease both}
-  .modal h3{margin:0 0 6px;font-size:20px}
-  .modal p{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.5}
-  .modal p b{color:var(--text)}
-  .modal input{width:100%;background:var(--input);border:1px solid var(--line);color:var(--text);padding:14px 14px;border-radius:12px;outline:none;font-size:15px;font-family:monospace}
-  .modal input:focus{border-color:var(--purple)}
-  .modal .hint{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
-  .modal .hint code{background:var(--card);padding:2px 6px;border-radius:6px;color:var(--text);font-size:12px}
-  .modal-status{margin:12px 0 0;font-size:13.5px;min-height:20px}
-  .modal-status.err{color:var(--red)}
-  .modal-status.ok{color:var(--green)}
-  .modal-btns{display:flex;gap:10px;margin-top:16px}
-  .modal-btns button{flex:1;padding:12px;border-radius:12px;cursor:pointer;font-weight:700;border:0;font-size:14px}
-  .btn-primary{background:linear-gradient(135deg,#7c3aed,#d946ef);color:white}
-  .btn-ghost{background:var(--card);color:var(--text);border:1px solid var(--line)}
-  .btn-danger{background:#ef444418;color:#ef4444;border:1px solid #ef444433}
-  @media(max-width:820px){
-    aside{position:absolute;left:0;top:0;bottom:0;z-index:20;box-shadow:20px 0 60px rgba(0,0,0,.35)}
-    aside.collapsed{width:300px}
-    aside.collapsed .side-top{flex-direction:row;padding:16px}
-    aside.collapsed .side-top b{display:block}
-    aside.collapsed .search{display:flex}
-    aside.collapsed .chat-item .meta{display:block}
-    aside.collapsed .chat-item .del{display:block}
-    aside.collapsed .new-chat span{display:block}
-    aside.collapsed .close-side{display:block}
-    aside.collapsed .new-chat{width:auto;height:auto;padding:12px;border-radius:12px;display:block}
-    aside.collapsed .new-chat .new-text{display:block}
-    aside.collapsed .new-chat .new-icon{display:none !important}
-    aside.collapsed .chat-item{width:100%;height:auto;padding:11px 10px;justify-content:flex-start;border-radius:12px}
-    aside.collapsed .chat-item .dot{width:32px;height:32px}
-    .row{max-width:92%}
-    #chat{padding:16px}
-    .empty h2{font-size:24px;min-height:64px}
-    .connect-btn span.txt{display:none}
-  }
+*{box-sizing:border-box}
+:root{--bg:#0b0714;--app:#141027;--side:#100a20;--card:#241a45;--card2:#1c1433;--purple:#8b5cf6;--text:#f5f3ff;--muted:#a99ec7;--line:rgba(255,255,255,.09);--input:#0f0a1f}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);display:flex;height:100dvh;overflow:hidden}
+aside{width:300px;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;flex-shrink:0}
+aside h1{font-size:20px;padding:16px;margin:0}
+aside h1 span{font-size:13px;color:var(--muted);display:block;font-weight:400}
+button{cursor:pointer}
+.new{margin:0 16px 10px;background:linear-gradient(135deg,#7c3aed,#d946ef);border:0;color:#fff;padding:12px;border-radius:12px;font-weight:700}
+.workbtn{margin:0 16px 12px;background:var(--card);border:1px solid var(--line);color:var(--text);padding:11px;border-radius:12px;font-weight:700}
+.list{flex:1;overflow:auto;padding:6px 10px;display:flex;flex-direction:column;gap:6px}
+.item{display:flex;justify-content:space-between;align-items:center;padding:11px;border-radius:12px;cursor:pointer;background:transparent;border:1px solid transparent;color:var(--text);width:100%;text-align:left}
+.item.active,.item:hover{background:var(--card)}
+.item b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.item i{font-size:12px;color:var(--muted);font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+main{flex:1;display:flex;flex-direction:column;min-width:0}
+header{padding:14px 18px;display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);flex-wrap:wrap}
+header b{flex:1}
+.pill{border:1px solid var(--line);background:var(--card);color:var(--text);padding:9px 13px;border-radius:999px;font-weight:700;font-size:13px}
+.pill.on{background:#22c55e22;border-color:#22c55e66}
+#chat{flex:1;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;max-width:75%}
+.row.me{margin-left:auto}
+.bub{padding:12px 15px;border-radius:18px;line-height:1.5;font-size:15px;background:var(--card);border:1px solid var(--line);white-space:pre-wrap;word-break:break-word}
+.row.me .bub{background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff}
+.addbtn{margin-top:8px;background:#fff;color:#4c1d95;border:0;padding:8px 12px;border-radius:999px;font-weight:700;font-size:13px}
+form{display:flex;gap:10px;padding:14px;border-top:1px solid var(--line)}
+input#v{flex:1;background:var(--input);border:1px solid var(--line);color:var(--text);padding:14px;border-radius:999px;outline:none;font-size:15px}
+.send{width:50px;height:50px;border:0;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#d946ef);color:#fff;font-size:20px}
+.panel{display:none;padding:16px;border-top:1px solid var(--line);background:var(--side)}
+.panel.open{display:block}
+.panel textarea{width:100%;height:220px;background:var(--input);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;font-family:monospace;font-size:13px}
+.panel .row2{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.panel .row2 button{background:var(--card);border:1px solid var(--line);color:var(--text);padding:10px 14px;border-radius:10px;font-weight:700}
+.panel .row2 button.primary{background:linear-gradient(135deg,#7c3aed,#d946ef);border:0;color:#fff}
+small{color:var(--muted)}
+@media(max-width:800px){aside{display:none}.row{max-width:92%}}
 </style>
 </head>
 <body>
-<div class="app">
-  <aside id="sidebar">
-    <div class="side-top">
-      <img src="logo.png" alt="Nexi" class="logo-img" onerror="this.style.display='none';document.getElementById('logoFallback').style.display='grid'">
-      <div class="logo-fallback" id="logoFallback">✦</div>
-      <div><b>Nexi</b></div>
-      <button class="close-side" id="closeSide" title="Inklappen naar iconen">‹</button>
-    </div>
-    <button class="new-chat" id="newChatBtn"><span class="new-text">＋ Nieuwe chat</span><span class="new-icon">＋</span></button>
-    <div class="search">🔍 <input id="searchChat" placeholder="Zoek in chats…"></div>
-    <div class="chat-list" id="chatList"></div>
-  </aside>
-  <main>
-    <header>
-      <button class="icon-btn" id="openSide" title="Menu openen">☰</button>
-      <img src="logo.png" alt="" class="head-logo" onerror="this.style.display='none'">
-      <div class="head-title"><b id="currentTitle">Nieuwe chat</b></div>
-      <button class="connect-btn" id="connectBtn"><span class="dot"></span><span class="txt" id="connectTxt">Verbind met Nexi AI</span></button>
-    </header>
-    <div class="auto-banner" id="autoBanner">✅ Automatisch verbonden met Nexi AI via de link!</div>
-    <div id="chat"></div>
-    <form id="form">
-      <input id="input" placeholder="Typ iets tegen Nexi…" autocomplete="off">
-      <button class="send" type="submit">↑</button>
-    </form>
-  </main>
+<aside>
+<h1>✦ Nexi Work <span>antwoorden uit work.txt</span></h1>
+<button class="new" onclick="nieuweChat()">＋ Nieuwe chat</button>
+<button class="workbtn" onclick="toggleWork()">📄 work.txt bewerken (<span id="teller">0</span> regels)</button>
+<div class="list" id="lijst"></div>
+</aside>
+<main>
+<header>
+<b id="titel">Nieuwe chat</b>
+<button class="pill" id="macBtn" onclick="toggleMac()">💻 Mac Mode: uit</button>
+<button class="pill" onclick="toggleWork()">📄 work.txt</button>
+</header>
+<div id="chat"></div>
+<div class="panel" id="panel">
+<b>work.txt — elke regel is: vraag = antwoord</b><br><small>Voorbeeld: hoe maak ik een planning = eerst alles opschrijven, dan klein maken, dan beginnen.</small><br><br>
+<textarea id="workInput"></textarea>
+<div class="row2">
+<button class="primary" onclick="opslaanWork()">Opslaan</button>
+<button onclick="herstelWork()">Herstel standaard</button>
+<button onclick="toggleWork()">Sluiten</button>
 </div>
-
-<div class="modal-bg" id="modalBg">
-  <div class="modal">
-    <h3 id="modalTitle">Verbind met Nexi AI</h3>
-    <p id="modalDesc">Plak hier de code die je in Terminal ziet bij je tunnel.</p>
-    <input id="codeInput" placeholder="bijv. 3e02083f58c1fc" autocomplete="off" spellcheck="false">
-    <div class="hint">Je kan ook de hele link plakken:<br><code>https://3e02083f58c1fc.app.lhr.life</code><br><br>De code staat in Terminal bovenaan, voor <code>.app.lhr.life</code></div>
-    <div class="modal-status" id="modalStatus"></div>
-    <div class="modal-btns">
-      <button class="btn-ghost" id="cancelBtn">Annuleren</button>
-      <button class="btn-primary" id="doConnectBtn">Verbinden</button>
-    </div>
-    <div class="modal-btns" id="disconnectRow" style="display:none">
-      <button class="btn-danger" id="disconnectBtn" style="width:100%">Verbinding verbreken</button>
-    </div>
-  </div>
+<p><small id="workStatus"></small></p>
 </div>
-
+<form onsubmit="stuur(event)">
+<input id="v" placeholder="Typ iets voor werk / school…" autocomplete="off">
+<button class="send" type="submit">↑</button>
+</form>
+</main>
 <script>
-let LM_BASE = localStorage.getItem('nexi_lm_base') || "";
-let LM_URL = LM_BASE ? LM_BASE + "/v1/chat/completions" : "";
+let DEFAULT_WORK = `hoe maak ik een planning = Eerst alles opschrijven, dan in kleine stapjes knippen, dan het kleinste stapje eerst doen. Zet er ook pauzes bij!
+hoe begin ik met huiswerk = Begin met 5 minuten. Zet een timer. Begin met het makkelijkste, dan ben je al begonnen en dat helpt!
+ik heb geen zin in huiswerk = Dat is normaal! Begin met 5 minuten. Vaak gaat het daarna vanzelf. En beloon jezelf daarna met iets leuks!
+hoe leer ik voor een toets = Lees eerst alles 1 keer, maak daarna een samenvatting in je eigen woorden, en overhoor jezelf zonder te kijken!
+hoe maak ik een samenvatting = Lees een stukje, doe het boek dicht, schrijf op wat je nog weet in je eigen woorden. Doe dat per stukje!
+hoe onthoud ik dingen beter = Herhaal het na 1 dag, na 3 dagen en na een week. En leg het aan iemand anders uit, dan onthoud je het het best!
+hoe blijf ik gefocust = Zet je telefoon weg, zet een timer op 25 minuten, werk 25 minuten, pauze 5 minuten. Dat heet pomodoro!
+wat is pomodoro = 25 minuten werken, 5 minuten pauze. Na 4 keer een lange pauze van 15 minuten!
+ik ben afgeleid = Leg alles wat afleidt weg, zet 1 ding op je bureau, zet een timer op 10 minuten en begin met alleen dat ene ding!
+hoe maak ik een verslag = Begin met: onderwerp, vraag, wat je hebt gevonden, wat je ervan vindt. Schrijf eerst alles op, maak het daarna netjes!
+hoe begin ik een presentatie = Begin met: hallo, ik ga vertellen over... Zeg daarna 3 dingen die je gaat vertellen. Eindig met: dit was mijn presentatie, zijn er vragen?
+ik ben zenuwachtig voor een presentatie = Dat is normaal! Oefen 3 keer hardop. Adem rustig in en uit. Kijk naar 1 vriendelijk gezicht. Je kan het!
+hoe schrijf ik een mail = Begin met: Beste..., zeg wat je wil in 3 zinnen, eindig met: Met vriendelijke groet, + je naam. Kort is goed!
+hoe schrijf ik een goede zin = 1 zin = 1 idee. Begin met een hoofdletter, eindig met een punt. Lees hem hardop, als hij raar klinkt, maak hem korter!
+hoe maak ik een to-do lijst = Schrijf alles op, kies de 3 belangrijkste, doe die eerst. Streep af wat klaar is, dat voelt super goed!
+ik heb te veel te doen = Schrijf alles op, kies 1 ding dat nu moet, doe alleen dat. De rest mag even wachten. Rustig aan!
+hoe deel ik groot werk op = Knip het in kleine stapjes van max 15 minuten. Doe stapje 1. Dan stapje 2. Zo wordt groot werk klein werk!
+hoe werk ik samen = Verdeel het werk eerlijk, spreek af wie wat doet en wanneer het af moet zijn. Vraag hulp als je vast zit!
+hoe zeg ik dat ik hulp nodig heb = Zeg gewoon: ik snap dit stukje nog niet, kan je me helpen met...? Dat is juist slim, niet dom!
+hoe word ik beter in rekenen = Oefen elke dag 10 minuten, schrijf alle stappen op, en check je antwoord. Fouten maken is hoe je leert!
+hoe word ik beter in taal = Lees elke dag 10 minuten, schrijf elke dag 5 zinnen, en leer elke dag 5 nieuwe woorden!
+hoe word ik beter in engels = Kijk een serie met Engelse ondertiteling, leer 5 woorden per dag, en praat hardop in het Engels, ook al is het gek!
+hoe maak ik een werkstuk = Kies een onderwerp, zoek 3 bronnen, maak een plan met hoofdstukken, schrijf per hoofdstuk, maak het daarna netjes met plaatjes!
+wat is een bron = Een bron is waar je iets hebt gevonden, zoals een boek of een website. Schrijf op welke bronnen je hebt gebruikt!
+hoe citeer ik een bron = Schrijf op: wie, wat, waar en wanneer. Bijvoorbeeld: Auteur, Titel, Website, Datum dat je het hebt bekeken!
+hoe maak ik een powerpoint = Max 5 woorden per slide, 1 plaatje per slide, groot lettertype. Jij vertelt het verhaal, niet de slide!
+hoe maak ik een mooie slide = 1 idee per slide, groot lettertype, 1 plaatje, veel witruimte. Minder is meer!
+hoe leer ik woorden = Schrijf het woord 3 keer, zeg het hardop, maak er een zin mee, en overhoor jezelf de volgende dag nog een keer!
+hoe leer ik topografie = Kijk naar de kaart, wijs aan en zeg hardop waar het is. Doe het 3 keer per dag, elke dag een beetje!
+hoe bereid ik me voor op een toets = Maak 3 dagen van tevoren een plan, leer elke dag een stukje, slaap goed, en eet een goed ontbijt op de dag zelf!
+ik snap de uitleg niet = Lees de uitleg nog 1 keer langzaam, schrijf op welk stukje je niet snapt, en vraag dat stukje aan je docent of aan mij!
+wat moet ik doen als ik vast zit = Stop 2 minuten, drink water, lees de vraag nog een keer, begin met wat je WEL weet. Vraag daarna hulp!
+hoe houd ik mijn bureau netjes = Alleen wat je nu nodig hebt op je bureau. Rest in je tas of lade. Ruim elke dag 2 minuten op!
+hoe ruim ik mijn tas op = Haal alles eruit, gooi afval weg, leg alleen terug wat je morgen nodig hebt. Klaar!
+hoe plan ik mijn week = Kijk zondag wat je die week moet doen, zet het per dag in je agenda, laat ook vrije tijd over!
+hoe gebruik ik mijn agenda = Schrijf er meteen in als je iets moet doen, met datum en tijd. Kijk hem elke ochtend en elke avond even na!
+ik ben mijn huiswerk vergeten = Zeg het eerlijk tegen je docent, maak het alsnog zo snel mogelijk, en zet het voortaan meteen in je agenda!
+ik ben te laat met werk = Stuur een korte mail: sorry, het lukt me vandaag niet, ik lever het morgen in. En lever het dan ook echt morgen in!
+hoe zeg ik sorry voor te laat werk = Sorry, ik ben te laat met mijn werk. Ik lever het morgen in. Dank voor je begrip!
+hoe schrijf ik een inleiding = Begin met: In dit verslag ga ik vertellen over... Daarna: eerst vertel ik over..., daarna over..., en ik eindig met...!
+hoe schrijf ik een slot = Herhaal kort wat je hebt verteld, en zeg wat je ervan vindt. Eindig met: Daarom vind ik...!
+hoe maak ik een conclusie = Zeg kort: wat was de vraag, wat heb je gevonden, en wat is je antwoord. 3 tot 5 zinnen is genoeg!
+wat is een hypothese = Een hypothese is een gokje vooraf: ik denk dat... Daarna ga je checken of het klopt!
+wat is een onderzoeksvraag = Een onderzoeksvraag is de vraag die je wil beantwoorden met je werkstuk. Bijvoorbeeld: waarom...?
+hoe zoek ik goede informatie = Zoek op 2 plekken, check of ze hetzelfde zeggen, kijk wie het heeft geschreven, en of het recent is!
+is wikipedia betrouwbaar = Wikipedia is een goed begin, maar check altijd ook een tweede bron. Gebruik hem om te snappen, niet als enige bron!
+hoe voorkom ik plagiaat = Schrijf alles in je eigen woorden. Als je iets letterlijk overneemt, zet het tussen aanhalingstekens en zet erbij waar je het vandaan hebt!
+hoe maak ik een mindmap = Schrijf je onderwerp in het midden, teken takken met ideeën eromheen, en teken kleinere takken met voorbeelden!
+hoe brainstorm ik = Schrijf 5 minuten alles op wat in je opkomt, niks is fout. Kies daarna de 3 beste ideeën!
+hoe kies ik een onderwerp = Kies iets wat je zelf interessant vindt, niet te groot en niet te klein. Kan je er 3 dingen over vertellen? Dan is het goed!
+hoe maak ik een planning voor een werkstuk = Dag 1: onderwerp + bronnen, Dag 2: plan + hoofdstuk 1, Dag 3: hoofdstuk 2, Dag 4: netjes maken + plaatjes, Dag 5: nakijken!
+hoe controleer ik mijn werk = Lees het hardop, check hoofdletters en punten, check of je alle vragen hebt beantwoord, laat iemand anders het ook even lezen!
+ik heb dyslexie wat nu = Gebruik een groter lettertype, lees hardop, gebruik spellingscontrole, en vraag extra tijd als je die nodig hebt. Je bent niet dom, je leert anders!
+ik vind school stom = Dat mag je vinden! Zoek 1 ding dat je wel leuk vindt, en begin daarmee. En praat erover met iemand die je vertrouwt!
+ik ben moe op school = Drink water, ga op tijd naar bed, en neem een korte pauze als je kan. Te weinig slaap maakt alles moeilijker!
+hoeveel slaap heb ik nodig = De meeste kinderen hebben 9 tot 11 uur slaap nodig. Ga dus op tijd naar bed, ook al is het saai!
+hoe word ik wakker = Zet je wekker iets verder weg, zodat je moet opstaan. Drink water en doe je gordijnen open!
+wat eet ik voor ontbijt = Iets met energie: brood met kaas, yoghurt met fruit, of havermout. Sla ontbijt niet over!
+hoe blijf ik rustig bij een toets = Adem 3 keer rustig in en uit, lees eerst alle vragen, begin met de makkelijkste. Je kan het!
+wat als ik een black-out heb bij een toets = Sla die vraag even over, doe een andere vraag, kom later terug. Je weet meer dan je denkt!
+hoe leer ik een lange tekst = Knip hem in stukjes, leer stukje 1, dan stukje 2, dan 1+2 samen. Zo bouw je het op!
+hoe onthoud ik een datum = Maak er een verhaaltje van, of een rijmpje. Of koppel hem aan iets wat je al weet, zoals je verjaardag!
+hoe maak ik flashcards = Vraag op de voorkant, antwoord op de achterkant. Schud ze, overhoor jezelf, leg de goede apart, herhaal de foute!
+wat is een goede leerplek = Rustig, licht, alleen je spullen voor dat ene vak. Geen tv, geen telefoon op je bureau!
+mag ik muziek aan tijdens leren = Als het helpt zonder tekst, mag het. Met tekst leidt het meestal af. Probeer het 1 keer en kijk wat voor jou werkt!
+hoe lang moet ik leren = Liever elke dag 20 minuten dan 1 keer 3 uur. Kort en vaak werkt het best!
+ik heb morgen een toets help = Oké, rustig! Lees nu 1 keer alles, maak een mini-samenvatting van 10 zinnen, overhoor jezelf 1 keer, en ga op tijd naar bed!
+hoe maak ik een goede vraag aan mijn docent = Zeg wat je al hebt geprobeerd, en welk stukje je niet snapt. Bijvoorbeeld: ik snap tot hier, maar dit stukje niet. Kan u dat uitleggen?
+hoe bedank ik iemand voor hulp = Dankjewel voor je hulp met...! Daar ben ik echt mee geholpen. Kort en aardig is perfect!
+hoe geef ik een compliment = Zeg wat je goed vindt en waarom. Bijvoorbeeld: je presentatie was super duidelijk, want je praatte rustig!
+hoe ga ik om met kritiek = Luister, vraag: wat kan ik beter doen? Kies 1 ding om te verbeteren. Kritiek is om te groeien, niet om je rot te voelen!
+ik heb ruzie met een klasgenoot = Praat rustig, zeg wat je voelt zonder te schelden, luister ook naar de ander, en vraag een docent om te helpen als het niet lukt!
+ik word gepest = Dat is niet jouw schuld. Vertel het meteen aan een volwassene die je vertrouwt. Je hoeft dit niet alleen op te lossen!
+ik voel me niet goed op school = Vertel het aan iemand die je vertrouwt, zoals je ouders of een docent. Je hoeft je niet zo te blijven voelen. Ik ben er ook voor je!
+`;
 
-function normaliseerCode(raw){
-  let t = (raw||"").trim();
-  if(!t) return "";
-  t = t.replace(/\/v1\/.*$/,"").replace(/\/$/,"");
-  if(t.startsWith("http://") || t.startsWith("https://")){
-    try{ const u = new URL(t); return "https://" + u.hostname; }catch(e){ return ""; }
-  }
-  if(t.includes(".")){ return "https://" + t.replace(/^https?:\/\//,"").split("/")[0]; }
-  return "https://" + t + ".app.lhr.life";
+let workTekst = localStorage.getItem('nexi_work_txt') || DEFAULT_WORK;
+let workMap = {};
+function parseWork(){
+  workMap = {};
+  workTekst.split('\n').forEach(l=>{
+    let p = l.split(' = ');
+    if(p.length>=2){ workMap[p[0].trim().toLowerCase()] = p.slice(1).join(' = ').trim(); }
+  });
+  document.getElementById('teller').textContent = Object.keys(workMap).length;
 }
-function updateConnectUI(){
-  const btn = document.getElementById('connectBtn');
-  const txt = document.getElementById('connectTxt');
-  if(LM_BASE){ btn.classList.add('connected'); txt.textContent = "Nexi AI verbonden"; }
-  else { btn.classList.remove('connected'); txt.textContent = "Verbind met Nexi AI"; }
-}
-async function testVerbinding(base){
-  try{
-    const ctrl = new AbortController();
-    const timer = setTimeout(()=>ctrl.abort(), 15000);
-    const r = await fetch(base + "/v1/models", { signal: ctrl.signal });
-    clearTimeout(timer);
-    return r.ok;
-  }catch(e){ return false; }
-}
-
-const modalBg = document.getElementById('modalBg');
-const codeInput = document.getElementById('codeInput');
-const modalStatus = document.getElementById('modalStatus');
-const modalTitle = document.getElementById('modalTitle');
-const modalDesc = document.getElementById('modalDesc');
-const disconnectRow = document.getElementById('disconnectRow');
-const doConnectBtn = document.getElementById('doConnectBtn');
-
-function openModal(){
-  if(LM_BASE){
-    modalTitle.textContent = "Nexi AI is verbonden";
-    modalDesc.innerHTML = "Je bent verbonden met:<br><b>" + LM_BASE + "</b><br><br>Wil je een andere code invoeren? Plak hem hieronder.";
-    disconnectRow.style.display = "flex";
-    codeInput.value = ""; codeInput.placeholder = "Nieuwe code...";
-  } else {
-    modalTitle.textContent = "Verbind met Nexi AI";
-    modalDesc.innerHTML = "Plak hier de code die je in Terminal ziet bij je tunnel.";
-    disconnectRow.style.display = "none";
-    codeInput.value = ""; codeInput.placeholder = "bijv. 3e02083f58c1fc";
-  }
-  modalStatus.textContent = ""; modalStatus.className = "modal-status";
-  modalBg.classList.add('open');
-  setTimeout(()=>codeInput.focus(), 50);
-}
-function closeModal(){ modalBg.classList.remove('open'); }
-document.getElementById('connectBtn').onclick = openModal;
-document.getElementById('cancelBtn').onclick = closeModal;
-modalBg.addEventListener('click', (e)=>{ if(e.target===modalBg) closeModal(); });
-document.getElementById('disconnectBtn').onclick = ()=>{
-  LM_BASE = ""; LM_URL = ""; localStorage.removeItem('nexi_lm_base');
-  updateConnectUI();
-  modalStatus.textContent = "Verbinding verbroken."; modalStatus.className = "modal-status ok";
-  setTimeout(closeModal, 800);
-};
-async function doeVerbinden(){
-  const raw = codeInput.value.trim();
-  if(!raw){ modalStatus.textContent = "Voer eerst een code in."; modalStatus.className = "modal-status err"; return; }
-  const base = normaliseerCode(raw);
-  if(!base){ modalStatus.textContent = "Die code snap ik niet."; modalStatus.className = "modal-status err"; return; }
-  doConnectBtn.textContent = "Verbinden..."; doConnectBtn.disabled = true;
-  modalStatus.textContent = "Verbinding testen... (kan even duren, gratis tunnel is soms traag)"; modalStatus.className = "modal-status";
-  const ok = await testVerbinding(base);
-  doConnectBtn.textContent = "Verbinden"; doConnectBtn.disabled = false;
-  if(ok){
-    LM_BASE = base; LM_URL = base + "/v1/chat/completions";
-    localStorage.setItem('nexi_lm_base', base);
-    updateConnectUI();
-    modalStatus.textContent = "Verbonden!"; modalStatus.className = "modal-status ok";
-    setTimeout(closeModal, 900);
-  } else {
-    modalStatus.textContent = "Geen verbinding. Staat LM Studio aan? Is het model geladen met Cmd + R? En staat de tunnel nog open?"; modalStatus.className = "modal-status err";
-  }
-}
-doConnectBtn.onclick = doeVerbinden;
-codeInput.addEventListener('keydown', (e)=>{ if(e.key==="Enter") doeVerbinden(); });
-document.addEventListener('keydown', (e)=>{ if(e.key==="Escape") closeModal(); });
-
-// ===== AUTO-CODE UIT URL: ?code=xxxx =====
-async function probeerAutoConnect(){
-  const params = new URLSearchParams(window.location.search);
-  const autoCode = params.get('code') || params.get('url');
-  if(!autoCode) return;
-  // Als er al een andere verbinding is, vervang hem door de nieuwe uit de link
-  const base = normaliseerCode(autoCode);
-  if(!base) return;
-  document.getElementById('connectTxt').textContent = "Verbinden...";
-  const ok = await testVerbinding(base);
-  if(ok){
-    LM_BASE = base; LM_URL = base + "/v1/chat/completions";
-    localStorage.setItem('nexi_lm_base', base);
-    updateConnectUI();
-    const banner = document.getElementById('autoBanner');
-    banner.classList.add('show');
-    setTimeout(()=>banner.classList.remove('show'), 5000);
-  } else {
-    document.getElementById('connectTxt').textContent = "Verbind met Nexi AI";
-    updateConnectUI();
-  }
-}
-
-// ===== REST VAN NEXI =====
-const chatEl = document.getElementById('chat');
-const form = document.getElementById('form');
-const input = document.getElementById('input');
-const sidebar = document.getElementById('sidebar');
-const chatListEl = document.getElementById('chatList');
-const currentTitleEl = document.getElementById('currentTitle');
-function normaal(s){ return (s||"").toLowerCase().trim().replace(/[?!.,;:'"()]/g,"").replace(/\s+/g," "); }
-function netjes(s){
-  let t = (s||"").trim(); if(!t) return t;
-  if(/<[a-z][^>]*>/i.test(t)) return t;
-  t = t.charAt(0).toUpperCase() + t.slice(1);
-  if(!/[.?!…]$/.test(t)) t += ".";
-  return t;
-}
-function isVerboden(t){
-  const l = (t||"").toLowerCase();
-  if(l.includes("ik leer")) return true;
-  if(l.includes("verzin")) return true;
-  if(l.includes(String.fromCharCode(47)+"leer")) return true;
-  if(l.includes("terwijl we praten")) return true;
-  if(l.includes("leer ik het")) return true;
-  return false;
-}
-function schoonLijst(arr){ return (arr||[]).filter(x=>x && !isVerboden(x)); }
-const DEFAULT_KENNIS = {
-  "Hoe oud ben je.": "Ik heb geen leeftijd.",
-  "Hoe gaat het.": "Goed! En met jou?",
-  "Wie ben je.": "Ik ben Nexi!",
-  "Wat kun je.": "Ik kan kletsen en antwoorden geven.",
-  "Hallo.": "Heyy! Leuk dat je er bent!",
-  "Hey.": "Hey! Wat gaan we doen?",
-  "Doei.": "Doei! Tot snel!",
-  "Dank je.": "Geen probleem!",
-  "Wat is je lievelingskleur.": "Paars, natuurlijk!",
-  "Vertel een grap.": "Waarom ging de computer naar de dokter? Hij had een virus!",
-  "Hoe is het weer.": "Ik hoop dat het zonnig is bij jou!",
-  "Wat doe je.": "Gewoon lekker kletsen met jou.",
-  "Vind je me aardig.": "Ja, zeker!",
-  "Wat is je lievelingseten.": "Pizza, altijd pizza.",
-  "Toon een kat.": '<img src="https://cataas.com/cat" alt="kat">',
-  "Toon een foto.": '<img src="https://picsum.photos/500/300" alt="foto">',
-  "Laat een link zien.": 'Kijk hier: <a href="https://example.com" target="_blank">example.com</a>'
-};
-let kennis = {};
-try{ kennis = JSON.parse(localStorage.getItem('nexi_kennis') || 'null') || {}; }catch(e){ kennis = {}; }
-if(Object.keys(kennis).length===0){ kennis = {...DEFAULT_KENNIS}; localStorage.setItem('nexi_kennis', JSON.stringify(kennis)); }
-let kennisSchoon = {};
-for(const k in kennis){ if(isVerboden(kennis[k]) || isVerboden(k)) continue; kennisSchoon[netjes(k)] = netjes(kennis[k]); }
-kennis = kennisSchoon; localStorage.setItem('nexi_kennis', JSON.stringify(kennis));
-let geleerd = {};
-try{ geleerd = JSON.parse(localStorage.getItem('nexi_geleerd') || '{}') || {}; }catch(e){ geleerd = {}; }
-let geleerdSchoon = {};
-for(const k in geleerd){ if(isVerboden(geleerd[k]) || isVerboden(k)) continue; geleerdSchoon[netjes(k)] = netjes(geleerd[k]); }
-geleerd = geleerdSchoon; localStorage.setItem('nexi_geleerd', JSON.stringify(geleerd));
-let laatsteNexiZin = "";
-function alleAntwoordenUitStorage(){ return [...schoonLijst(Object.values(kennis)), ...schoonLijst(Object.values(geleerd)), ...schoonLijst(Object.keys(geleerd))]; }
-function randomUitStorage(){ const pool = alleAntwoordenUitStorage(); if(!pool.length) return "Heyy!"; return pool[Math.floor(Math.random()*pool.length)]; }
-function vindInStorage(tekst){
-  const n = normaal(tekst);
-  for(const k in kennis){ if(normaal(k)===n && !isVerboden(kennis[k])) return kennis[k]; }
-  for(const k in geleerd){ if(normaal(k)===n && !isVerboden(geleerd[k])) return geleerd[k]; }
+function normaal(s){ return s.toLowerCase().trim().replace(/[?!.,;:'"()]/g,'').replace(/\s+/g,' '); }
+function vindAntwoord(v){
+  let n = normaal(v);
+  for(let k in workMap){ if(normaal(k)===n) return workMap[k]; }
+  for(let k in workMap){ if(n.includes(normaal(k)) || normaal(k).includes(n)) return workMap[k]; }
   return null;
 }
-async function vraagAanLM(tekst){
-  if(!LM_URL) return null;
-  try{
-    const ctrl = new AbortController();
-    const timer = setTimeout(()=>ctrl.abort(), 90000);
-    const r = await fetch(LM_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model: "local-model", messages: [{ role: "system", content: "Je bent Nexi, je praat kort en leuk in het Nederlands. Antwoord altijd met een hoofdletter en een punt aan het eind. Geef geen uitleg over hoe je werkt." }, { role: "user", content: tekst }], temperature: 0.7, max_tokens: 200 }), signal: ctrl.signal });
-    clearTimeout(timer);
-    const data = await r.json();
-    let ant = data.choices?.[0]?.message?.content?.trim();
-    if(!ant || isVerboden(ant)) return null;
-    return netjes(ant);
-  }catch(e){ return null; }
+let chats = JSON.parse(localStorage.getItem('nexi_work_chats')||'[]');
+let currentId = localStorage.getItem('nexi_work_current')||null;
+let mac = false;
+function save(){ localStorage.setItem('nexi_work_chats', JSON.stringify(chats)); localStorage.setItem('nexi_work_current', currentId||''); localStorage.setItem('nexi_work_txt', workTekst); }
+function nieuweChat(){ let c={id:Date.now().toString(), title:'Nieuwe chat', msgs:[]}; chats.unshift(c); currentId=c.id; save(); renderLijst(); renderChat(); }
+function huidig(){ return chats.find(c=>c.id===currentId)||null; }
+function renderLijst(){ let el=document.getElementById('lijst'); el.innerHTML=''; chats.forEach(c=>{ let b=document.createElement('button'); b.className='item'+(c.id===currentId?' active':''); b.innerHTML='<span><b>'+c.title+'</b><i>'+(c.msgs[c.msgs.length-1]?.tekst||'Nog geen berichten').slice(0,50)+'</i></span><span onclick="event.stopPropagation();verwijderChat(\''+c.id+'\')">×</span>'; b.onclick=()=>{currentId=c.id; save(); renderLijst(); renderChat();}; b.ondblclick=()=>{ let nt=prompt('Nieuwe naam:',c.title); if(nt){c.title=nt; save(); renderLijst(); renderChat();}}; el.appendChild(b); }); }
+function verwijderChat(id){ chats=chats.filter(c=>c.id!==id); if(currentId===id) currentId=chats[0]?.id||null; if(!chats.length) nieuweChat(); save(); renderLijst(); renderChat(); }
+function renderChat(){ let c=huidig(); if(!c) return; document.getElementById('titel').textContent=c.title; let el=document.getElementById('chat'); el.innerHTML=''; if(!c.msgs.length){ el.innerHTML='<div style="margin:auto;text-align:center;color:var(--muted)"><h2>Hey! Wat gaan we doen voor werk?</h2><p>Stel een werk-vraag. Nexi Work zoekt hem eerst in work.txt.</p></div>'; return; } c.msgs.forEach(m=>{ voegUI(m.tekst, m.wie, m.showAdd); }); }
+function voegUI(tekst, wie, showAdd){
+  let el=document.getElementById('chat'); let row=document.createElement('div'); row.className='row'+(wie==='me'?' me':'');
+  let b=document.createElement('div'); b.className='bub'; b.textContent=tekst;
+  if(showAdd){ let btn=document.createElement('button'); btn.className='addbtn'; btn.textContent='＋ Voeg toe aan work.txt'; btn.onclick=()=>{ let vraag = chats.find(c=>c.id===currentId).msgs.slice(-2)[0]?.tekst||'vraag'; workTekst += '\n' + vraag.toLowerCase() + ' = ' + tekst; parseWork(); save(); btn.textContent='✓ Toegevoegd aan work.txt!'; btn.disabled=true; }; b.appendChild(document.createElement('br')); b.appendChild(btn); }
+  row.appendChild(b); el.appendChild(row); el.scrollTop=el.scrollHeight;
 }
-let laatsteBegroeting = ""; let typeTimer = null;
-function kiesBegroeting(){
-  const uur = new Date().getHours();
-  const algemeen = ["Wat houdt je bezig?","Hoe kan ik je helpen?","Hallo, waar kan ik je mee helpen?","Hey! Wat gaan we doen?","Wat wil je weten?","Vertel, ik ben er!","Wat speelt er vandaag?","Waar heb je zin in?","Hoi! Wat kan ik voor je doen?","Zin om te kletsen?"];
-  const ochtend = ["Hey vroege vogel!","Goedemorgen! Wat gaan we doen?","Vroeg wakker! Wat wil je weten?","Goedemorgen, waar kan ik je mee helpen?"];
-  const middag = ["Hey! Hoe gaat je dag?","Goedemiddag! Wat houdt je bezig?"];
-  const avond = ["Hey! Nog even kletsen?","Goedenavond! Wat wil je weten?","Lekker avondje? Waar kan ik je mee helpen?"];
-  let pool = [...algemeen];
-  if(uur >= 5 && uur < 12) pool = [...ochtend, ...algemeen];
-  else if(uur >= 12 && uur < 18) pool = [...middag, ...algemeen];
-  else if(uur >= 18 || uur < 5) pool = [...avond, ...algemeen];
-  pool = pool.filter(x=>x !== laatsteBegroeting);
-  const gekozen = pool[Math.floor(Math.random()*pool.length)];
-  laatsteBegroeting = gekozen; return gekozen;
+function toggleWork(){ let p=document.getElementById('panel'); p.classList.toggle('open'); if(p.classList.contains('open')) document.getElementById('workInput').value = workTekst; }
+function opslaanWork(){ workTekst = document.getElementById('workInput').value; parseWork(); save(); document.getElementById('workStatus').textContent='Opgeslagen! '+Object.keys(workMap).length+' regels.'; }
+function herstelWork(){ workTekst = DEFAULT_WORK; parseWork(); save(); document.getElementById('workInput').value = workTekst; document.getElementById('workStatus').textContent='Standaard work.txt hersteld.'; }
+function toggleMac(){ mac=!mac; let btn=document.getElementById('macBtn'); btn.textContent = mac ? '💻 Mac Mode: aan — klaar voor LM Studio' : '💻 Mac Mode: uit'; btn.classList.toggle('on', mac); }
+function stuur(e){ e.preventDefault(); let inp=document.getElementById('v'); let tekst=inp.value.trim(); if(!tekst) return; let c=huidig()||nieuweChat(); c=huidig(); if(c.title==='Nieuwe chat') c.title=tekst.slice(0,30); inp.value=''; c.msgs.push({wie:'me',tekst}); voegUI(tekst,'me'); save(); renderLijst();
+  setTimeout(()=>{
+    let ant = vindAntwoord(tekst);
+    let showAdd=false;
+    if(!ant){
+      ant = 'Dat staat nog niet in work.txt, maar ik help je wel: ' + 'Begin klein, in stapjes van 10 minuten. Schrijf op wat je moet doen, kies 1 stapje, en begin daarmee. Zet je telefoon weg en zet een timer. Wil je dat ik dit opsla in work.txt?';
+      showAdd=true;
+    } else if(mac){
+      ant = ant + ' (Mac Mode: dit antwoord kwam uit work.txt, dus geen server nodig!)';
+    }
+    c.msgs.push({wie:'bot',tekst:ant,showAdd}); voegUI(ant,'bot',showAdd); save(); renderLijst();
+  }, 400);
 }
-function typeBegroeting(el, tekst){
-  if(typeTimer) clearInterval(typeTimer);
-  el.innerHTML = ""; let i = 0;
-  const cursor = document.createElement('span'); cursor.className = 'cursor'; el.appendChild(cursor);
-  typeTimer = setInterval(()=>{ i++; el.innerHTML = ""; el.appendChild(document.createTextNode(tekst.slice(0,i))); el.appendChild(cursor); if(i >= tekst.length){ clearInterval(typeTimer); setTimeout(()=>{ cursor.style.opacity = '0'; }, 900); } }, 38);
-}
-function toonLeegScherm(){
-  const begroeting = kiesBegroeting();
-  chatEl.innerHTML = `<div class="empty"><img src="logo.png" alt="Nexi" onerror="this.style.display='none'"><h2 id="greetTitle"></h2></div>`;
-  typeBegroeting(document.getElementById('greetTitle'), begroeting);
-}
-function escapeHtml(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
-function maakLinksKlikbaar(tekst){
-  let html = escapeHtml(tekst);
-  html = html.replace(/(https?:\/\/[^\s<>"']+\.(?:png|jpg|jpeg|gif|webp|avif))/gi, '<br><img src="$1" alt="afbeelding"><br>');
-  html = html.replace(/(https?:\/\/[^\s<>"']+)/gi, (m)=>{ if(m.includes("<img")) return m; return `<a href="${m}" target="_blank" rel="noopener">${m}</a>`; });
-  return html;
-}
-function renderInBubble(bubbleEl, tekst){
-  const bevatHtml = /<(img|a|div|span|button|video|iframe|h[1-4]|p|b|i|ul|ol|li|br|table)\b/i.test(tekst);
-  if(bevatHtml){ let schoon = tekst.replace(/<script[\s\S]*?<\/script>/gi,"").replace(/on\w+\s*=/gi,""); bubbleEl.innerHTML = schoon; }
-  else { bubbleEl.innerHTML = maakLinksKlikbaar(tekst); }
-}
-let chats = [];
-try{ chats = JSON.parse(localStorage.getItem('nexi_chats') || '[]'); }catch(e){ chats=[]; }
-let currentId = localStorage.getItem('nexi_current') || null;
-let filter = "";
-function opslaanChats(){ localStorage.setItem('nexi_chats', JSON.stringify(chats)); localStorage.setItem('nexi_current', currentId || ""); }
-function maakChat(){
-  const c = { id: Date.now().toString(), title:"Nieuwe chat", messages:[], created: Date.now() };
-  chats.unshift(c); currentId=c.id; opslaanChats(); renderChatList(); renderChat(); return c;
-}
-function huidigeChat(){ return chats.find(c=>c.id===currentId) || null; }
-function renderChatList(){
-  const q = normaal(filter); chatListEl.innerHTML="";
-  chats.filter(c=> !q || normaal(c.title).includes(q) || c.messages.some(m=>normaal(m.tekst).includes(q))).forEach(c=>{
-    const div=document.createElement('div'); div.className='chat-item'+(c.id===currentId?' active':'');
-    const last = c.messages[c.messages.length-1]?.tekst || "Nog geen berichten";
-    div.innerHTML=`<div class="dot">💬</div><div class="meta"><b></b><i></i></div><button class="del">×</button>`;
-    div.querySelector('b').textContent=c.title;
-    div.querySelector('i').textContent = last.replace(/<[^>]*>/g,"").slice(0,60);
-    div.onclick=(e)=>{ if(e.target.classList.contains('del')) return; currentId=c.id; opslaanChats(); renderChatList(); renderChat(); };
-    div.querySelector('.del').onclick=(e)=>{ e.stopPropagation(); chats=chats.filter(x=>x.id!==c.id); if(currentId===c.id) currentId=chats[0]?.id||null; if(!chats.length) maakChat(); else {opslaanChats(); renderChatList(); renderChat();} };
-    div.ondblclick=()=>{ const nt=prompt("Nieuwe naam:", c.title); if(nt && nt.trim()){ c.title=netjes(nt.trim()); opslaanChats(); renderChatList(); renderChat(); } };
-    chatListEl.appendChild(div);
-  });
-}
-function voegBerichtUI(tekst, wie){
-  const tijd=new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
-  const row=document.createElement('div'); row.className='row '+(wie==='me'?'me':'bot');
-  const avatarHtml = wie==='bot' ? `<div class="avatar"><img src="logo.png" alt="" onerror="this.parentElement.textContent='✦'"></div>` : `<div class="avatar">🙂</div>`;
-  row.innerHTML=`${avatarHtml}<div><div class="bubble"></div><div class="time">${tijd}</div></div>`;
-  const bubble=row.querySelector('.bubble');
-  if(wie==='bot') renderInBubble(bubble, tekst); else bubble.innerHTML = maakLinksKlikbaar(tekst);
-  chatEl.appendChild(row); chatEl.scrollTop=chatEl.scrollHeight;
-}
-function renderChat(){
-  const c=huidigeChat(); if(!c) return;
-  currentTitleEl.textContent=c.title; chatEl.innerHTML="";
-  if(!c.messages.length){ toonLeegScherm(); return; }
-  c.messages.forEach(m=>voegBerichtUI(m.tekst, m.wie));
-  if(c.messages.length) laatsteNexiZin = [...c.messages].reverse().find(m=>m.wie==='bot')?.tekst || "";
-}
-function toonTyping(){ const t=document.createElement('div'); t.className='typing'; t.id='typing'; t.innerHTML='<i></i><i></i><i></i>'; chatEl.appendChild(t); chatEl.scrollTop=chatEl.scrollHeight; }
-function verbergTyping(){ document.getElementById('typing')?.remove(); }
-function leerStil(gebruikerTekst){
-  if(!laatsteNexiZin || !gebruikerTekst.trim()) return;
-  if(normaal(laatsteNexiZin)===normaal(gebruikerTekst)) return;
-  if(gebruikerTekst.length>300) return;
-  if(isVerboden(gebruikerTekst)) return;
-  geleerd[netjes(laatsteNexiZin)]=netjes(gebruikerTekst.trim());
-  localStorage.setItem('nexi_geleerd', JSON.stringify(geleerd));
-}
-form.addEventListener('submit', async (e)=>{
-  e.preventDefault();
-  const tekst=input.value.trim(); if(!tekst) return;
-  let c=huidigeChat(); if(!c) c=maakChat();
-  if(!c.messages.length) chatEl.innerHTML="";
-  if(typeTimer) clearInterval(typeTimer);
-  c.messages.push({wie:'me', tekst}); input.value="";
-  if(c.title==="Nieuwe chat") c.title=netjes(tekst.slice(0,32));
-  voegBerichtUI(tekst,'me'); opslaanChats(); renderChatList();
-  leerStil(tekst); toonTyping();
-  let antwoord = vindInStorage(tekst);
-  if(!antwoord){
-    antwoord = await vraagAanLM(tekst);
-    if(antwoord){ kennis[netjes(tekst)] = antwoord; localStorage.setItem('nexi_kennis', JSON.stringify(kennis)); }
-  }
-  if(!antwoord) antwoord = randomUitStorage();
-  if(isVerboden(antwoord)) antwoord = randomUitStorage();
-  verbergTyping(); laatsteNexiZin=antwoord;
-  c.messages.push({wie:'bot', tekst:antwoord});
-  voegBerichtUI(antwoord,'bot'); opslaanChats(); renderChatList();
-});
-function updateMenuState(){
-  const dicht = sidebar.classList.contains('collapsed') || sidebar.classList.contains('hidden');
-  document.body.classList.toggle('menu-dicht', dicht);
-}
-document.getElementById('closeSide').onclick=()=>{
-  if(window.innerWidth<820){ sidebar.classList.add('hidden'); sidebar.classList.remove('collapsed'); }
-  else { sidebar.classList.add('collapsed'); sidebar.classList.remove('hidden'); }
-  updateMenuState();
-};
-document.getElementById('openSide').onclick=()=>{ sidebar.classList.remove('hidden'); sidebar.classList.remove('collapsed'); updateMenuState(); };
-document.getElementById('newChatBtn').onclick=()=>{
-  maakChat(); sidebar.classList.remove('hidden'); sidebar.classList.remove('collapsed'); updateMenuState();
-  if(window.innerWidth<820) sidebar.classList.add('hidden');
-};
-document.getElementById('searchChat').addEventListener('input',(e)=>{ filter=e.target.value; renderChatList(); });
-if(!chats.length) maakChat();
-else { if(!huidigeChat()) currentId=chats[0].id; opslaanChats(); renderChatList(); renderChat(); }
-if(huidigeChat() && !huidigeChat().messages.length){
-  const c=huidigeChat(); c.messages.push({wie:'bot', tekst:"Heyy! Wat wil je vragen?"}); laatsteNexiZin="Heyy! Wat wil je vragen?"; opslaanChats(); renderChat();
-}
-updateConnectUI();
-probeerAutoConnect();
-updateMenuState();
+parseWork();
+if(!chats.length) nieuweChat(); else { renderLijst(); renderChat(); }
 </script>
 </body>
 </html>
